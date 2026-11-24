@@ -162,6 +162,7 @@
                 "pages": [
                   "sdk/swap-types",
                   "sdk/swap-states",
+                  "sdk/failed-swaps",
                   "sdk/trust-model",
                   "sdk/claims-and-refunds",
                   "sdk/keys-and-recovery",

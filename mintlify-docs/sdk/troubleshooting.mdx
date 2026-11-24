@@ -119,6 +119,14 @@ The `KaleidoSwap` API reports its own failures as a `SwapError`, narrowed with `
     Read `reason`. For claims: the lockup lacks your required confirmations, or the deadline is inside the safety margin. For refunds: the timeout has not been reached and the maker did not co-sign.
   </Accordion>
 
+  <Accordion title="A swap stays refundable and the refund does not go out">
+    Either the maker will not co-sign and the timeout has not been reached, or the refund failed for a reason waiting does not fix. Call `resume()`: a refund that cannot be spent yet is listed in `errors` and is tried again on the next call. See [Failed swaps and refunds](/sdk/failed-swaps#when-a-refund-has-to-wait).
+  </Accordion>
+
+  <Accordion title="A swap ended failed and I never got a refund">
+    A swap that failed before your funding was seen has nothing to refund. If the lockup did hold funds, `resume()` finds them on your chain backend and refunds them. If your backend is unreachable, `resume()` reports `CHAIN_UNREACHABLE` and the swap stays as it was. See [Failed swaps and refunds](/sdk/failed-swaps#what-the-kaleidoswap-api-does).
+  </Accordion>
+
   <Accordion title="Cooperative refund refused">
     `mode: "cooperative"` never falls back. Wait for `timeoutBlockHeight` and refund through the script path, or use `mode: "auto"`.
   </Accordion>

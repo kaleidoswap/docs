@@ -111,34 +111,34 @@
             ]
           },
           {
-            "tab": "Extensions",
+            "tab": "Extension",
             "groups": [
               {
                 "group": "Introduction",
                 "icon": "flag",
                 "pages": [
-                  "extensions/introduction",
-                  "extensions/kaleidoswap-extension/installation",
-                  "extensions/kaleidoswap-extension/getting-started"
+                  "extension/introduction",
+                  "extension/kaleidoswap-extension/installation",
+                  "extension/kaleidoswap-extension/getting-started"
                 ]
               },
               {
                 "group": "Features",
                 "icon": "star",
                 "pages": [
-                  "extensions/kaleidoswap-extension/wallet-features",
-                  "extensions/kaleidoswap-extension/swaps",
-                  "extensions/kaleidoswap-extension/bridge",
-                  "extensions/kaleidoswap-extension/dapp-connectivity"
+                  "extension/kaleidoswap-extension/wallet-features",
+                  "extension/kaleidoswap-extension/swaps",
+                  "extension/kaleidoswap-extension/bridge",
+                  "extension/kaleidoswap-extension/dapp-connectivity"
                 ]
               },
               {
                 "group": "Reference",
                 "icon": "book",
                 "pages": [
-                  "extensions/kaleidoswap-extension/faq",
-                  "extensions/kaleidoswap-extension/troubleshooting",
-                  "extensions/kaleidoswap-extension/additional-resources"
+                  "extension/kaleidoswap-extension/faq",
+                  "extension/kaleidoswap-extension/troubleshooting",
+                  "extension/kaleidoswap-extension/additional-resources"
                 ]
               }
             ]
@@ -600,28 +600,28 @@
                 "group": "简介",
                 "icon": "flag",
                 "pages": [
-                  "cn/extensions/introduction",
-                  "cn/extensions/kaleidoswap-extension/installation",
-                  "cn/extensions/kaleidoswap-extension/getting-started"
+                  "cn/extension/introduction",
+                  "cn/extension/kaleidoswap-extension/installation",
+                  "cn/extension/kaleidoswap-extension/getting-started"
                 ]
               },
               {
                 "group": "功能",
                 "icon": "star",
                 "pages": [
-                  "cn/extensions/kaleidoswap-extension/wallet-features",
-                  "cn/extensions/kaleidoswap-extension/swaps",
-                  "cn/extensions/kaleidoswap-extension/bridge",
-                  "cn/extensions/kaleidoswap-extension/dapp-connectivity"
+                  "cn/extension/kaleidoswap-extension/wallet-features",
+                  "cn/extension/kaleidoswap-extension/swaps",
+                  "cn/extension/kaleidoswap-extension/bridge",
+                  "cn/extension/kaleidoswap-extension/dapp-connectivity"
                 ]
               },
               {
                 "group": "参考",
                 "icon": "book",
                 "pages": [
-                  "cn/extensions/kaleidoswap-extension/faq",
-                  "cn/extensions/kaleidoswap-extension/troubleshooting",
-                  "cn/extensions/kaleidoswap-extension/additional-resources"
+                  "cn/extension/kaleidoswap-extension/faq",
+                  "cn/extension/kaleidoswap-extension/troubleshooting",
+                  "cn/extension/kaleidoswap-extension/additional-resources"
                 ]
               }
             ]
@@ -946,6 +946,14 @@
     {
       "source": "/sdk/how-to-swap",
       "destination": "/sdk/swap-states"
+    },
+    {
+      "source": "/extensions/:slug*",
+      "destination": "/extension/:slug*"
+    },
+    {
+      "source": "/cn/extensions/:slug*",
+      "destination": "/cn/extension/:slug*"
     }
   ],
   "footer": {

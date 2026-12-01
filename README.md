@@ -10,7 +10,7 @@ All documentation lives in the `mintlify-docs/` directory. Each section below ma
 
 - `whats-kaleidoswap/` - Overview: introduction, quickstart, key features, architecture, glossary
 - `desktop-app/` - Desktop App guides: getting started, wallet, channels, trading, KaleidoMind, support
-- `extensions/` - Browser extensions (multi-layer wallet for Spark, Arkade and Liquid)
+- `extension/` - Browser extension (multi-layer wallet for Spark, Arkade and Liquid)
 - `sdk/` - Swap SDK (`@kaleidorg/swap-sdk`): swaps against the KaleidoSwap maker
 - `cli/` - KaleidoCLI: local multi-asset Lightning nodes, channels, market and swaps from the terminal; `cli/node-sdk/` covers the Node SDK (`kaleido-sdk`)
 - `ai-tools/` - AI tools: MCP servers, skills, KaleidoAgent and KaleidoMind

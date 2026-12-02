@@ -4,7 +4,7 @@ sidebarTitle: "KaleidoMind"
 description: "驱动 KaleidoSwap 代理式钱包的本地端推理引擎：分层请求漏斗、跨宿主统一的工具契约，以及内置的花费前确认机制。"
 ---
 
-[KaleidoMind](https://github.com/kaleidoswap/kaleido-mind)（`@kaleidorg/mind`）是面向多 L2 比特币钱包的本地优先代理式推理与工具调用引擎。它是一个纯库：负责代理循环的 `Engine`、支持可插拔 `ToolSource` 的 `ToolRegistry`、一个 `SkillRegistry`，以及注入式的 `LLMProvider`，在手机和笔记本上的运行方式完全一致。
+[KaleidoMind](https://github.com/kaleidoswap/kaleido-mind)（`@kaleidoswap/mind`）是面向多 L2 比特币钱包的本地优先代理式推理与工具调用引擎。它是一个纯库：负责代理循环的 `Engine`、支持可插拔 `ToolSource` 的 `ToolRegistry`、一个 `SkillRegistry`，以及注入式的 `LLMProvider`，在手机和笔记本上的运行方式完全一致。
 
 它的设计出发点是一个硬性约束：本地端的小模型在多步规划上既慢又不可靠。KaleidoMind 索性不让它们做这件事。
 
@@ -47,7 +47,7 @@ description: "驱动 KaleidoSwap 代理式钱包的本地端推理引擎：分�
 | Arkade | 已上线 | `arkade_get_balance` · `arkade_get_address` · `arkade_send` 🔒 |
 | Liquid | 计划中，尚未实现 | `liquid_get_balance` · `liquid_create_invoice` · `liquid_send` 🔒（契约中已定义类型，但还没有适配器） |
 
-`rln_issue_asset` 属于 KaleidoMind 的契约，可以在 `@kaleidorg/mind/testing` 的 mock 钱包上运行，但 `kaleido-mcp` 目前尚未提供发行工具，因此接入网关的宿主暂时无法通过它发行 RGB 资产。
+`rln_issue_asset` 属于 KaleidoMind 的契约，可以在 `@kaleidoswap/mind/testing` 的 mock 钱包上运行，但 `kaleido-mcp` 目前尚未提供发行工具，因此接入网关的宿主暂时无法通过它发行 RGB 资产。
 
 此外还有跨层的路由工具：`get_balances(layer?)`、`resolve_contact(name)`、`get_price(asset?, fiat?)`、`fiat_to_sats(amount, currency)`、`get_swap_quote`/`execute_swap`，会自动选择结算通道的统一 `send_payment(asset, amount, to, layer?)`，以及与之对应的收款工具 `create_invoice(asset?, amount?, layer?)`。
 
@@ -61,12 +61,12 @@ Skills 是符合 Agent Skills 规范的操作手册（`SKILL.md` 加渐进式披
 
 ## QVAC：本地端推理
 
-LLM、嵌入、语音转文字和文字转语音推理全部通过 Tether 的本地 AI 运行时 [QVAC SDK](https://www.npmjs.com/package/@qvac/sdk) 完成，在本地设备上运行。将推理转移到其他设备的功能已在规划中，但目前尚不可用。它以 `@kaleidorg/mind/qvac` 子路径发布，使该 SDK 保持为 peer 依赖，而不是 core 的硬性依赖。记忆与 RAG（长期回忆、钱包历史检索、商户发现）同样走 QVAC 的嵌入能力，并通过近重复内容合并来避免记忆膨胀。
+LLM、嵌入、语音转文字和文字转语音推理全部通过 Tether 的本地 AI 运行时 [QVAC SDK](https://www.npmjs.com/package/@qvac/sdk) 完成，在本地设备上运行。将推理转移到其他设备的功能已在规划中，但目前尚不可用。它以 `@kaleidoswap/mind/qvac` 子路径发布，使该 SDK 保持为 peer 依赖，而不是 core 的硬性依赖。记忆与 RAG（长期回忆、钱包历史检索、商户发现）同样走 QVAC 的嵌入能力，并通过近重复内容合并来避免记忆膨胀。
 
 | 包 | 版本 |
 |---------|---------|
 | `@qvac/sdk` | 当前包声明的可选 peer 依赖为 >=0.20.0，并以 0.21.0 为测试基准 |
-| `@kaleidorg/mind` | 把 `@qvac/sdk` 作为可选 peer 依赖，因此引擎在完全没有模型的情况下也能配合 mock provider 运行 |
+| `@kaleidoswap/mind` | 把 `@qvac/sdk` 作为可选 peer 依赖，因此引擎在完全没有模型的情况下也能配合 mock provider 运行 |
 
 ### 推荐模型
 
@@ -80,20 +80,20 @@ KaleidoMind 推荐 Qwen3.5 系列。下表中的每个模型都是 `@qvac/sdk` �
 | Qwen3.5 9B | `QWEN3_5_9B_MULTIMODAL_Q4_K_M` | 5.7 GB | 约 9 GB | 16 GB 内存的机器；交互式聊天较慢 |
 | Qwen3.6 35B-A3B（MoE） | `QWEN3_6_35B_A3B_MULTIMODAL_Q4_K_M` | 22 GB | 约 26 GB | 32 GB 以上内存的机器 |
 
-同一份列表也以 `QWEN35_MODELS` 从 `@kaleidorg/mind/qvac` 导出。
+同一份列表也以 `QWEN35_MODELS` 从 `@kaleidoswap/mind/qvac` 导出。
 
 `createQvacProvider` 把 SDK 的 `completion` 转换为引擎所需的 `LLMProvider`。SDK 函数通过注入而非导入的方式传入，因此由宿主掌控模型生命周期（`loadModel`、`unloadModel`），引擎也不会把 QVAC 打进不需要它的包里。
 
 ## 动手构建 {#build-with-it}
 
-[`@kaleidorg/mind` README](https://www.npmjs.com/package/@kaleidorg/mind) 提供快速上手，[kaleido-mind 仓库](https://github.com/kaleidoswap/kaleido-mind)中有两个可运行的示例：
+[`@kaleidoswap/mind` README](https://www.npmjs.com/package/@kaleidoswap/mind) 提供快速上手，[kaleido-mind 仓库](https://github.com/kaleidoswap/kaleido-mind)中有两个可运行的示例：
 
 | 示例 | 演示内容 |
 |---------|---------------|
 | `examples/node-minimal` | 最小的 Node.js 宿主：一个 QVAC 模型、漏斗和一个确认回调 |
 | `examples/rgb-agent` | 在 signet 上接入 `kaleido-mcp` 的本地代理，在真实的 RGB Lightning Node 上转移 RGB 资产 |
 
-`@kaleidorg/mind/testing` 提供绑定真实工具契约的有状态 `MockWallet` 和脚本化 provider，因此完整的漏斗、recipe 和确认关卡可以在 CI 或笔记本上运行，无需节点、资金或模型。
+`@kaleidoswap/mind/testing` 提供绑定真实工具契约的有状态 `MockWallet` 和脚本化 provider，因此完整的漏斗、recipe 和确认关卡可以在 CI 或笔记本上运行，无需节点、资金或模型。
 
 想在 signet 上按步骤操作，请参阅[构建本地 RGB 代理](/cn/ai-tools/build-local-rgb-agent)。
 
@@ -108,8 +108,8 @@ KaleidoMind 推荐 Qwen3.5 系列。下表中的每个模型都是 `@qvac/sdk` �
 
 ## 与 KaleidoAgent 的关系 {#relationship-to-kaleidoagent}
 
-[KaleidoAgent](/cn/ai-tools/kaleido-agent) 是一个独立的常驻 Node.js 服务（Nanobot 运行时、定时调度、Telegram），它早于 KaleidoMind 的 `Engine`，并且**尚未**迁移到该引擎上，仍使用自己的运行时，但已经复用 `@kaleidorg/mind` 发布的 skill 操作手册。两者在概念上是同一个思路（在工具注册表之上运行带确认把关的代理循环）的两次实现。让二者收敛 —— 即由 KaleidoAgent 承载 KaleidoMind 的 `Engine` 而不再用自己的循环 —— 是一条已知但尚未启动的整合路径；在那之前，请把它们当作两个都消费 `kaleido-mcp` 的独立系统。
+[KaleidoAgent](/cn/ai-tools/kaleido-agent) 是一个独立的常驻 Node.js 服务（Nanobot 运行时、定时调度、Telegram），它早于 KaleidoMind 的 `Engine`，并且**尚未**迁移到该引擎上，仍使用自己的运行时，但已经复用 `@kaleidoswap/mind` 发布的 skill 操作手册。两者在概念上是同一个思路（在工具注册表之上运行带确认把关的代理循环）的两次实现。让二者收敛 —— 即由 KaleidoAgent 承载 KaleidoMind 的 `Engine` 而不再用自己的循环 —— 是一条已知但尚未启动的整合路径；在那之前，请把它们当作两个都消费 `kaleido-mcp` 的独立系统。
 
 ## 发布与子路径
 
-从 `packages/core` 以 `@kaleidorg/mind` 发布，包含这些子路径：`./mcp`（MCP 工具源辅助函数）、`./skills`（skill 加载器）、`./logger`、`./qvac`（本地端推理适配器）、`./openai`（兼容 OpenAI 的模型服务器）、`./kaleidoswap`、`./lsps1`、`./submarine`、`./bitrefill`、`./flashnet`、`./knowledge` 和 `./testing`（mock 钱包与脚本化 provider）。npm 上还有 `apps/provider`，即桌面应用嵌入的 Tauri 桌面 sidecar，包名为 `@kaleidorg/mind-provider`。`apps/cli` 中的 CLI 供仓库内的终端与评测使用，不对外发布。
+从 `packages/core` 以 `@kaleidoswap/mind` 发布，包含这些子路径：`./mcp`（MCP 工具源辅助函数）、`./skills`（skill 加载器）、`./logger`、`./qvac`（本地端推理适配器）、`./openai`（兼容 OpenAI 的模型服务器）、`./kaleidoswap`、`./lsps1`、`./submarine`、`./bitrefill`、`./flashnet`、`./knowledge` 和 `./testing`（mock 钱包与脚本化 provider）。npm 上还有 `apps/provider`，即桌面应用嵌入的 Tauri 桌面 sidecar，包名为 `@kaleidoswap/mind-provider`。`apps/cli` 中的 CLI 供仓库内的终端与评测使用，不对外发布。

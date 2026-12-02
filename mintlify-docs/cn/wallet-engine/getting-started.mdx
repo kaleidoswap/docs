@@ -1,7 +1,7 @@
 ---
 title: "钱包引擎快速开始"
 sidebarTitle: "快速开始"
-description: "安装 @kaleidorg/wallet-engine，运行离线导览，并完成第一次跨协议路由与 BIP321 统一收款 URI 构建。"
+description: "安装 @kaleidoswap/wallet-engine，运行离线导览，并完成第一次跨协议路由与 BIP321 统一收款 URI 构建。"
 ---
 
 ## 先跑起来，再安装
@@ -20,15 +20,15 @@ npm run example:tour
 
 <CodeGroup>
 ```bash pnpm
-pnpm add @kaleidorg/wallet-engine
+pnpm add @kaleidoswap/wallet-engine
 ```
 
 ```bash npm
-npm install @kaleidorg/wallet-engine
+npm install @kaleidoswap/wallet-engine
 ```
 
 ```bash yarn
-yarn add @kaleidorg/wallet-engine
+yarn add @kaleidoswap/wallet-engine
 ```
 </CodeGroup>
 
@@ -46,17 +46,16 @@ yarn add @kaleidorg/wallet-engine
 
 | 你引入了…… | 还需安装 |
 |---|---|
-| `@kaleidorg/wallet-engine/adapters/wdk`（Spark） | `@tetherto/wdk-wallet-spark` |
-| `…/adapters/wdk`（RGB/RLN） | `@kaleidorg/wdk-wallet-rln` |
-| `…/adapters/wdk/wasm-liquid` | `@kaleidorg/wdk-wallet-liquid` |
+| `@kaleidoswap/wallet-engine/adapters/wdk`（Spark） | `@tetherto/wdk-wallet-spark` |
+| `…/adapters/wdk/wasm-liquid` | `@kaleidoswap/wdk-wallet-liquid` |
 | `…/adapters/wdk/wasm-rgb` | `@utexo/rgb-lib-wasm` |
 | `…/adapters/wdk`（Arkade） | `@arkade-os/wdk` |
-| `…/swap` | `@kaleidorg/wdk-protocol-swap-kaleidoswap`（如需 Boltz 链上交换场所，另加 `@kaleidorg/swap-sdk`） |
+| `…/swap` | `kaleidoswap`（用于 Boltz 链上交换场所） |
 | `…/format` | `kaleido-sdk` |
 
 ```bash
-# 例如只用 RGB/RLN 与 Liquid
-pnpm add @kaleidorg/wallet-engine @kaleidorg/wdk-wallet-rln @kaleidorg/wdk-wallet-liquid
+# 例如只用 Liquid
+pnpm add @kaleidoswap/wallet-engine @kaleidoswap/wdk-wallet-liquid
 ```
 
 <Note>
@@ -71,9 +70,9 @@ import {
   CrossProtocolRouter,
   buildUnifiedReceiveURI,
   aggregateForLite,
-} from '@kaleidorg/wallet-engine'
+} from '@kaleidoswap/wallet-engine'
 // 适配器位于携带 SDK 的子路径下，因此根入口始终不含任何 SDK。
-import { createWdkRegistry } from '@kaleidorg/wallet-engine/adapters/wdk'
+import { createWdkRegistry } from '@kaleidoswap/wallet-engine/adapters/wdk'
 
 // 1. 构建一份基于 WDK 的适配器注册表（选择你需要的协议）。
 const registry = createWdkRegistry({ enabled: ['RGB_LN', 'LIQUID', 'SPARK'] })
@@ -107,7 +106,7 @@ const uri = buildUnifiedReceiveURI({
 引擎从不直接调用平台 API。每个宿主在启动时一次性注入存储、CSPRNG 和时钟，正是这一点让同一套引擎可以原样运行在 React Native（SecureStore/MMKV）、浏览器扩展（`chrome.storage`）和 Node 上。
 
 ```ts
-import { setPlatform, consoleLogger } from '@kaleidorg/wallet-engine'
+import { setPlatform, consoleLogger } from '@kaleidoswap/wallet-engine'
 
 setPlatform({
   storage: myStorageProvider,   // IStorageProvider

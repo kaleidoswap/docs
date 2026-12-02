@@ -2,7 +2,7 @@ The code on this page assumes this setup. It connects to the signet maker and lo
 
 <CodeGroup>
 ```typescript TypeScript
-import { init, SwapClient, SwapMasterKey, SwapScript, toJson } from "@kaleidorg/swap-sdk";
+import { init, SwapClient, SwapMasterKey, SwapScript, toJson } from "kaleidoswap";
 
 await init();
 
@@ -21,7 +21,7 @@ const master = SwapMasterKey.fromSwapMnemonic(process.env.SWAP_MNEMONIC!, networ
 
 ```python Python
 import asyncio, os
-import kaleidorg_swap_sdk as sdk
+import kaleidoswap as sdk
 
 network = sdk.Network.SIGNET
 client = sdk.SwapClient("https://maker.signet.kaleidoswap.com/v2", None)

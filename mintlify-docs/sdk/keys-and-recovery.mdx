@@ -13,7 +13,7 @@ The SDK derives everything a swap needs on your side from your wallet mnemonic. 
 
 <CodeGroup>
 ```typescript TypeScript
-import { SwapMasterKey } from "@kaleidorg/swap-sdk";
+import { SwapMasterKey } from "kaleidoswap";
 
 const master = SwapMasterKey.fromSwapMnemonic(savedSwapMnemonic, "signet");
 const index = await nextSwapIndex();          // your persisted counter

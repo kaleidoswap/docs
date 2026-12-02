@@ -27,7 +27,7 @@ Chain swaps, L-USDT, USDT-RGB, Arkade, and pay-through are not served by this AP
 
 <CodeGroup>
 ```typescript TypeScript
-import { createKaleidoSwap, FileStore, mnemonicSigner } from "@kaleidorg/swap-sdk";
+import { createKaleidoSwap, FileStore, mnemonicSigner } from "kaleidoswap";
 
 const kaleido = await createKaleidoSwap({
   network: "signet",
@@ -39,7 +39,7 @@ await kaleido.resume();
 ```
 
 ```python Python
-import kaleidorg_swap_sdk as sdk
+import kaleidoswap as sdk
 
 network = sdk.Network.SIGNET
 kaleido = sdk.KaleidoSwap(sdk.KaleidoSwapOptions(
@@ -56,14 +56,16 @@ await kaleido.resume()
 
 Two things are yours to provide:
 
-- **A signer**, which derives each swap's key and secret. `mnemonicSigner` takes your [swap mnemonic](/sdk/keys-and-recovery). A wallet that keeps its seed elsewhere implements `SwapSigner`.
+- **A signer**, which holds each swap's key and secret. `mnemonicSigner` takes your [swap mnemonic](/sdk/keys-and-recovery). A wallet that keeps its keys elsewhere, such as a hardware wallet or a remote signer, implements `SwapSigner`: the SDK asks it for public keys, preimages, and signatures, never for a secret key.
 - **A store**, which keeps each swap's record and the counter of used swap indexes. `FileStore` (Node and Python) keeps one JSON file per swap in a directory you choose. In a browser, or to use your own database, pass any object with `get`, `put`, `list`, and `nextIndex`. `MemoryStore` is for tests only.
 
 <Warning>
 The store is as important as the mnemonic. Read the [store rules](/sdk/keys-and-recovery#the-swap-store) before you ship.
 </Warning>
 
-Optional settings: `makerUrl`, `bitcoinEsploraUrl`, `liquidEsploraUrl`, `pollIntervalMs`, `makerTimeoutMs`, `feeSatPerVb`, `quoteTtlMs`, and `reverseTimeoutHeadroom`. Each has a default for the network.
+Optional settings: `makerUrl`, `apiKey` (your [partner key](/sdk/partner-attribution)), `bitcoinEsploraUrl`, `liquidEsploraUrl`, `pollIntervalMs`, `makerTimeoutMs`, `feeSatPerVb`, `feePolicy`, `quoteTtlMs`, and `reverseTimeoutHeadroom`. Each has a default for the network.
+
+Claims and refunds are priced from your chain backend's fee estimates. `feePolicy` sets the confirmation target (default 2 blocks), a floor and a ceiling per chain, and `maxFeePercent` (default 10): a spend whose fee would exceed that share of the lockup is not signed and is retried on the next poll. `feeSatPerVb` fixes the rate instead.
 
 ## Quote
 
@@ -71,7 +73,7 @@ Each side is an asset and the layer it lives on, written `<layer>:<asset>`.
 
 <CodeGroup>
 ```typescript TypeScript
-import { isQuote } from "@kaleidorg/swap-sdk";
+import { isQuote } from "kaleidoswap";
 
 const answer = await kaleido.quote({
   pay: "lightning:BTC",
@@ -93,7 +95,7 @@ answer = await kaleido.quote(sdk.QuoteRequest(
 if answer.refusal:
     raise SystemExit(f"{answer.refusal.reason}: {answer.refusal.message}")
 quote = answer.quote
-print(quote.from_amount, quote.to_amount, quote.fees.maker, quote.fees.miner)
+print(quote.from_amount, quote.to_amount, quote.fees.maker, quote.fees.partner, quote.fees.miner)
 ```
 </CodeGroup>
 
@@ -106,7 +108,7 @@ A **refusal is a value, not an error**: the maker will not trade this pair or th
 | `no_liquidity` | The maker cannot fill this amount right now |
 | `maker_paused` | The maker is not taking swaps |
 
-A quote carries `fromAmount`, `toAmount`, `fees` (`maker` and `miner`), `limits`, and `expiresAt`. In TypeScript, amounts go in as a `bigint`, a safe-integer `number`, or a decimal string, and come back as `bigint`.
+A quote carries `fromAmount`, `toAmount`, `fees` (`maker`, `partner`, and `miner`), `limits`, and `expiresAt`. In TypeScript, amounts go in as a `bigint`, a safe-integer `number`, or a decimal string, and come back as `bigint`.
 
 ## Start
 
@@ -206,6 +208,7 @@ Failures are a `SwapError` with a `code`. Narrow it with `isSwapError` (`sdk.Err
 | `LOCKUP_MISMATCH` | The maker's answer did not match your keys or the quote. Nothing was saved; do not pay |
 | `MAKER_UNREACHABLE`, `MAKER_REJECTED` | The maker did not answer, or refused |
 | `CHAIN_UNREACHABLE` | Your chain backend could not be read |
+| `FEE_TOO_HIGH` | A claim or refund would pay more than `maxFeePercent` of the lockup in fees. Nothing was signed; it is retried on the next poll |
 | `SWAP_EXPIRED`, `SWAP_FAILED` | The swap ended without settling |
 | `SWAP_NOT_FOUND`, `STORE_FAILED` | The store has no such swap, or could not be read or written |
 | `ABORTED` | You aborted the wait. The swap itself continues |

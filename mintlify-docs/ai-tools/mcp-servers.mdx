@@ -39,7 +39,7 @@ KALEIDO_NETWORK=signet npx -y kaleido-mcp
   the package missing, the server still starts and logs an install hint. To enable them:
 
   ```bash
-  npx -y -p kaleido-mcp -p @tetherto/wdk-wallet-spark -p @kaleidorg/wdk-wallet-liquid kaleido-mcp
+  npx -y -p kaleido-mcp -p @tetherto/wdk-wallet-spark -p @kaleidoswap/wdk-wallet-liquid kaleido-mcp
   ```
 </Note>
 
@@ -79,7 +79,7 @@ The preset only fills in defaults. Any variable you set explicitly, such as `KAL
 |---------|----------|--------------|
 | `KALEIDO_NETWORK` | No | `signet` (default) or `mainnet`. Sets the defaults in [Network Preset](#network-preset) |
 | `WDK_SEED` | Yes, for Spark tools | BIP-39 mnemonic for the Spark wallet. Also needs the optional `@tetherto/wdk-wallet-spark` package. The server still boots without either, the Spark tools are just disabled |
-| `LIQUID_MNEMONIC` | Yes, for Liquid tools | BIP-39 mnemonic for the Liquid wallet. Also needs the optional `@kaleidorg/wdk-wallet-liquid` package |
+| `LIQUID_MNEMONIC` | Yes, for Liquid tools | BIP-39 mnemonic for the Liquid wallet. Also needs the optional `@kaleidoswap/wdk-wallet-liquid` package |
 | `SPARK_NETWORK` | No | Overrides the preset's Spark network: `MAINNET`, or `REGTEST` for Spark's test network |
 | `SPARK_SCAN_API_KEY` | No | SparkScan API key |
 | `SPARK_USDT_TOKEN` | No | Default Spark token identifier |
@@ -96,7 +96,7 @@ The preset only fills in defaults. Any variable you set explicitly, such as `KAL
 
 Check the installed package versions when diagnosing an integration. QVAC-backed
 Mind hosts require `@qvac/sdk >=0.20.0`. The `kaleidoswap_submarine_*` tools also
-need the optional `@kaleidorg/swap-sdk` package and Node.js 22 or newer.
+need the optional `kaleidoswap` package and Node.js 22 or newer.
 A tool appearing in the catalog does not guarantee that its wallet, node or
 optional dependency is configured. A successful `/health` response only confirms
 that the HTTP process is running.

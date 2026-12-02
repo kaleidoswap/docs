@@ -100,7 +100,7 @@ Set the fee explicitly with one of `feeSatPerVb` or `feeAbsoluteSat`. The reconc
 For live estimates, use the Esplora helpers on the chain you are spending on:
 
 ```typescript TypeScript
-import { esploraFeeEstimates, selectEsploraFeeRate, esploraTipHeight } from "@kaleidorg/swap-sdk/chain-data";
+import { esploraFeeEstimates, selectEsploraFeeRate, esploraTipHeight } from "kaleidoswap/chain-data";
 
 const [fees, tip] = await Promise.all([
   esploraFeeEstimates(esploraUrl, { timeoutMs: 10_000 }),
@@ -119,7 +119,7 @@ The maker's own `feeEstimation()` and `height()` describe the maker's view. For 
 `canClaim`, `canRefund`, `claimReverseSwap`, `claimChainSwap`, `refundSubmarineSwap`, and `refundChainSwap` decide whether a spend is possible right now and build it if so. They return either a signed transaction or `{ kind: "not-yet", reason }`. They keep no state, run no timers, and never broadcast.
 
 ```typescript TypeScript
-import { refundSubmarineSwap } from "@kaleidorg/swap-sdk";
+import { refundSubmarineSwap } from "kaleidoswap";
 
 const result = await refundSubmarineSwap({
   status,          // a fresh maker status for this swap
@@ -150,7 +150,7 @@ Save the signed transaction's hex, txid, chain, and network **before** you broad
 To retry, rebuild the same transaction from the saved hex and send identical bytes:
 
 ```typescript TypeScript
-import { BtcLikeTransaction } from "@kaleidorg/swap-sdk";
+import { BtcLikeTransaction } from "kaleidoswap";
 
 const tx = BtcLikeTransaction.fromHex(receipt.hex, receipt.chain); // "bitcoin" | "liquid"
 await tx.broadcast(receipt.network, receipt.chain === "bitcoin" ? receipt.esploraUrl : undefined,

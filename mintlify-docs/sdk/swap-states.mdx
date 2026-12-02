@@ -75,7 +75,7 @@ Your app must be running to claim. Check open swaps on start, on resume, and on 
 
 <CodeGroup>
 ```typescript TypeScript
-import { SwapWsApi } from "@kaleidorg/swap-sdk";
+import { SwapWsApi } from "kaleidoswap";
 
 const ws = new SwapWsApi("wss://maker.signet.kaleidoswap.com/v2/ws");
 void ws.runWsLoop();                 // runs in the background; do not await

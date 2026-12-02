@@ -50,7 +50,7 @@ The rest of this page does the same swap step by step on the swap engine. Use it
     Use a BOLT11 invoice with an amount. For a Lightning address or an LNURL-pay link, resolve it first:
 
     ```typescript
-    import { resolveLightningAddress } from "@kaleidorg/swap-sdk";
+    import { resolveLightningAddress } from "kaleidoswap";
 
     const invoice = await resolveLightningAddress("alice@example.com", 25_000n); // sats
     ```

@@ -11,7 +11,7 @@ Adding a protocol touches three files and edits **no** existing protocol's code 
 Start from [`examples/minimal-adapter/MemoAdapter.ts`](https://github.com/kaleidoswap/wallet-engine/blob/main/examples/minimal-adapter/MemoAdapter.ts) — the complete `IProtocolAdapter` contract against an in-memory wallet, in about 170 dependency-free lines. It is the smallest thing that satisfies the contract and is meant to be copied.
 
 ```ts
-import type { ICoreProtocolAdapter, IRgbOperations } from '@kaleidorg/wallet-engine'
+import type { ICoreProtocolAdapter, IRgbOperations } from '@kaleidoswap/wallet-engine'
 
 export class MyAdapter implements ICoreProtocolAdapter & IRgbOperations {
   readonly protocolName = 'MYPROTO'

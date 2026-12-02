@@ -113,7 +113,7 @@ KALEIDO_NETWORK=signet RLN_NODE_URL=http://localhost:3001 npx -y kaleido-mcp
 ## 4. 通过 KaleidoMind 接入本地 QVAC 模型 {#4-wire-a-local-qvac-model-with-kaleidomind}
 
 <Tip>
-  想直接用现成的项目？`npm create @kaleidorg/mind my-agent` 会生成 RGB 代理示例，包含 `start:offline`（无模型、无节点）、`start:mock`（本地模型、模拟节点）、`eval:mock` 和 `start`（你的节点）脚本。运行 `npm start` 前先设置 `RLN_NODE_URL`。
+  想直接用现成的项目？`npm create @kaleidoswap/mind my-agent` 会生成 RGB 代理示例，包含 `start:offline`（无模型、无节点）、`start:mock`（本地模型、模拟节点）、`eval:mock` 和 `start`（你的节点）脚本。运行 `npm start` 前先设置 `RLN_NODE_URL`。
 </Tip>
 
 创建一个项目，安装引擎、QVAC SDK 和 MCP 客户端：
@@ -121,7 +121,7 @@ KALEIDO_NETWORK=signet RLN_NODE_URL=http://localhost:3001 npx -y kaleido-mcp
 ```bash
 mkdir rgb-agent && cd rgb-agent
 npm init -y && npm pkg set type=module
-npm install @kaleidorg/mind @qvac/sdk @modelcontextprotocol/sdk
+npm install @kaleidoswap/mind @qvac/sdk @modelcontextprotocol/sdk
 ```
 
 当前 KaleidoMind 包要求 `@qvac/sdk >=0.20.0`，并以 0.21.0 为测试基准。把下面的代码保存为 `agent.mjs`：
@@ -129,9 +129,9 @@ npm install @kaleidorg/mind @qvac/sdk @modelcontextprotocol/sdk
 ```js agent.mjs
 import { createInterface } from 'node:readline/promises';
 import { completion, cancel, loadModel, QWEN3_5_2B_MULTIMODAL_Q4_K_M } from '@qvac/sdk';
-import { Funnel, ToolRegistry, confirmReadback } from '@kaleidorg/mind';
-import { McpToolSource } from '@kaleidorg/mind/mcp';
-import { createQvacProvider } from '@kaleidorg/mind/qvac';
+import { Funnel, ToolRegistry, confirmReadback } from '@kaleidoswap/mind';
+import { McpToolSource } from '@kaleidoswap/mind/mcp';
+import { createQvacProvider } from '@kaleidoswap/mind/qvac';
 
 // 1. 通过 stdio 启动运行在 signet 上的 kaleido-mcp
 const kaleido = new McpToolSource({
@@ -188,7 +188,7 @@ node agent.mjs
 首次启动会下载模型。每个动用资金的工具都会在 `onConfirm` 回调处暂停，在你输入 `y` 之前，任何资金都不会离开节点。
 
 <Note>
-  这是一个最小的宿主。[`@kaleidorg/mind` README](https://www.npmjs.com/package/@kaleidorg/mind) 以及 [kaleido-mind 仓库](https://github.com/kaleidoswap/kaleido-mind)中的 `examples/node-minimal` 和 `examples/rgb-agent` 目录走得更远，包含 skills、recipe 和更大的模型。示例加载 Qwen3.5 2B（约 1.3 GB），在我们的测试中它完成了所有 signet RGB 钱包任务。`QWEN3_5_4B_MULTIMODAL_Q4_K_M`（约 2.7 GB）同样准确，但速度约慢一倍；0.8B 模型在钱包操作上会陷入循环。示例中的 token 上限为模型回答前的推理留出了空间。
+  这是一个最小的宿主。[`@kaleidoswap/mind` README](https://www.npmjs.com/package/@kaleidoswap/mind) 以及 [kaleido-mind 仓库](https://github.com/kaleidoswap/kaleido-mind)中的 `examples/node-minimal` 和 `examples/rgb-agent` 目录走得更远，包含 skills、recipe 和更大的模型。示例加载 Qwen3.5 2B（约 1.3 GB），在我们的测试中它完成了所有 signet RGB 钱包任务。`QWEN3_5_4B_MULTIMODAL_Q4_K_M`（约 2.7 GB）同样准确，但速度约慢一倍；0.8B 模型在钱包操作上会陷入循环。示例中的 token 上限为模型回答前的推理留出了空间。
 </Note>
 
 ## 5. 可以尝试的提示词 {#5-prompts-to-try}
@@ -214,11 +214,11 @@ KaleidoMind 可能会用旧的 `rln_*` 名称调用同样的工具；`kaleido-mc
 
 ## Mock 模式：无需节点与资金 {#mock-mode-no-node-no-funds}
 
-如果想在节点就绪之前或在 CI 中构建代理逻辑，可以把 MCP 工具源换成 `@kaleidorg/mind/testing` 中的有状态 mock 钱包。它绑定的是同一份工具契约，因此驱动它的代码之后同样可以驱动真实节点：
+如果想在节点就绪之前或在 CI 中构建代理逻辑，可以把 MCP 工具源换成 `@kaleidoswap/mind/testing` 中的有状态 mock 钱包。它绑定的是同一份工具契约，因此驱动它的代码之后同样可以驱动真实节点：
 
 ```js mock.mjs
-import { Funnel, confirmReadback } from '@kaleidorg/mind';
-import { MockWallet, scriptedProvider } from '@kaleidorg/mind/testing';
+import { Funnel, confirmReadback } from '@kaleidoswap/mind';
+import { MockWallet, scriptedProvider } from '@kaleidoswap/mind/testing';
 
 const wallet = new MockWallet();
 const funnel = new Funnel({ provider: scriptedProvider(), tools: wallet.registry() });
@@ -272,7 +272,7 @@ console.log(out.text);
 
 <CardGroup cols={2}>
   <Card title="语音钱包" icon="microphone">
-    QVAC 也能在本地运行语音转文字和文字转语音。`@kaleidorg/mind/qvac` 中的 `createQvacVoice` 和 `runVoiceAssistant` 提供免手操作的循环，每次花费前都会语音确认。
+    QVAC 也能在本地运行语音转文字和文字转语音。`@kaleidoswap/mind/qvac` 中的 `createQvacVoice` 和 `runVoiceAssistant` 提供免手操作的循环，每次花费前都会语音确认。
   </Card>
   <Card title="为 API 付费的代理" icon="key">
     让代理用 `search_paid_apis` 找到付费 API，再通过 `mpp_*` 和 `l402_*` 工具按次经闪电网络付款。无需注册，也无需 API 密钥。

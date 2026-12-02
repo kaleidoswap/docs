@@ -37,7 +37,7 @@ Quote, start, and resume swaps, with claims and refunds done by the SDK. [The Ka
 | `MemoryStore()` | `MemoryStore()` | Nothing persisted: tests only |
 | `SwapStore` | `SwapStore` | The interface for a store of your own: `get`, `put`, `list`, `nextIndex` |
 | `mnemonicSigner(mnemonic, network, passphrase?)` | `MnemonicSigner(mnemonic, passphrase, network)` | Signer for a swap mnemonic |
-| `SwapSigner` | `SwapSigner` | The interface for a signer of your own: `deriveKey`, `derivePreimage` |
+| `SwapSigner` | `SwapSigner` | The interface for a signer of your own: `publicKey`, `derivePreimage`, `signSchnorr`, `musigNonce`, `musigPartialSign` (snake_case in Python). It is never asked for a secret key |
 | `isQuote(answer)` | `answer.quote` / `answer.refusal` | Tell a quote from a refusal |
 | `isSwapError(error)` | `Error.Swap` | A failure with a [code](/sdk/kaleidoswap#errors) |
 | `TERMINAL_PHASES` | — | `settled`, `refunded`, `failed` |
@@ -48,7 +48,7 @@ React Native exposes the same classes as Python with camelCase names.
 
 ## `SwapClient`
 
-The maker API client. In TypeScript it comes from `SwapClient.forNetwork`, `new SwapClient(baseUrl, timeoutSecs?)`, `createKaleidoOrgClient`, or `createKaleidoMakerClient`. In Python: `SwapClient.default(network)`, `SwapClient(base_url, timeout)`, `SwapClient.kaleido_org(...)`, or `SwapClient.kaleido_maker(...)`.
+The maker API client. In TypeScript it comes from `SwapClient.forNetwork`, `new SwapClient(baseUrl, timeoutSecs?)`, or `createKaleidoMakerClient` (with a [partner key](/sdk/partner-attribution)). In Python: `SwapClient.default(network)`, `SwapClient(base_url, timeout)`, or `SwapClient.kaleido_maker(...)`.
 
 ### Pairs and chain data
 
@@ -90,12 +90,12 @@ In Python, RGB swaps set `rgb_contract_id` (and optionally `rgb_max_htlc_sat`) o
 | `rfqStatus(rfqId)` | `rfq_status(rfq_id)` | Status of an RFQ |
 | `atomicPairs()`, `atomicQuote(...)`, `atomicRequest(...)`, `atomicComplete(...)`, `atomicSwap(id)` | `get_atomic_pairs()`, `atomic_quote(...)`, `atomic_request(...)`, `atomic_complete(...)`, `get_atomic_swap(id)` | Atomic RGB L1 routes; in TypeScript, prefer `AtomicSwaps` |
 
-### Partner credentials
+### Partner key
 
 | TypeScript | Python |
 |---|---|
-| `orgKey` | `org_key()` |
 | `apiKeyId`, `apiKeyEnvironment` | `api_key_id()`, `api_key_environment()` |
+| `lastAttribution` | `last_attribution()` |
 
 ## `SwapScript`
 

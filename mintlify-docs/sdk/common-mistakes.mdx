@@ -60,15 +60,11 @@ A lost broadcast response does not mean the broadcast failed. Save every signed 
 
 ## Taking fees from the maker
 
-Pass an explicit fee for every claim and refund, from your own estimates (`@kaleidorg/swap-sdk/chain-data`), with a ceiling in `feeLimits`. The maker's Liquid fee is a fixed placeholder and its Liquid height can be `0`.
+Pass an explicit fee for every claim and refund, from your own estimates (`kaleidoswap/chain-data`), with a ceiling in `feeLimits`. The maker's Liquid fee is a fixed placeholder and its Liquid height can be `0`.
 
 ## Logging secrets
 
-`swapAuth`, swap keys, idempotency keys, and API keys are secrets. Log `swap.id`, never the whole response. Scrub API keys from error reporters that capture local variables.
-
-## Shipping an API key to clients
-
-An organization API key in a web page, extension, or app is readable by every user, who can then spend your organization's limits. Use an [organization key](/sdk/partner-attribution) in client code, and API keys only on servers.
+`swapAuth`, swap keys, and idempotency keys are secrets. Log `swap.id`, never the whole response.
 
 ## Trusting a socket on mobile
 

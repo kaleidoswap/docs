@@ -25,7 +25,7 @@ description: "适配器契约、能力清单、跨协议路由器、BIP321 统�
 `IProtocolAdapter` 是它们的组合 —— 核心加上各分组的 `Partial<…>` —— 因此扁平的接口面保持不变，所有既有调用点依然可用。新适配器可以写成 `implements ICoreProtocolAdapter & IRgbOperations` 来加入某个分组，从而把该组方法变成*必需*而非可选；调用方也能干净地做类型收窄，不必在整个接口面上到处使用可选链：
 
 ```ts
-import { asRgbOperations, asSwapOperations } from '@kaleidorg/wallet-engine'
+import { asRgbOperations, asSwapOperations } from '@kaleidoswap/wallet-engine'
 
 const rgb = asRgbOperations(adapter)
 if (rgb) await rgb.createRgbInvoice({ assetId, amount })
@@ -38,7 +38,7 @@ if (rgb) await rgb.createRgbInvoice({ assetId, amount })
 `PROTOCOL_CAPABILITIES` 是每个协议能做什么的唯一事实来源：分层、资产支持、交换，以及 UI 或路由器必须知道的行为差异 —— `zeroFee`、`staticReceiveAddress`、`boarding`、`invoiceExpiry`、`needsChannelLiquidity` —— 外加它背后的 WDK 模块与 `maturity`。
 
 ```ts
-import { PROTOCOL_CAPABILITIES, getCapabilities, protocolsForLayer } from '@kaleidorg/wallet-engine'
+import { PROTOCOL_CAPABILITIES, getCapabilities, protocolsForLayer } from '@kaleidoswap/wallet-engine'
 
 PROTOCOL_CAPABILITIES.SPARK.zeroFee              // true
 PROTOCOL_CAPABILITIES.RGB_LN.needsChannelLiquidity // true
@@ -89,7 +89,7 @@ const uri = buildUnifiedReceiveURI({
 精简与高级是**同一个可随时切换的设置**，不是代码分叉。它决定 UI 暴露多少信息（网络、路由选择器、通道管理、原始 ID），以及路由器自动决策的程度。
 
 ```ts
-import { aggregateForLite } from '@kaleidorg/wallet-engine'
+import { aggregateForLite } from '@kaleidoswap/wallet-engine'
 
 const { btc, usd, other } = aggregateForLite(assets)
 ```
@@ -101,7 +101,7 @@ const { btc, usd, other } = aggregateForLite(assets)
 引擎从不直接调用平台 API。每个宿主在启动时一次性注入 `IStorageProvider` 和 `IRuntimeProvider`（存储、CSPRNG、时钟），因此同一套引擎可以原样运行在 React Native、浏览器扩展和 Node 上。
 
 ```ts
-import { setPlatform, consoleLogger } from '@kaleidorg/wallet-engine'
+import { setPlatform, consoleLogger } from '@kaleidoswap/wallet-engine'
 
 setPlatform({ storage, runtime, logger: consoleLogger })
 ```
@@ -113,7 +113,7 @@ setPlatform({ storage, runtime, logger: consoleLogger })
 `KaleidoswapSwap` 把 KaleidoSwap 的 **RFQ** 流程 —— 报价、执行、状态 —— 包装在领域类型 `Quote` 和 `SwapResult` 之后，因此没有任何 SDK 类型越过边界。
 
 ```ts
-import { KaleidoswapSwap } from '@kaleidorg/wallet-engine/swap'
+import { KaleidoswapSwap } from '@kaleidoswap/wallet-engine/swap'
 
 const swap = new KaleidoswapSwap(rlnAccount, { baseUrl: 'https://api.signet.kaleidoswap.com' })
 

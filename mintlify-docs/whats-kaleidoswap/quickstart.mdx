@@ -160,17 +160,17 @@ The Swap SDK adds non-custodial swaps to any wallet or app. This lists the route
 
 <CodeGroup>
 ```bash TypeScript
-npm install @kaleidorg/swap-sdk
+npm install kaleidoswap
 ```
 
 ```bash Python
-pip install kaleidorg_swap_sdk
+pip install kaleidoswap
 ```
 </CodeGroup>
 
 <CodeGroup>
 ```typescript TypeScript
-import { init, SwapClient } from "@kaleidorg/swap-sdk";
+import { init, SwapClient } from "kaleidoswap";
 
 await init();
 const client = SwapClient.forNetwork("signet");
@@ -182,7 +182,7 @@ console.log(Object.keys(submarine), Object.keys(reverse));
 
 ```python Python
 import asyncio
-import kaleidorg_swap_sdk as sdk
+import kaleidoswap as sdk
 
 async def main():
     client = sdk.SwapClient.default(sdk.Network.SIGNET)

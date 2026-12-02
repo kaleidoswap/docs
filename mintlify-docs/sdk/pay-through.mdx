@@ -19,7 +19,7 @@ The payout leg has **no hash lock**: the maker controls it. The payer's Lightnin
 The maker must have pay-through enabled. The client needs no WebAssembly initialization:
 
 ```typescript TypeScript
-import { PayThroughClient } from "@kaleidorg/swap-sdk/pay-through";
+import { PayThroughClient } from "kaleidoswap/pay-through";
 
 const pay = new PayThroughClient({
   makerUrl: "https://maker.signet.kaleidoswap.com/v2",
@@ -60,7 +60,7 @@ It refuses an order that differs from the request: another destination, another 
 
 Other error codes exported by the subpath: `PAY_THROUGH_IDEMPOTENCY_MISMATCH` (the request differs from the original), `PAY_THROUGH_IDEMPOTENCY_SCOPE_MISMATCH` (different credentials), and `PAY_THROUGH_IDEMPOTENCY_EXPIRED` (the original order expired or is no longer awaiting payment: reconcile it before creating a new one).
 
-Requests time out after `timeoutMs` (30 seconds by default) and accept an optional `signal`. `PayThroughClient` also takes an `orgKey` for [partner attribution](/sdk/partner-attribution).
+Requests time out after `timeoutMs` (30 seconds by default) and accept an optional `signal`. `PayThroughClient` also takes an `apiKey`, your [partner key](/sdk/partner-attribution).
 
 ## If something goes wrong
 

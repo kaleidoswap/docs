@@ -108,7 +108,7 @@ The signet maker does not offer atomic pairs yet; `atomic.pairs()` returns them 
 An atomic swap moves both legs in one Bitcoin transaction. There is no HTLC and no refund. The SDK quotes, verifies, and tracks; rgb-lib accepts the offer, signs the proposal, and accepts the transfers.
 
 ```typescript TypeScript
-import { AtomicSwaps, SwapClient, ATOMIC_BTC_TO_USDT_RGB } from "@kaleidorg/swap-sdk";
+import { AtomicSwaps, SwapClient, ATOMIC_BTC_TO_USDT_RGB } from "kaleidoswap";
 
 const atomic = new AtomicSwaps(new SwapClient(makerUrl));
 

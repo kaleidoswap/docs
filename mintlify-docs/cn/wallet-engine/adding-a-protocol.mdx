@@ -11,7 +11,7 @@ description: "实现 IProtocolAdapter，添加一条能力清单记录并注册�
 从 [`examples/minimal-adapter/MemoAdapter.ts`](https://github.com/kaleidoswap/wallet-engine/blob/main/examples/minimal-adapter/MemoAdapter.ts) 开始 —— 它用大约 170 行无依赖代码、基于一个内存钱包实现了完整的 `IProtocolAdapter` 契约。它是满足该契约的最小实现，本来就是拿来复制的。
 
 ```ts
-import type { ICoreProtocolAdapter, IRgbOperations } from '@kaleidorg/wallet-engine'
+import type { ICoreProtocolAdapter, IRgbOperations } from '@kaleidoswap/wallet-engine'
 
 export class MyAdapter implements ICoreProtocolAdapter & IRgbOperations {
   readonly protocolName = 'MYPROTO'

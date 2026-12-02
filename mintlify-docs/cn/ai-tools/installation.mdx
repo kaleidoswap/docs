@@ -10,7 +10,7 @@ description: "安装 KaleidoSwap AI 工具：MCP 服务器网关、KaleidoAgent 
 |---------|-------------|---------------|
 | **[MCP 服务器](#mcp-servers)** | `npx -y kaleido-mcp` | Node.js 20+，一个 MCP 宿主客户端 |
 | **[KaleidoAgent](#kaleidoagent)** | 克隆仓库并从源码构建 | Node.js 20+、KaleidoCLI、Nanobot、一个 LLM API 密钥 |
-| **[KaleidoMind](#kaleidomind)** | 随桌面应用一起提供，在你自己的宿主中 `npm install @kaleidorg/mind`，或构建仓库用于开发 | 项目模板需要 Node.js；仅本地推理需要 QVAC |
+| **[KaleidoMind](#kaleidomind)** | 随桌面应用一起提供，在你自己的宿主中 `npm install @kaleidoswap/mind`，或构建仓库用于开发 | 项目模板需要 Node.js；仅本地推理需要 QVAC |
 
 <Warning>
   可以先在无资金条件下试用：MCP 市场查询不需要钱包，Mind 提供离线示例。连接钱包时使用测试网络，并避免提交或分享种子。`dry_run` 是 KaleidoAgent 的设置，不是 MCP 或 Mind 的通用选项。
@@ -29,7 +29,7 @@ KALEIDO_NETWORK=signet npx -y kaleido-mcp
   请将命令加入客户端配置，再发起工具调用。
 </Note>
 
-Spark 和 Liquid 钱包是可选的，普通的 `npx` 不会安装它们。如需启用，请运行 `npx -y -p kaleido-mcp -p @tetherto/wdk-wallet-spark -p @kaleidorg/wdk-wallet-liquid kaleido-mcp`，并设置 `WDK_SEED` / `LIQUID_MNEMONIC`。
+Spark 和 Liquid 钱包是可选的，普通的 `npx` 不会安装它们。如需启用，请运行 `npx -y -p kaleido-mcp -p @tetherto/wdk-wallet-spark -p @kaleidoswap/wdk-wallet-liquid kaleido-mcp`，并设置 `WDK_SEED` / `LIQUID_MNEMONIC`。
 
 使用 RGB 工具还需要一个 RGB Lightning Node。[KaleidoCLI](/cn/cli/installation) 可以在 Docker 中运行一个 signet 节点，完整流程见[构建本地 RGB 代理](/cn/ai-tools/build-local-rgb-agent)。
 
@@ -56,7 +56,7 @@ KaleidoMind 是嵌入宿主应用中的引擎，而不是一个独立安装的�
 ### 先试用离线项目
 
 ```bash
-npm create @kaleidorg/mind my-agent
+npm create @kaleidoswap/mind my-agent
 cd my-agent
 npm install
 npm run start:offline
@@ -76,10 +76,10 @@ npm run start:offline
 ### 在你自己的 Node.js 应用中 {#in-your-own-nodejs-app}
 
 ```bash
-npm install @kaleidorg/mind @qvac/sdk
+npm install @kaleidoswap/mind @qvac/sdk
 ```
 
-`@qvac/sdk` 是可选的 peer 依赖，因此引擎在没有它的情况下也能配合 mock provider 运行。快速上手见 [`@kaleidorg/mind` README](https://www.npmjs.com/package/@kaleidorg/mind)，[kaleido-mind 仓库](https://github.com/kaleidoswap/kaleido-mind)中还有可运行的示例（`examples/node-minimal`、`examples/rgb-agent`）。
+`@qvac/sdk` 是可选的 peer 依赖，因此引擎在没有它的情况下也能配合 mock provider 运行。快速上手见 [`@kaleidoswap/mind` README](https://www.npmjs.com/package/@kaleidoswap/mind)，[kaleido-mind 仓库](https://github.com/kaleidoswap/kaleido-mind)中还有可运行的示例（`examples/node-minimal`、`examples/rgb-agent`）。
 
 ### 从源码构建，用于开发
 

@@ -41,7 +41,7 @@ Its vertically integrated stack spans end-user applications such as the Desktop 
 The stack is vertically integrated: the same SDKs power every client we ship and every third-party integration, so each surface talks to the same swap engine, the same protocols, and the same liquidity.
 
 - **Clients & integrators** — Desktop, Extension, Mobile, and Web App, alongside third-party wallets, neobanks, payment processors, and AI agents building on the same interfaces.
-- **Integration layer** — the Swap SDK (`@kaleidorg/swap-sdk`: TypeScript, Python, React Native, and Rust) for non-custodial swaps against the maker, and `@kaleidorg/wallet-engine` for wallet primitives (TypeScript). [Start with the SDK →](/sdk/introduction)
+- **Integration layer** — the Swap SDK (`kaleidoswap`: TypeScript, Python, React Native, and Rust) for non-custodial swaps against the maker, and `@kaleidoswap/wallet-engine` for wallet primitives (TypeScript). [Start with the SDK →](/sdk/introduction)
 - **Protocols** — Bitcoin on-chain and Lightning, plus the Bitcoin Layer protocols swaps can settle on. [How it works →](/whats-kaleidoswap/background)
 - **Liquidity layer** — the KaleidoSwap LSP bootstraps liquidity today; external market makers join from 2027.
 - **Intelligence layer** — KaleidoMind, the self-hosted AI brain (QVAC runtime, Skills and MCP libraries, fine-tuned models), and KaleidoAgent, an autonomous trading agent that runs against a local model or Claude and OpenAI. [Explore AI Tools →](/ai-tools/introduction)
@@ -104,7 +104,7 @@ Build on KaleidoSwap with our SDKs, APIs, and AI Tools:
 
 <Steps>
   <Step title="Install the Swap SDK">
-    `npm install @kaleidorg/swap-sdk` for TypeScript, `pip install kaleidorg_swap_sdk` for Python.
+    `npm install kaleidoswap` for TypeScript, `pip install kaleidoswap` for Python.
     [Installation →](/sdk/installation)
   </Step>
 
@@ -126,7 +126,7 @@ Build on KaleidoSwap with our SDKs, APIs, and AI Tools:
 
 <CodeGroup>
 ```typescript TypeScript
-import { init, SwapClient } from "@kaleidorg/swap-sdk";
+import { init, SwapClient } from "kaleidoswap";
 
 await init();
 const client = SwapClient.forNetwork("signet");
@@ -138,7 +138,7 @@ console.log(reverse.BTC["L-BTC"]);
 
 ```python Python
 import asyncio
-import kaleidorg_swap_sdk as sdk
+import kaleidoswap as sdk
 
 async def main():
     client = sdk.SwapClient.default(sdk.Network.SIGNET)

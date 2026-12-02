@@ -37,7 +37,7 @@ KALEIDO_NETWORK=signet npx -y kaleido-mcp
   并输出安装提示。启用方法：
 
   ```bash
-  npx -y -p kaleido-mcp -p @tetherto/wdk-wallet-spark -p @kaleidorg/wdk-wallet-liquid kaleido-mcp
+  npx -y -p kaleido-mcp -p @tetherto/wdk-wallet-spark -p @kaleidoswap/wdk-wallet-liquid kaleido-mcp
   ```
 </Note>
 
@@ -75,7 +75,7 @@ PORT=3010 KALEIDO_NETWORK=signet WDK_SEED="word1 word2 ..." node dist/index.js
 |---------|----------|--------------|
 | `KALEIDO_NETWORK` | 否 | `signet`（默认）或 `mainnet`。设置[网络预设](#network-preset)中的默认值 |
 | `WDK_SEED` | 使用 Spark 工具时必需 | Spark 钱包的 BIP-39 助记词，同时需要可选包 `@tetherto/wdk-wallet-spark`。两者缺一服务器仍能启动，只是 Spark 工具会被禁用 |
-| `LIQUID_MNEMONIC` | 使用 Liquid 工具时必需 | Liquid 钱包的 BIP-39 助记词，同时需要可选包 `@kaleidorg/wdk-wallet-liquid` |
+| `LIQUID_MNEMONIC` | 使用 Liquid 工具时必需 | Liquid 钱包的 BIP-39 助记词，同时需要可选包 `@kaleidoswap/wdk-wallet-liquid` |
 | `SPARK_NETWORK` | 否 | 覆盖预设中的 Spark 网络：`MAINNET`，或代表 Spark 测试网络的 `REGTEST` |
 | `SPARK_SCAN_API_KEY` | 否 | SparkScan API 密钥 |
 | `SPARK_USDT_TOKEN` | 否 | 默认的 Spark 代币标识符 |
@@ -92,7 +92,7 @@ PORT=3010 KALEIDO_NETWORK=signet WDK_SEED="word1 word2 ..." node dist/index.js
 
 排查集成问题时，请核对实际安装的包版本。使用 QVAC 的 Mind 宿主需要
 `@qvac/sdk >=0.20.0`。`kaleidoswap_submarine_*` 工具还需要可选的
-`@kaleidorg/swap-sdk` 包，以及 Node.js 22 或更新版本。
+`kaleidoswap` 包，以及 Node.js 22 或更新版本。
 工具出现在目录中不代表钱包、节点或可选依赖已配置完成。
 `/health` 成功仅表示 HTTP 进程正在运行。
 

@@ -1,68 +1,35 @@
 ---
 title: "Attribute Swaps to Your Organization"
 sidebarTitle: "Attribute Swaps to Your Organization"
-description: "Attribute the swaps your app creates to your partner organization with the Swap SDK, using a public organization key in client-side code or a secret organization API key on servers"
+description: "Attribute the swaps your app creates to your partner organization and add your partner fee with the Swap SDK, using the public kld_ partner key from the partner panel"
 ---
 
-A partner organization can have the swaps it originates attributed to it, so the volume and fees it drives show up in its own statistics. Attribution is opt-in. Without it, every client creates unattributed swaps.
+A partner organization can have the swaps it originates attributed to it, so the volume and fees it drives show up in its own statistics, and can add its own fee on top of the maker's price. Both come from one key. Attribution is opt-in. Without a key, every client gets the public price and creates unattributed swaps.
 
-| | Organization key | Organization API key |
-|---|---|---|
-| Where | Client-side code: web pages, extensions, mobile and desktop apps | Servers and native backends only |
-| What it is | The 64-hex x-only public key registered in the partner panel | A secret: `kld_test_…` (signet, staging) or `kld_live_…` (mainnet) |
-| Sent as | `X-Kaleido-Org-Key`, on swap creation only | `Authorization: Bearer …`, on every request to the maker |
-| Grants | Attribution only | Attribution, the organization's own rate-limit budget, and access to a partners-only maker |
+## The partner key is public
 
-A client carries one or the other, never both. The maker rejects a request with both as `400 attribution_conflict`.
+The key comes from the KaleidoSwap partner panel: `kld_test_…` for signet and staging, `kld_live_…` for mainnet. It is a **public partner identifier**, not a secret. Build it into your app as a constant, in a web page, a worker, a browser extension, a mobile or desktop app, or a server. A key:
 
-Neither credential authorizes a claim, a refund, or any movement of funds. The per-swap `swapAuth` does that, and it stays separate.
+- attributes the swap to your organization;
+- carries your partner fee, set on the key in the partner panel, which the maker adds on top of its own price;
+- never gives a lower price, higher limits, or a rate-limit budget of its own, so anyone who copies it out of your app gains nothing.
 
-## Organization keys (client-side)
+The partner fee comes only from the key. There is no per-request fee option.
 
-The key is a **label, not a credential**. Anyone can copy it, so it buys the caller no rate limit, discount, or access of its own. That is what makes it safe to ship in a bundle. The private half is used only to claim a revenue-share payout on the organization's own machine; no KaleidoSwap software asks for it.
+The key authorizes nothing: no claim, no refund, no movement of funds, and no partner panel access. The per-swap `swapAuth` does that, and it stays separate.
 
-<CodeGroup>
-```typescript TypeScript
-import { init, createKaleidoOrgClient } from "@kaleidorg/swap-sdk";
-
-await init();
-const client = createKaleidoOrgClient({
-  makerUrl: "https://maker.signet.kaleidoswap.com/v2",
-  orgKey: import.meta.env.VITE_KALEIDOSWAP_ORG_KEY,
-});
-```
-
-```python Python
-client = sdk.SwapClient.kaleido_org("https://maker.signet.kaleidoswap.com/v2", ORG_KEY, None)
-```
-
-```rust Rust
-use kaleidorg_swap_sdk::kaleido::{KaleidoOrgClient, KaleidoOrgClientOptions, OrgKey};
-
-let client = KaleidoOrgClient::new(KaleidoOrgClientOptions {
-    maker_url: "https://maker.signet.kaleidoswap.com/v2".to_string(),
-    org_key: org_key_hex.parse::<OrgKey>()?,
-    timeout: None,
-})?;
-```
-</CodeGroup>
-
-- The key is sent only on `POST /v2/swap/{submarine,reverse,chain}`, `POST /v2/swap/pay`, and the corridor's `POST /v1/swap`, and only to `makerUrl`, which must be `https` unless it is a loopback address.
-- A value that is not a valid curve point is rejected locally.
-- The maker answers each creation with `X-Kaleido-Attribution: none | api_key | org_key`. If an org-keyed creation comes back as anything else, the swap still goes ahead and the SDK logs a warning.
-- A page on another origin needs the maker's edge to allow `X-Kaleido-Org-Key` in CORS. An extension's host permissions make that moot.
-- `PayThroughClient` and `kaleidoswapHttpTransport` take an `orgKey` option too.
-
-## Organization API keys (servers)
+## Build an attributed client
 
 <CodeGroup>
 ```typescript TypeScript
-import { init, createKaleidoMakerClient } from "@kaleidorg/swap-sdk";
+import { init, createKaleidoMakerClient } from "kaleidoswap";
+
+const KALEIDOSWAP_PARTNER_KEY = "kld_test_…";
 
 await init();
 const client = createKaleidoMakerClient({
   makerUrl: "https://maker.signet.kaleidoswap.com/v2",
-  apiKey: process.env.KALEIDOSWAP_API_KEY!,
+  apiKey: KALEIDOSWAP_PARTNER_KEY,
 });
 
 client.apiKeyEnvironment; // "test"
@@ -70,31 +37,61 @@ client.apiKeyId;          // the key id shown in the partner panel
 ```
 
 ```python Python
+KALEIDOSWAP_PARTNER_KEY = "kld_test_…"
+
 client = sdk.SwapClient.kaleido_maker(
-    "https://maker.signet.kaleidoswap.com/v2", os.environ["KALEIDOSWAP_API_KEY"], None
+    "https://maker.signet.kaleidoswap.com/v2", KALEIDOSWAP_PARTNER_KEY, None
 )
 ```
 
 ```rust Rust
-use kaleidorg_swap_sdk::kaleido::{ApiKey, KaleidoMakerClient, KaleidoMakerClientOptions};
+use kaleidoswap::kaleido::{ApiKey, KaleidoMakerClient, KaleidoMakerClientOptions};
+
+const KALEIDOSWAP_PARTNER_KEY: &str = "kld_test_…";
 
 let client = KaleidoMakerClient::new(KaleidoMakerClientOptions {
     maker_url: "https://maker.signet.kaleidoswap.com/v2".to_string(),
-    api_key: std::env::var("KALEIDOSWAP_API_KEY")?.parse::<ApiKey>()?,
+    api_key: KALEIDOSWAP_PARTNER_KEY.parse::<ApiKey>()?,
     timeout: None,
 })?;
 ```
 </CodeGroup>
 
-The result is an ordinary client with every route available. How the key is protected:
+The result is an ordinary client with every route available. In React Native, use `SwapClient.kaleidoMaker`.
 
-- It is sent only to the configured maker URL, never to Esplora or a second maker. The URL must be `https` (or loopback) and may not carry userinfo.
-- Native clients decline redirects. In the browser `fetch` owns redirects, so a hop away from the maker is reported after the fact instead.
-- Nothing renders the secret: Rust's `Debug` redacts it, and Python and JavaScript expose only the key ID and environment.
-- A malformed key is rejected locally instead of reaching the maker as a `401`, the same answer a revoked key gets.
+The same key goes elsewhere as an option:
 
-<Warning>
-**Never ship an API key in client-side code.** It is valid until revoked and has no origin binding, so anyone holding it can attribute swaps to your organization or exhaust its limits. In TypeScript, `createKaleidoMakerClient` throws in a page, a Web, shared, or service worker, and a browser extension unless you pass `allowBrowser: true`. In React Native, `SwapClient.kaleidoMaker` throws in an app unless you pass `{ allowMobile: true }`. Use `createKaleidoOrgClient` in client-side code instead.
-</Warning>
+| Where | Option |
+|---|---|
+| [The `KaleidoSwap` API](/sdk/kaleidoswap) | `apiKey` (`api_key` in Python, React Native, and Rust) |
+| [`PayThroughClient`](/sdk/pay-through) | `apiKey` |
+| `kaleidoswapHttpTransport` for the [Arkade venue](/sdk/arkade) | `{ apiKey }` as its second argument |
 
-Error reporters that capture local variables (Sentry's `includeLocalVariables` or `with_locals`, `pytest --showlocals`) can read the key off a stack frame. Scrub `apiKey` in their before-send hook.
+## The partner fee
+
+The client sends the key on every request to the maker, the pair cards included, so amounts and the `pairHash` come from your own card. That card's `fees.percentage` already includes your partner fee: compute amounts from it as usual. Your part is shown separately:
+
+| Where | The partner fee line |
+|---|---|
+| Pair cards | `fees.partnerPercentage` (`partner_percentage` in Python and Rust), your part of `percentage`; absent without a key |
+| `KaleidoSwap` quotes | `fees.partner`, next to `fees.maker` and `fees.miner`; `fromAmount − toAmount = maker + partner + miner` |
+| Pay-through creates | `fees.partner`, next to `fees.swap`; `0` without a partner fee |
+
+## What the maker answered
+
+A key the maker does not recognise (unknown, revoked, or for the other environment) is not an error. The maker answers with the public price, creates the swap unattributed, and says so in `X-Kaleido-Attribution: none`, so an app with a rotated key keeps swapping. Read the answer to notice it:
+
+| Client | Where |
+|---|---|
+| TypeScript `SwapClient`, `KaleidoSwap`, `PayThroughClient` | `lastAttribution` |
+| Python, React Native, and Rust clients and `KaleidoSwap` | `last_attribution()` |
+| A pay-through create | `attribution` on the result |
+
+`"api_key"` means the maker priced or stored the request for your organization. The last-attribution getters describe the latest response the client saw, shared by concurrent calls; for one pay-through create, read `attribution` on its result. In a browser on another origin, the maker's edge must expose the header for it to be readable.
+
+## How the key travels
+
+- It is sent as `Authorization: Bearer …`, only to the configured maker URL, never to Esplora or a second maker.
+- The maker URL must be `https` unless it is a loopback address, and may not carry userinfo.
+- Redirects are declined, in the browser as on a server.
+- A value that cannot be a key is rejected locally.

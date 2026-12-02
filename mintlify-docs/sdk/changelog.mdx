@@ -1,10 +1,72 @@
 ---
 title: "Swap SDK Changelog"
 sidebarTitle: "Changelog"
-description: "Swap SDK release history with new features and breaking changes for each version of @kaleidorg/swap-sdk, kaleidorg_swap_sdk, and the React Native package"
+description: "Swap SDK release history with new features and breaking changes for each version of kaleidoswap (npm, PyPI, Rust) and kaleidoswap-react-native"
 ---
 
 All four packages (Rust, Python, TypeScript, React Native) share one version number. Each entry lists breaking changes first. The full history, including fixes, is in the repository's [CHANGELOG.md](https://github.com/kaleidoswap/swap-sdk/blob/trunk/CHANGELOG.md).
+
+## 0.17.0 (2026-11-23)
+
+### One name on every registry: `kaleidoswap`
+
+| | Up to 0.16.0 | From 0.17.0 |
+|---|---|---|
+| npm | `@kaleidorg/swap-sdk` | `kaleidoswap` |
+| npm (React Native) | `@kaleidorg/swap-sdk-react-native` | `kaleidoswap-react-native` |
+| PyPI | `kaleidorg-swap-sdk` | `kaleidoswap` |
+| Python import | `kaleidorg_swap_sdk` | `kaleidoswap` |
+| Rust crate and import | `kaleidorg-swap-sdk` / `kaleidorg_swap_sdk` | `kaleidoswap` |
+
+The rename changes only names. To migrate, swap the dependency and replace the old name in imports (`@kaleidorg/swap-sdk/arkade` becomes `kaleidoswap/arkade`). The old packages stay published and are deprecated. The React Native package's `./arkade` entry still re-exports the venue from `@kaleidorg/swap-sdk`; see [Installation](/sdk/installation#react-native).
+
+### Breaking changes
+
+- **Organization keys are removed.** Swaps are attributed with the `kld_` [partner key](/sdk/partner-attribution) alone. Gone: `createKaleidoOrgClient`, `SwapClient.forKaleidoOrg`, the `orgKey` getter and options (`PayThroughClient`, `kaleidoswapHttpTransport`), `KaleidoOrgClientOptions`, `ORG_KEY_HEADER`, and `normalizeOrgKey` in TypeScript; `SwapClient.kaleido_org` and `org_key` in Python; `KaleidoOrgClient`, `OrgKey`, and `MakerAttribution::OrgKey` in Rust. `MakerAttribution` drops `"org_key"`.
+- **TypeScript: `allowBrowser` is removed** from `createKaleidoMakerClient` and `forKaleidoMaker`. Passing it is an unknown-option error.
+- **Rust: `elements` 0.27 and `secp256k1` 0.33.** Rust callers that build or inspect `elements` types move to 0.27. The crate root re-exports `DisplayHex` instead of `ToHex`: call `to_lower_hex_string()` where you called `to_hex()`.
+
+### Added
+
+- `kaleidoswapHttpTransport` takes the partner key as `apiKey`, so Arkade corridor swaps are attributed like `/v2` swaps.
+- Rust: `new_refund_with_utxo` on `BtcSwapTx` and `LiquidSwapTx`, and `new_claim_with_utxo` is public.
+
+### Changed
+
+- A claim reads its lockup only from your chain client. While your indexer has not seen the lockup yet, building the claim fails and can be retried.
+
+## 0.16.0 (2026-11-20)
+
+### The partner key is public and carries the partner fee
+
+- The `kld_` key is a public partner identifier: ship it in the app. `createKaleidoMakerClient`, `SwapClient.kaleidoMaker` (React Native), and `PayThroughClient({ apiKey })` run in pages, workers, extensions, and apps without an opt-in.
+- The key is sent on every request to the maker, pair cards included. `KaleidoSwap` takes it as `apiKey` (`api_key`).
+- The partner fee is shown as `fees.partnerPercentage` on pair cards, and as `fees.partner` on `KaleidoSwap` quotes and pay-through creates.
+- The maker's `X-Kaleido-Attribution` answer is returned as `lastAttribution` (`last_attribution()`), and as `attribution` on a pay-through create.
+- Rust struct literals for `SubmarineFees`, `ReverseFees`, `ChainFees`, `Fees`, and `KaleidoSwapOptions` gain a field.
+
+See [Attribute swaps to your organization](/sdk/partner-attribution).
+
+### Fixed
+
+- Chain and reverse payout floors charge the pair card's fee on the converted payout, so a BTC → L-USDT chain create whose claim matches the card is accepted.
+- Chain and reverse swaps recognize `transaction.refunded.confirmed`.
+
+## 0.15.0 (2026-11-17)
+
+### Breaking changes
+
+- **`SwapSigner` signs instead of handing out a key.** It implements `publicKey`, `derivePreimage`, `signSchnorr`, `musigNonce`, and `musigPartialSign` (snake_case in Python and Rust) in place of `deriveKey`, so keys can stay in a hardware wallet or a remote signer. `mnemonicSigner` / `MnemonicSigner` keep working unchanged.
+- **The Arkade venue moves to `@arkade-os/sdk` 0.5 and `@arkade-os/swap` 0.1.** The venue's public surface is unchanged; update the peer dependencies.
+- Rust callers of `SwapFlows`, `DefaultFlows::new`, and `KaleidoSwap::with_seams` follow new signatures.
+
+### Changed
+
+- `KaleidoSwap` prices claims and refunds from your chain backend's fee estimates instead of a flat 2 sat/vB. The new `feePolicy` option sets the target, a floor and ceiling per chain, and `maxFeePercent`; a spend above that share fails with `FEE_TOO_HIGH` and is retried. `feeSatPerVb` fixes the rate. See [The KaleidoSwap API](/sdk/kaleidoswap#set-up).
+
+### Fixed
+
+- A submarine refund takes the script path only once the lockup's timelock has matured.
 
 ## 0.14.2 (2026-11-10)
 
@@ -83,7 +145,7 @@ Recommended for every 0.14.0 user of the `KaleidoSwap` API.
 - **`SwapScript.fromRestored`** rebuilds scripts from restore entries.
 - **Lightning address and LNURL-pay lookup:** `resolveLightningAddress` / `resolve_lightning_address`.
 - **Corridor discovery card:** `corridorCard()` and `corridorCardRaw()`.
-- **Esplora chain-data helpers** in `@kaleidorg/swap-sdk/chain-data`.
+- **Esplora chain-data helpers** in `kaleidoswap/chain-data`.
 - **Transaction recovery** from saved hex: `BtcLikeTransaction.fromHex`.
 - `SwapWsApi.close()` (TypeScript) and `shutdown()` (Python) stop a status stream.
 
@@ -115,7 +177,7 @@ Recommended for every 0.14.0 user of the `KaleidoSwap` API.
 
 - Swap responses are checked on every route: hashlock, timeout height and encoding, lockup txid, claim preimage, counterparty key, and dust.
 - Multi-output claims and refunds.
-- `@kaleidorg/swap-sdk/pay-through`, a client for the maker's pay-through API.
+- `kaleidoswap/pay-through`, a client for the maker's pay-through API.
 
 ## 0.9.0 (2026-09-23)
 

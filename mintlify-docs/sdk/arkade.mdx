@@ -18,14 +18,14 @@ Funding the lockup **is** accepting the quote: there is no separate accept step.
 The SDK splits the work in two:
 
 - **`IntentsCorridor`** talks to the maker: discovery card, quotes, and status. It is in the core of every runtime.
-- **The Arkade venue** (`@kaleidorg/swap-sdk/arkade`, TypeScript and React Native) does what needs an Arkade wallet: funding, claiming, refunding, and recovery.
+- **The Arkade venue** (`kaleidoswap/arkade`, TypeScript and React Native) does what needs an Arkade wallet: funding, claiming, refunding, and recovery.
 
 `ARKD` appears in the maker's pair catalogue, but `createReverseSwap({ to: "ARKD" })` is refused: use the corridor.
 
 ## Setup
 
 ```bash
-npm install @kaleidorg/swap-sdk @arkade-os/sdk @arkade-os/swap
+npm install kaleidoswap @arkade-os/sdk @arkade-os/swap
 ```
 
 You need an Arkade wallet from `@arkade-os/sdk`. The corridor speaks to the same maker URL as the rest of the SDK.
@@ -33,7 +33,7 @@ You need an Arkade wallet from `@arkade-os/sdk`. The corridor speaks to the same
 ## Discover the corridor
 
 ```typescript TypeScript
-import { SwapClient, IntentsCorridor } from "@kaleidorg/swap-sdk";
+import { SwapClient, IntentsCorridor } from "kaleidoswap";
 
 const corridor = new IntentsCorridor(SwapClient.forNetwork("signet"));
 const card = await corridor.card(); // null when the maker does not serve the corridor
@@ -47,7 +47,7 @@ A refusal is an answer, not an error: it comes back as a value.
 
 <CodeGroup>
 ```typescript Receive on Arkade
-import { isRfqQuote, newRfqId } from "@kaleidorg/swap-sdk";
+import { isRfqQuote, newRfqId } from "kaleidoswap";
 
 const answer = await corridor.quoteLightningReceive({
   rfq_id: newRfqId(),
@@ -87,7 +87,7 @@ import {
   ArkadeIntentsVenue,
   InMemoryArkadeSwapStore,
   kaleidoswapHttpTransport,
-} from "@kaleidorg/swap-sdk/arkade";
+} from "kaleidoswap/arkade";
 
 const venue = new ArkadeIntentsVenue({
   wallet,                                   // your @arkade-os/sdk wallet
@@ -105,7 +105,7 @@ await venue.notifyFunded(record.id, txid);
 
 Call `venue.reconcile()` from your own scheduler (an interval in Node, `chrome.alarms` in an MV3 extension). Each pass claims funded receives, refunds matured sends, and settles records from chain evidence. The venue runs no timers of its own and does not trust status messages from the relay.
 
-On React Native, import the venue from `@kaleidorg/swap-sdk-react-native/arkade`.
+On React Native, import the venue from `kaleidoswap-react-native/arkade`, and install its peers as described in [Installation](/sdk/installation#react-native).
 
 ## If something goes wrong
 

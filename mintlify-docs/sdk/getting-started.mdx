@@ -18,7 +18,7 @@ This page takes you from nothing to a finished swap on signet, in TypeScript.
 ## 1. Install
 
 ```bash
-npm install @kaleidorg/swap-sdk
+npm install kaleidoswap
 ```
 
 ## 2. List what the maker trades
@@ -26,7 +26,7 @@ npm install @kaleidorg/swap-sdk
 No keys, no funds. If this prints routes, the SDK and the maker are both reachable.
 
 ```typescript routes.ts
-import { init, SwapClient } from "@kaleidorg/swap-sdk";
+import { init, SwapClient } from "kaleidoswap";
 
 await init();
 const client = SwapClient.forNetwork("signet");
@@ -53,7 +53,7 @@ Each route has a **card** with its limits (in sats for BTC and L-BTC) and its fe
 You pay a Lightning invoice and receive L-BTC on Liquid. The [`KaleidoSwap` API](/sdk/kaleidoswap) does it in three calls: `quote` prices the route, `start` creates the swap, and following the swap claims the L-BTC for you.
 
 ```typescript swap.ts
-import { createKaleidoSwap, FileStore, isQuote, mnemonicSigner } from "@kaleidorg/swap-sdk";
+import { createKaleidoSwap, FileStore, isQuote, mnemonicSigner } from "kaleidoswap";
 
 const kaleido = await createKaleidoSwap({
   network: "signet",

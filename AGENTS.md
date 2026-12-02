@@ -12,7 +12,7 @@ Source of [docs.kaleidoswap.com](https://docs.kaleidoswap.com), built with Mintl
 |---|---|
 | `mintlify-docs/docs.json` | Navigation for both languages, theme, navbar, redirects |
 | `mintlify-docs/openapi.json` | Public `/v2` API spec of the maker. Shared by both languages, never translated |
-| `mintlify-docs/sdk/` | `@kaleidorg/swap-sdk`, the SDK integrators use against the maker |
+| `mintlify-docs/sdk/` | `kaleidoswap`, the SDK integrators use against the maker |
 | `mintlify-docs/cli/` | KaleidoCLI, plus `cli/node-sdk/` for `kaleido-sdk` (the Node SDK the CLI, MCP server and Desktop app use) |
 | `mintlify-docs/api-reference/` | API overview and integration guides; endpoint pages come from `openapi.json` |
 | `mintlify-docs/{whats-kaleidoswap,desktop-app,extensions,ai-tools,wallet-engine}/` | Product sections, one per navigation tab |

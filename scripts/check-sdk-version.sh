@@ -3,7 +3,7 @@
 # Compares the SDK versions documented in mintlify-docs/snippets/versions.mdx
 # against the latest releases published on npm:
 #
-#   swapSdkVersion  -> @kaleidorg/swap-sdk
+#   swapSdkVersion  -> kaleidoswap
 #   nodeSdkVersion  -> kaleido-sdk
 #
 # This check WARNS, it never fails. A mismatch is not necessarily wrong: npm may
@@ -17,7 +17,7 @@ set -uo pipefail
 SNIPPET="mintlify-docs/snippets/versions.mdx"
 
 CHECKS=(
-  "swapSdkVersion|@kaleidorg/swap-sdk|https://registry.npmjs.org/@kaleidorg%2Fswap-sdk/latest"
+  "swapSdkVersion|kaleidoswap|https://registry.npmjs.org/kaleidoswap/latest"
   "nodeSdkVersion|kaleido-sdk|https://registry.npmjs.org/kaleido-sdk/latest"
 )
 

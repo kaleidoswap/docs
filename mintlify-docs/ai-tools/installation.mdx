@@ -10,7 +10,7 @@ Each AI surface installs independently. Pick the one that matches what you are b
 |---------|-------------|---------------|
 | **[MCP servers](#mcp-servers)** | `npx -y kaleido-mcp` | Node.js 20+, an MCP host |
 | **[KaleidoAgent](#kaleidoagent)** | Clone and build from source | Node.js 20+, KaleidoCLI, Nanobot, an LLM API key |
-| **[KaleidoMind](#kaleidomind)** | Ships inside the Desktop App, `npm install @kaleidorg/mind` for your own host, or build the repo for development | Node.js for the starter; QVAC only for on-device inference |
+| **[KaleidoMind](#kaleidomind)** | Ships inside the Desktop App, `npm install @kaleidoswap/mind` for your own host, or build the repo for development | Node.js for the starter; QVAC only for on-device inference |
 
 <Warning>
   You can start without funds: MCP market reads need no wallet, and Mind has an offline example. When connecting a wallet, use test networks and keep seeds out of committed or shared files. `dry_run` is a KaleidoAgent setting, not a global MCP or Mind option.
@@ -29,7 +29,7 @@ KALEIDO_NETWORK=signet npx -y kaleido-mcp
   Add the command to your client's configuration, then request a tool call.
 </Note>
 
-Spark and Liquid wallets are optional and not installed by plain `npx`. To enable them, run `npx -y -p kaleido-mcp -p @tetherto/wdk-wallet-spark -p @kaleidorg/wdk-wallet-liquid kaleido-mcp` and set `WDK_SEED` / `LIQUID_MNEMONIC`.
+Spark and Liquid wallets are optional and not installed by plain `npx`. To enable them, run `npx -y -p kaleido-mcp -p @tetherto/wdk-wallet-spark -p @kaleidoswap/wdk-wallet-liquid kaleido-mcp` and set `WDK_SEED` / `LIQUID_MNEMONIC`.
 
 For the RGB tools you also need an RGB Lightning Node. [KaleidoCLI](/cli/installation) runs one on signet in Docker, see [Build a Local RGB Agent](/ai-tools/build-local-rgb-agent) for the full path.
 
@@ -56,7 +56,7 @@ KaleidoMind is an engine for your application. Start with its offline project te
 ### Try the offline starter
 
 ```bash
-npm create @kaleidorg/mind my-agent
+npm create @kaleidoswap/mind my-agent
 cd my-agent
 npm install
 npm run start:offline
@@ -77,10 +77,10 @@ The fastest path. The [Desktop App](/desktop-app/getting-started/installation) b
 ### In your own Node.js app
 
 ```bash
-npm install @kaleidorg/mind @qvac/sdk
+npm install @kaleidoswap/mind @qvac/sdk
 ```
 
-`@qvac/sdk` is an optional peer dependency, so the engine also runs without it against a mock provider. The [`@kaleidorg/mind` README](https://www.npmjs.com/package/@kaleidorg/mind) has the quickstart, and the [kaleido-mind repository](https://github.com/kaleidoswap/kaleido-mind) carries runnable examples (`examples/node-minimal`, `examples/rgb-agent`).
+`@qvac/sdk` is an optional peer dependency, so the engine also runs without it against a mock provider. The [`@kaleidoswap/mind` README](https://www.npmjs.com/package/@kaleidoswap/mind) has the quickstart, and the [kaleido-mind repository](https://github.com/kaleidoswap/kaleido-mind) carries runnable examples (`examples/node-minimal`, `examples/rgb-agent`).
 
 ### From source, for development
 

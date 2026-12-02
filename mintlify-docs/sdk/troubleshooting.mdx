@@ -9,7 +9,7 @@ description: "Fix common Swap SDK problems: WebAssembly loading, network and cha
 Every rejection that reaches the Rust engine is an `Error` with a stable `code`. Narrow it with `isKaleidoSwapError`:
 
 ```typescript TypeScript
-import { isKaleidoSwapError } from "@kaleidorg/swap-sdk";
+import { isKaleidoSwapError } from "kaleidoswap";
 
 try {
   await client.createReverseSwap("signet", request);
@@ -28,7 +28,7 @@ try {
 
 Values rejected by the generated WebAssembly glue before Rust sees them stay plain JavaScript errors. The common one is a `TypeError` from passing a `number` where a `bigint` is declared.
 
-In Python, errors are raised as `kaleidorg_swap_sdk.Error` variants.
+In Python, errors are raised as `kaleidoswap.Error` variants.
 
 The `KaleidoSwap` API reports its own failures as a `SwapError`, narrowed with `isSwapError`. Its codes are listed in [The KaleidoSwap API](/sdk/kaleidoswap#errors).
 
@@ -40,7 +40,7 @@ The `KaleidoSwap` API reports its own failures as a `SwapError`, narrowed with `
   </Accordion>
 
   <Accordion title="React Native: native module missing at first import">
-    With pnpm 10+, add `@kaleidorg/swap-sdk-react-native` to `onlyBuiltDependencies` so its install script fetches the binaries. If the release archive could not be downloaded, reinstall once GitHub is reachable. Expo Go is not supported; use a development build.
+    With pnpm 10+, add `kaleidoswap-react-native` to `onlyBuiltDependencies` so its install script fetches the binaries. If the release archive could not be downloaded, reinstall once GitHub is reachable. Expo Go is not supported; use a development build.
   </Accordion>
 
   <Accordion title="Python: no wheel for my platform">
@@ -91,8 +91,12 @@ The `KaleidoSwap` API reports its own failures as a `SwapError`, narrowed with `
     Arkade is not a Boltz route. Use `IntentsCorridor` and the Arkade venue. See [Lightning ↔ Arkade](/sdk/arkade).
   </Accordion>
 
-  <Accordion title="Organization key or API key rejected locally">
-    The value is malformed: an organization key must be a valid 64-hex x-only point, and an API key must look like `kld_test_…` or `kld_live_…`. The maker URL must be `https` unless it is a loopback address. A client cannot carry both credentials.
+  <Accordion title="Partner key rejected locally">
+    The value is malformed: a partner key must look like `kld_test_…` or `kld_live_…`. The maker URL must be `https` unless it is a loopback address, and may not carry userinfo.
+  </Accordion>
+
+  <Accordion title="Swaps are not attributed to my organization">
+    The maker did not recognise the partner key: it is unknown, revoked, or for the other environment (`kld_test_…` against mainnet, or `kld_live_…` against signet). The swap still goes ahead at the public price. Check `lastAttribution` (`last_attribution()` in Python): `"none"` confirms it. See [Attribute swaps to your organization](/sdk/partner-attribution#what-the-maker-answered).
   </Accordion>
 </AccordionGroup>
 

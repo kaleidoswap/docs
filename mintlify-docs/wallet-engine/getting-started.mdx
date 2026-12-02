@@ -1,7 +1,7 @@
 ---
 title: "Getting Started with the Wallet Engine"
 sidebarTitle: "Getting Started"
-description: "Install @kaleidorg/wallet-engine, run the offline tour, and drive your first cross-protocol route and unified receive URI"
+description: "Install @kaleidoswap/wallet-engine, run the offline tour, and drive your first cross-protocol route and unified receive URI"
 ---
 
 ## Run it before you install it
@@ -20,15 +20,15 @@ It prints the capability manifest, routes three destinations, builds a BIP321 UR
 
 <CodeGroup>
 ```bash pnpm
-pnpm add @kaleidorg/wallet-engine
+pnpm add @kaleidoswap/wallet-engine
 ```
 
 ```bash npm
-npm install @kaleidorg/wallet-engine
+npm install @kaleidoswap/wallet-engine
 ```
 
 ```bash yarn
-yarn add @kaleidorg/wallet-engine
+yarn add @kaleidoswap/wallet-engine
 ```
 </CodeGroup>
 
@@ -46,17 +46,16 @@ Importing the root barrel pulls in **no** protocol SDK, and each adapter lazy-lo
 
 | You import… | Also install |
 |---|---|
-| `@kaleidorg/wallet-engine/adapters/wdk` (Spark) | `@tetherto/wdk-wallet-spark` |
-| `…/adapters/wdk` (RGB/RLN) | `@kaleidorg/wdk-wallet-rln` |
-| `…/adapters/wdk/wasm-liquid` | `@kaleidorg/wdk-wallet-liquid` |
+| `@kaleidoswap/wallet-engine/adapters/wdk` (Spark) | `@tetherto/wdk-wallet-spark` |
+| `…/adapters/wdk/wasm-liquid` | `@kaleidoswap/wdk-wallet-liquid` |
 | `…/adapters/wdk/wasm-rgb` | `@utexo/rgb-lib-wasm` |
 | `…/adapters/wdk` (Arkade) | `@arkade-os/wdk` |
-| `…/swap` | `@kaleidorg/wdk-protocol-swap-kaleidoswap` (+ `@kaleidorg/swap-sdk` for the Boltz chain-swap venue) |
+| `…/swap` | `kaleidoswap` for the Boltz chain-swap venue |
 | `…/format` | `kaleido-sdk` |
 
 ```bash
-# RGB/RLN + Liquid only, for example
-pnpm add @kaleidorg/wallet-engine @kaleidorg/wdk-wallet-rln @kaleidorg/wdk-wallet-liquid
+# Liquid only, for example
+pnpm add @kaleidoswap/wallet-engine @kaleidoswap/wdk-wallet-liquid
 ```
 
 <Note>
@@ -71,9 +70,9 @@ import {
   CrossProtocolRouter,
   buildUnifiedReceiveURI,
   aggregateForLite,
-} from '@kaleidorg/wallet-engine'
+} from '@kaleidoswap/wallet-engine'
 // Adapters live behind the SDK-bearing subpath, so the root stays SDK-free.
-import { createWdkRegistry } from '@kaleidorg/wallet-engine/adapters/wdk'
+import { createWdkRegistry } from '@kaleidoswap/wallet-engine/adapters/wdk'
 
 // 1. Build a registry of WDK-backed adapters (pick the protocols you want).
 const registry = createWdkRegistry({ enabled: ['RGB_LN', 'LIQUID', 'SPARK'] })
@@ -107,7 +106,7 @@ const uri = buildUnifiedReceiveURI({
 The engine never touches platform APIs. Each host injects storage, a CSPRNG and a clock once at startup, which is what lets the same engine run unchanged on React Native (SecureStore/MMKV), the extension (`chrome.storage`) and Node.
 
 ```ts
-import { setPlatform, consoleLogger } from '@kaleidorg/wallet-engine'
+import { setPlatform, consoleLogger } from '@kaleidoswap/wallet-engine'
 
 setPlatform({
   storage: myStorageProvider,   // IStorageProvider

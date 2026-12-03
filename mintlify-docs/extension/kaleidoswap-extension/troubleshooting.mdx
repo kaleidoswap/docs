@@ -37,7 +37,8 @@ description: "Fix node connection, payment, and DApp provider problems in the Ka
     2. Refresh the web page
     3. Check that the extension is **enabled** for the site
     4. Confirm the DApp uses a standard provider -- the KaleidoSwap Extension injects `window.webln` (WebLN), `window.webbtc`, `window.nostr` (NIP-07), `window.bitcoin`, and `window.rgb`
-    5. Some apps wait for a ready event -- the extension dispatches `webln:ready`, `webbtc:ready`, `nostr:ready`, `bitcoin:ready`, and `rgb:ready`
+    5. If another wallet is installed, it may own those generic names -- the KaleidoSwap providers are always available under `window.kaleidoswap`
+    6. Some apps wait for a ready event -- the extension dispatches `webln:ready`, `webbtc:ready`, `nostr:ready`, `bitcoin:ready`, `rgb:ready`, and `kaleidoswap:ready`
   </Accordion>
 </AccordionGroup>
 

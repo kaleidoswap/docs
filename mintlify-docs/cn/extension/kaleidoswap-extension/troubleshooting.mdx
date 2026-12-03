@@ -37,7 +37,8 @@ description: "解决 KaleidoSwap 扩展中的节点连接、支付和 DApp 提�
     2. 刷新网页
     3. 检查扩展是否对该站点**已启用**
     4. 确认 DApp 使用的是标准提供方——KaleidoSwap 扩展注入 `window.webln`（WebLN）、`window.webbtc`、`window.nostr`（NIP-07）、`window.bitcoin` 和 `window.rgb`
-    5. 有些应用会等待就绪事件——扩展会派发 `webln:ready`、`webbtc:ready`、`nostr:ready`、`bitcoin:ready` 和 `rgb:ready`
+    5. 如果安装了其他钱包，这些通用名称可能被其占用——KaleidoSwap 的提供方始终可通过 `window.kaleidoswap` 访问
+    6. 有些应用会等待就绪事件——扩展会派发 `webln:ready`、`webbtc:ready`、`nostr:ready`、`bitcoin:ready`、`rgb:ready` 和 `kaleidoswap:ready`
   </Accordion>
 </AccordionGroup>
 

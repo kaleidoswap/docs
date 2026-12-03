@@ -14,11 +14,12 @@ KaleidoSwap 扩展会把标准钱包提供方注入浏览器页面，DApp 在获
 - **`window.nostr`** — 完整的 [NIP-07](https://github.com/nostr-protocol/nips/blob/master/07.md) 提供方，用于 Nostr 事件签名与加密。
 - **`window.bitcoin`** — Bitcoin Wallet Standard 提供方（Unisat／OKX／Leather 风格），部分 DApp 会探测它来获取链上账户。
 - **`window.rgb`** — KaleidoSwap 专有的 RGB 资产提供方：发行、接收、发送和跟踪资产；接入闪电节点后还可通过闪电网络收付资产。
+- **`window.kaleidoswap`** — 以 KaleidoSwap 名称暴露的同一组提供方，即使通用键名已被其他钱包占用也能访问（见[下文](#安装了其他钱包时如何连接-kaleidoswap)）。
 
 ### 工作原理
 
 1. KaleidoSwap 扩展的**内容脚本**被注入网页
-2. 内容脚本加载**注入脚本**，添加 `window.webln`、`window.webbtc`、`window.nostr`、`window.bitcoin` 和 `window.rgb`
+2. 内容脚本加载**注入脚本**，添加 `window.webln`、`window.webbtc`、`window.nostr`、`window.bitcoin`、`window.rgb` 和 `window.kaleidoswap`
 3. DApp 调用这些提供方上的方法
 4. 请求被路由到 KaleidoSwap 扩展的**后台 service worker**
 5. 敏感操作会触发确认或权限提示
@@ -32,6 +33,26 @@ KaleidoSwap 扩展会把标准钱包提供方注入浏览器页面，DApp 在获
 - `nostr:ready`
 - `bitcoin:ready`
 - `rgb:ready`
+- `kaleidoswap:ready`
+
+### 安装了其他钱包时如何连接 KaleidoSwap
+
+通用键名（`window.webln`、`window.webbtc`、`window.nostr`、`window.bitcoin`、`window.rgb`）归最先注入的钱包所有。如果同时安装了其他钱包，`window.bitcoin` 可能属于 UniSat 或 OKX，`window.webln` 可能属于 Alby，此时 DApp 就无法访问 KaleidoSwap 的提供方。
+
+扩展还会以自己的名称暴露同一组提供方，其他钱包不会使用该名称，页面也无法替换它：
+
+```js
+window.kaleidoswap; // { isKaleidoSwap: true, webln, webbtc, bitcoin, rgb, nostr }
+```
+
+这些对象与通用键名上的对象相同，授权流程也相同。需要专门使用本钱包的 DApp 应优先使用该命名空间，再回退到通用键名：
+
+```js
+const bitcoin = window.kaleidoswap?.bitcoin ?? window.bitcoin;
+const rgb = window.kaleidoswap?.rgb ?? window.rgb;
+```
+
+请通过特性检测 `window.kaleidoswap`（或等待 `kaleidoswap:ready` 事件）来判断其是否存在，不要假定它一定存在。
 
 ### 错误码
 

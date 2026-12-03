@@ -14,11 +14,12 @@ The extension injects:
 - **`window.nostr`** — full [NIP-07](https://github.com/nostr-protocol/nips/blob/master/07.md) provider for Nostr event signing and encryption.
 - **`window.bitcoin`** — a Bitcoin Wallet Standard provider (Unisat/OKX/Leather-style) that some DApps probe for on-chain accounts.
 - **`window.rgb`** — a KaleidoSwap-specific provider for RGB assets: issue, receive, send and track assets, and, with a Lightning node, pay and receive them over Lightning.
+- **`window.kaleidoswap`** — the same providers under the KaleidoSwap name, reachable even when another wallet owns the generic keys (see [below](#reaching-kaleidoswap-when-other-wallets-are-installed)).
 
 ### How It Works
 
 1. The KaleidoSwap Extension's **content script** is injected into web pages
-2. The content script loads an **injected script** that adds `window.webln`, `window.webbtc`, `window.nostr`, `window.bitcoin`, and `window.rgb`
+2. The content script loads an **injected script** that adds `window.webln`, `window.webbtc`, `window.nostr`, `window.bitcoin`, `window.rgb`, and `window.kaleidoswap`
 3. DApps call methods on those providers
 4. Requests are routed to the KaleidoSwap Extension **background service worker**
 5. Sensitive operations trigger a confirmation or permission prompt
@@ -32,6 +33,26 @@ The injected script dispatches ready events (both with and without the colon, fo
 - `nostr:ready`
 - `bitcoin:ready`
 - `rgb:ready`
+- `kaleidoswap:ready`
+
+### Reaching KaleidoSwap When Other Wallets Are Installed
+
+The generic keys (`window.webln`, `window.webbtc`, `window.nostr`, `window.bitcoin`, `window.rgb`) belong to whichever wallet is injected first. When another wallet is also installed, `window.bitcoin` may be UniSat's or OKX's and `window.webln` may be Alby's, and the KaleidoSwap providers would be out of reach.
+
+The extension also exposes the same providers under its own name, which no other wallet uses and the page cannot replace:
+
+```js
+window.kaleidoswap; // { isKaleidoSwap: true, webln, webbtc, bitcoin, rgb, nostr }
+```
+
+The objects are the same as on the generic keys, with the same approval flow. A DApp that wants this wallet specifically should prefer the namespace and fall back to the generic keys:
+
+```js
+const bitcoin = window.kaleidoswap?.bitcoin ?? window.bitcoin;
+const rgb = window.kaleidoswap?.rgb ?? window.rgb;
+```
+
+Feature-detect `window.kaleidoswap` (or wait for `kaleidoswap:ready`) rather than assuming it exists.
 
 ### Error Codes
 

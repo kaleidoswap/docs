@@ -341,6 +341,7 @@
                   "POST /v2/swap/submarine",
                   "GET /v2/swap/submarine/{id}/preimage",
                   "POST /v2/swap/submarine/{id}/refund",
+                  "POST /v2/swap/submarine/{id}/rgb-lock",
                   "GET /v2/swap/submarine/{id}/transaction"
                 ]
               },
@@ -352,6 +353,7 @@
                   "POST /v2/swap/reverse",
                   "POST /v2/swap/reverse/{id}/claim",
                   "POST /v2/swap/reverse/{id}/refund",
+                  "GET /v2/swap/reverse/{id}/rgb-lock",
                   "GET /v2/swap/reverse/{id}/transaction",
                   "GET /v2/swap/reverse/{invoice}/bip21"
                 ]

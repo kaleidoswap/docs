@@ -1919,6 +1919,74 @@
         ]
       }
     },
+    "/v2/swap/reverse/{id}/rgb-lock": {
+      "get": {
+        "tags": [
+          "Reverse swaps"
+        ],
+        "summary": "Get the RGB lock",
+        "operationId": "get_reverse_lock",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Swap id (ULID).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The maker's lock consignment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RgbLockConsignment"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong `X-Swap-Auth` credential for this swap.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not an RGB reverse swap, or the maker has not sent its lock yet.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database, RGB wallet or master seed unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "SwapAuth": []
+          }
+        ],
+        "description": "For a USDT-RGB reverse swap: the maker's lock consignment, once it has locked the asset. Accept it with rgb-lib's `accept_htlc_consignment`."
+      }
+    },
     "/v2/swap/reverse/{id}/transaction": {
       "get": {
         "tags": [
@@ -2373,6 +2441,100 @@
           },
           "503": {
             "description": "Database, signing key, Lightning node, Bitcoin chain backend, or RGB indexer unavailable. RGB validation outages include Retry-After; retry the same request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "SwapAuth": []
+          }
+        ]
+      }
+    },
+    "/v2/swap/submarine/{id}/rgb-lock": {
+      "post": {
+        "tags": [
+          "Submarine swaps"
+        ],
+        "summary": "Hand over the RGB lock",
+        "description": "For a USDT-RGB submarine swap: after your rgb-lib wallet locked the asset into the HTLC (with no transport endpoint), post its consignment here. Posting again replaces an earlier consignment while the lock is unverified.",
+        "operationId": "submit_submarine_lock",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Swap id (ULID).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RgbLockConsignment"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Stored; the maker accepts it once the lock has `minConfirmations`."
+          },
+          "400": {
+            "description": "Malformed consignment, txid or vout.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong `X-Swap-Auth` credential for this swap.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not an RGB submarine, or its lock is already verified or refused for good.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body over 2 MiB."
+          },
+          "429": {
+            "description": "This swap or this caller already has a lock consignment in flight; retry after `Retry-After`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database or master seed unavailable.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4885,7 +5047,7 @@
       },
       "RgbLock": {
         "type": "object",
-        "description": "The RGB lock of a swap whose deposit (submarine) or payout (reverse) is\nan RGB asset in the swap tree's P2TR output. **Submarine:** the taker's rgb-lib `send` pays a witness recipient:\n`recipientId` (the HTLC script) with `WitnessData { amount_sat: htlcSat,\nblinding }`, assigning `amount` of `assetId`, and posts the consignment to\n`transportEndpoints`. The maker pays the invoice once the lock has\n`minConfirmations` and it holds exactly `amount` on the HTLC output; after\n`timeoutBlockHeight` the taker can reclaim through the refund leaf, with a\ncolored spend (an uncolored one burns the asset). **Reverse:** once the hold invoice is paid (held) the maker's rgb-lib send\npays `htlcSat` to `scriptPubkey` assigning `amount` of `assetId`, and\nposts the consignment to `transportEndpoints` under `recipientId`; the\nlock txid is then on `GET /v2/swap/reverse/{id}/transaction`. The taker\naccepts it with `blinding`, waits for `minConfirmations`, and claims\nthrough the claim leaf with a colored spend of the HTLC alone (output 0 an\nOP_RETURN commitment): `htlcSat` pays the claim at `claimFeeRate` and\nleaves a 546-sat colored output, so the taker needs no BTC of their own. The claim reveals the preimage, which settles the hold. An uncolored\nspend burns the asset. After `timeoutBlockHeight` the maker refunds.",
+        "description": "The RGB lock of a swap whose deposit (submarine) or payout (reverse) is\nan RGB asset in the swap tree's P2TR output. **Submarine:** the taker's rgb-lib `send` pays a witness recipient:\n`recipientId` (the HTLC script) with `WitnessData { amount_sat: htlcSat,\nblinding }`, assigning `amount` of `assetId` with no transport endpoint,\nand hands the consignment over on `POST /v2/swap/submarine/{id}/rgb-lock`.\nThe maker pays the invoice once the lock has\n`minConfirmations` and it holds exactly `amount` on the HTLC output; after\n`timeoutBlockHeight` the taker can reclaim through the refund leaf, with a\ncolored spend (an uncolored one burns the asset). **Reverse:** once the hold invoice is paid (held) the maker's rgb-lib send\npays `htlcSat` to `scriptPubkey` assigning `amount` of `assetId`; its\nconsignment, txid and HTLC output are then on\n`GET /v2/swap/reverse/{id}/rgb-lock`. The taker accepts it with\n`blinding`, waits for `minConfirmations`, and claims\nthrough the claim leaf with a colored spend of the HTLC alone (output 0 an\nOP_RETURN commitment): `htlcSat` pays the claim at `claimFeeRate` and\nleaves a 546-sat colored output, so the taker needs no BTC of their own.\nThe claim reveals the preimage, which settles the hold. An uncolored\nspend burns the asset. After `timeoutBlockHeight` the maker refunds.",
         "required": [
           "assetId",
           "amount",
@@ -4893,7 +5055,6 @@
           "blinding",
           "htlcSat",
           "scriptPubkey",
-          "transportEndpoints",
           "minConfirmations"
         ],
         "properties": {
@@ -4945,13 +5106,6 @@
           "scriptPubkey": {
             "type": "string",
             "description": "The HTLC output script (hex), the same P2TR as `address` /\n`lockupAddress`."
-          },
-          "transportEndpoints": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "RGB proxy the lock consignment is posted to."
           }
         }
       },
@@ -5414,6 +5568,32 @@
             "description": "Callback URL."
           }
         }
+      },
+      "RgbLockConsignment": {
+        "type": "object",
+        "description": "An RGB lock consignment and the witness output it anchors the lock to.",
+        "required": [
+          "consignment",
+          "txid",
+          "vout"
+        ],
+        "properties": {
+          "consignment": {
+            "type": "string",
+            "description": "The rgb-lib transfer consignment, base64."
+          },
+          "txid": {
+            "type": "string",
+            "description": "The lock transaction id."
+          },
+          "vout": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The HTLC output of the lock transaction.",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
       }
     },
     "securitySchemes": {

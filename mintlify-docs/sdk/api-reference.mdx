@@ -74,6 +74,8 @@ The maker API client. In TypeScript it comes from `SwapClient.forNetwork`, `new 
 | `acceptQuote(id, amount, swapAuth)` | `accept_quote(id, amount, swap_auth)` | Accept a re-quote |
 | `submarineTx(id)` / `reverseTx(id)` / `chainTxs(id)` | `get_submarine_tx` / `get_reverse_tx` / `get_chain_txs` | Lockup transactions the maker knows about |
 | `submarinePreimage(id)` | `get_submarine_preimage(id)` | The preimage of a paid submarine swap |
+| `postSubmarineRgbLock(id, lock, swapAuth)` | `post_submarine_rgb_lock(id, lock, swap_auth)` | Hand the maker a USDT-RGB submarine's lock consignment |
+| `getReverseRgbLock(id, swapAuth)` | `get_reverse_rgb_lock(id, swap_auth)` | The maker's lock consignment of a USDT-RGB reverse swap |
 | `swapRestore(xpub, path?)` | `swap_restore(...)` | Swaps created with an xpub's keys |
 | `swapRestoreIndex(xpub, path?)` | `swap_restore_index(...)` | Highest key index the maker has seen |
 | `recoverSwapAuth(id, secretKey)` | `recover_swap_auth(...)` | Recover a swap's `swapAuth` with its key |

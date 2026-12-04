@@ -1,0 +1,113 @@
+---
+title: "Failed Swaps and Refunds"
+sidebarTitle: "Failed Swaps and Refunds"
+description: "What happens when a Swap SDK swap does not complete: which routes can leave funds locked, how the KaleidoSwap API refunds them, what waits for a timeout, and what your app should do"
+---
+
+A swap either completes on both sides or neither moves. If it does not complete, whoever locked funds takes them back.
+
+What your app does depends on the route and on whether you use the [`KaleidoSwap` API](/sdk/kaleidoswap) or the swap engine.
+
+## What comes back, and how
+
+| Route | If the swap fails | Your app |
+|---|---|---|
+| Lightning → on-chain (reverse) | Nothing of yours is locked on chain. Your Lightning payment is a hold that the maker releases or that expires. The phase is `failed` | Nothing |
+| On-chain → Lightning (submarine), funded | You take your lockup back. The phase goes `refundable`, `refunding`, `refunded` | Nothing with `KaleidoSwap`. With the engine, [build the refund](/sdk/claims-and-refunds) |
+| On-chain → Lightning (submarine), never funded | Nothing is locked. The phase is `failed` | Start a new swap |
+| Chain → chain | You take your lockup back | Engine only: [build the refund](/sdk/chain-swaps) |
+| L-USDT, USDT-RGB, Arkade, pay-through | Refunds follow each guide | Engine only. See [other routes](#other-routes) |
+
+A reverse swap never becomes `refundable`: there is no lockup of yours to recover, whatever status the maker reports.
+
+## What the KaleidoSwap API does
+
+Following a swap, or running `resume()`, refunds a funded submarine swap on its own.
+
+| Maker status | Phase |
+|---|---|
+| `invoice.failedToPay`, `transaction.lockupFailed` (wrong amount) | `refundable` |
+| `swap.expired`, `transaction.failed` | `refundable` if your funding was seen, otherwise `failed` |
+| `transaction.refunded` | `refunded` |
+
+A swap that expired while nothing was following it is still refunded if its lockup holds funds. The SDK asks your chain backend, not the maker. If it cannot read the chain it decides nothing, and the swap keeps its phase until the next try.
+
+Once a swap is `refundable`, the SDK:
+
+1. Asks the maker to co-sign a refund to your `refundAddress`. There is no timeout to wait for.
+2. If the maker will not co-sign, waits until the lockup's timeout and spends it alone. This path never depends on the maker.
+3. Moves to `refunding` when the refund is broadcast, and to `refunded` once your chain backend shows it confirmed.
+
+The refund pays an on-chain fee at `feeSatPerVb`, so the amount that comes back is the lockup minus that fee.
+
+## Handle the outcome
+
+`settled()` rejects for every ending except `settled`, a refunded swap included. Read the phase to tell them apart.
+
+<CodeGroup>
+```typescript TypeScript
+import { isSwapError } from "kaleidoswap";
+
+try {
+  await swap.settled();
+} catch (error) {
+  if (!isSwapError(error)) throw error;
+
+  switch (swap.phase) {
+    case "refunded":   // your funds are back at the refund address
+      break;
+    case "refundable": // the refund has not gone out yet; see below
+      break;
+    default:           // "failed": nothing was locked
+      break;
+  }
+}
+```
+
+```python Python
+try:
+    await swap.settled()
+except sdk.Error.Swap as error:
+    phase = swap.phase().name.lower()
+    # "refunded": your funds are back at the refund address
+    # "refundable": the refund has not gone out yet; see below
+    # "failed": nothing was locked
+```
+</CodeGroup>
+
+`phases()` ends on the final phase in the same way, so check `swap.phase` after the loop.
+
+## When a refund has to wait
+
+| What you see | Why | What to do |
+|---|---|---|
+| `phases()` or `settled()` keeps waiting in `refundable` | The maker will not co-sign and the timeout has not been reached, or the maker or your chain backend is unreachable | Nothing. The wait ends by itself |
+| `settled()` rejects and `swap.phase` is still `refundable` | The refund failed for a reason waiting does not fix, for example your chain backend rejected the transaction | Fix the cause, then call `resume()` or `swap.refund()` |
+| `resume()` lists the swap in `errors` | The refund cannot be spent yet | Call `resume()` again later |
+| The swap stays in `awaiting_funding` and `resume()` reports `CHAIN_UNREACHABLE` | The SDK cannot read your chain backend, so it cannot tell whether a lockup holds funds | Fix the backend and call `resume()` |
+
+A swap moves only while something follows it or `resume()` runs. A refund never goes out while your app is closed. Call `resume()` when the app starts and, on mobile, when it returns to the foreground. See [Common mistakes](/sdk/common-mistakes#not-resuming-on-start).
+
+`swap.refund()` unwinds a `refundable` swap on demand. Calling it again after a refund was broadcast returns the record without sending a second one. On any other phase it fails.
+
+Do not refund a swap that `KaleidoSwap` started with the swap engine. Two drivers on one swap can send two refunds.
+
+## Keep what a refund needs
+
+A refund needs the swap's record, your swap key, and the refund address you gave at `start`. The record comes from your [store](/sdk/keys-and-recovery#the-swap-store): do not delete it until the swap is `settled`, `refunded`, or `failed`.
+
+If you lost the store, restore the swap from your mnemonic and refund through the script path after the timeout. See [Restoring swaps](/sdk/keys-and-recovery#restoring-swaps). Restore covers BTC and L-BTC swaps. L-USDT, USDT-RGB, and Arkade swaps need their original create response.
+
+## Other routes
+
+`KaleidoSwap` serves BTC and L-BTC submarine and reverse swaps. For the other routes the refund is yours to build with the swap engine:
+
+| Route | Refund |
+|---|---|
+| Chain → chain | Refund the source lockup. See [Move funds between chains](/sdk/chain-swaps) |
+| L-USDT submarine | A caller-funded PSET, because the Liquid fee is paid in L-BTC. See [Pay Lightning from on-chain](/sdk/submarine-swaps#paying-from-other-assets) |
+| USDT-RGB | See [Swap BTC and USDT on RGB](/sdk/rgb-swaps) |
+| Arkade | Through the Arkade venue. See [Lightning to and from Arkade](/sdk/arkade) |
+| Pay-through | The hold is released if the maker never pays out. See [Pay an address from Lightning](/sdk/pay-through) |
+
+The engine's `canRefund` and `refundSubmarineSwap` decide whether a refund is possible now, and build it. See [Claims and refunds](/sdk/claims-and-refunds#stateless-reconciliation-helpers-typescript).

@@ -170,7 +170,7 @@ Following a swap is what moves it: the SDK claims when the maker's lockup confir
 - `phases()` yields every phase change and ends on a final phase. Check `swap.phase` afterwards.
 - `settled()` resolves with the record when the swap settles, and rejects with a `SwapError` if it is refunded or fails.
 
-A swap moves only while something follows it or `resume()` runs. Keep following until it ends. See [Swap states](/sdk/swap-states#phases) for every phase.
+A swap moves only while something follows it or `resume()` runs. Keep following until it ends. See [Swap states](/sdk/swap-states#phases) for every phase, and [Failed swaps and refunds](/sdk/failed-swaps) for what to do when a swap does not settle.
 
 ## Resume at startup
 

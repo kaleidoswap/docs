@@ -6,6 +6,20 @@ description: "Swap SDK release history with new features and breaking changes fo
 
 All four packages (Rust, Python, TypeScript, React Native) share one version number. Each entry lists breaking changes first. The full history, including fixes, is in the repository's [CHANGELOG.md](https://github.com/kaleidoswap/swap-sdk/blob/trunk/CHANGELOG.md).
 
+## 0.18.0 (2026-12-02)
+
+### Breaking changes
+
+- **USDT-RGB lock consignments move over the maker API.** The maker no longer exchanges HTLC lock consignments through an RGB proxy, and a create response's `rgb` object no longer carries `transportEndpoints`. `RgbLock.transportEndpoints` and `RgbHtlcContext.transportEndpoints` are removed; a `transportEndpoints` sent by an older maker is ignored.
+
+### Added
+
+- `RgbLockConsignment` (`consignment` in base64, `txid`, `vout`).
+- `postSubmarineRgbLock` / `post_submarine_rgb_lock`: a submarine taker locks with rgb-lib's `send` and no transport endpoint, then posts the consignment to the maker. Posting again replaces a consignment rgb-lib refused, until the pay deadline.
+- `getReverseRgbLock` / `get_reverse_rgb_lock`: a reverse taker reads the maker's lock consignment and accepts it with rgb-lib's `accept_htlc_consignment`.
+
+Both calls take the swap's `swapAuth`. See [Swap BTC and USDT on RGB](/sdk/rgb-swaps#fund-or-accept-the-lock).
+
 ## 0.17.0 (2026-11-23)
 
 ### One name on every registry: `kaleidoswap`

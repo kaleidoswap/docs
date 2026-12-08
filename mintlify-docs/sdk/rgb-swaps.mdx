@@ -63,8 +63,37 @@ Amounts: `rgb.amount` is in contract units (six decimals for USDT-RGB); `rgb.htl
 
 ### Fund or accept the lock
 
-- **Submarine:** your rgb-lib wallet funds the HTLC with the asset.
-- **Reverse:** your rgb-lib wallet accepts the maker's lock consignment and validates the asset proofs. There is no `transaction.confirmed` event for reverse RGB swaps: enforce lock confirmations through your chain backend and rgb-lib before claiming. Before you pay the invoice, compare the response's `claimFeeRate` with current fees and the remaining timeout.
+Lock consignments travel over the maker API, not through an RGB proxy. Both calls are authenticated with the swap's `swapAuth`.
+
+- **Submarine:** your rgb-lib wallet funds the HTLC with the asset, using `send` with no transport endpoint. Hand the resulting consignment to the maker. If rgb-lib refused a consignment, post a new one; the latest replaces it until the pay deadline.
+- **Reverse:** once the maker has locked, read its consignment, accept it with rgb-lib's `accept_htlc_consignment`, and let rgb-lib validate the asset proofs. There is no `transaction.confirmed` event for reverse RGB swaps: enforce lock confirmations through your chain backend and rgb-lib before claiming. Before you pay the invoice, compare the response's `claimFeeRate` with current fees and the remaining timeout.
+
+<CodeGroup>
+```typescript TypeScript
+// Submarine: after rgb-lib's send locked the asset into the HTLC
+await client.postSubmarineRgbLock(
+  swap.id,
+  { consignment: consignmentBase64, txid: lockTxid, vout: htlcVout },
+  swap.swapAuth,
+);
+
+// Reverse: fetch the maker's lock, then accept it in rgb-lib
+const lock = await client.getReverseRgbLock(reverse.id, reverse.swapAuth);
+// lock.consignment (base64), lock.txid, lock.vout -> accept_htlc_consignment
+```
+
+```python Python
+# Submarine
+await client.post_submarine_rgb_lock(
+    swap.id,
+    sdk.RgbLockConsignment(consignment=consignment_b64, txid=lock_txid, vout=htlc_vout),
+    swap.swap_auth,
+)
+
+# Reverse
+lock = await client.get_reverse_rgb_lock(reverse.id, reverse.swap_auth)
+```
+</CodeGroup>
 
 ### Claim or refund
 

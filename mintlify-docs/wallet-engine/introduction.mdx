@@ -60,13 +60,16 @@ Add a protocol and all four pick it up with no changes to existing protocol code
 
 The engine consumes the KaleidoSwap SDKs internally. Consumers of the engine never import them directly.
 
-```
-your app          rate · extension
-   ↓
-wallet-engine     router · unified receive · manifest · disclosure · adapters
-   ↓
-swap-sdk          swaps against the maker (Boltz-protocol chain swaps, Lightning over Arkade)
-kaleido-sdk       RFQ swaps and RGB Lightning Node access, amount formatting
+```mermaid
+flowchart TD
+    APP["Your App (Rate, Browser Extension, Node)"]
+    WE["@kaleidoswap/wallet-engine — Router · Unified Receive · Manifest · Adapters"]
+    SWAP["kaleidoswap (Swap SDK) — Boltz /v2 Swaps · Arkade Intents"]
+    NODE["kaleido-sdk (Node SDK) — RLN Node Access · RFQ Swaps"]
+
+    APP --> WE
+    WE --> SWAP
+    WE --> NODE
 ```
 
 `kaleidoswap` is the [Swap SDK](/sdk/introduction); `kaleido-sdk` is the [Node SDK](/cli/node-sdk/introduction).

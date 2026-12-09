@@ -16,6 +16,17 @@ The design starts from a hard constraint: small on-device models are slow and un
 
 Most requests never reach the model at all.
 
+```mermaid
+flowchart LR
+    REQ["User Request"] --> T0{"T0 Fast Path (pattern match)"}
+    T0 -- "balance / address / price" --> RES["Instant Result (0 inferences)"]
+    T0 -- "no match" --> T2{"T2 Recipe (ordered skill plan)"}
+    T2 -- "pay / swap / buy" --> CONF["Host onConfirm Gate"]
+    T2 -- "open-ended" --> T1["T1 Agentic Loop (skill-scoped local LLM)"]
+    T1 --> CONF
+    CONF -- "approved" --> EXEC["Execute Tool"]
+```
+
 | Tier | Example | Cost |
 |------|---------|------|
 | `T0` fast path | "balance", "address", "btc price" | Zero inferences, instant |

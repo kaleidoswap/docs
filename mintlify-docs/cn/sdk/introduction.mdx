@@ -10,7 +10,7 @@ KaleidoSDK（`kaleido-sdk`）让钱包开发者能够集成跨比特币、Lightn
 
 两个 SDK 采用相同的 API 设计，各自独立构建：
 
-![KaleidoSDK 架构图：应用通过 KaleidoClient 连接 MakerClient 与 RlnClient 两个子客户端，底层由 HTTP 与 WebSocket 传输层支撑](/assets/images/overview/sdk-architecture.png)
+![KaleidoSDK 架构图：应用通过 KaleidoClient 连接 MakerClient 与 RlnClient 两个子客户端，底层由 HTTP 与 WebSocket 传输层支撑](/assets/images/overview/sdk-architecture.jpg)
 
 你的应用通过 `KaleidoClient` 接入，它提供两个子客户端：**MakerClient** 负责市场操作（报价、原子交换、LSPS1 通道订单），**RlnClient** 负责 RGB Lightning Node 操作（钱包、通道、发票）。两者内部都使用 HTTP 客户端，并可选择使用 WebSocket 进行实时推送。
 

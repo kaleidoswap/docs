@@ -26,27 +26,20 @@ It manages a Lightning and RGB wallet, executes atomic HTLC swaps on the Kaleido
 
 ## Architecture
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│                        KaleidoAgent                          │
-│                                                                │
-│  index.ts (Node.js bootstrap)                                 │
-│    │                                                          │
-│    ├── NanobotManager ──► Nanobot gateway                     │
-│    │     │  (core runtime: scheduling, LLM, MCP, Telegram)    │
-│    │     │                                                    │
-│    │     └── MCP servers (managed by Nanobot)                 │
-│    │           └── kaleido (kaleido-mcp), unified wallet+DEX │
-│    │                                                          │
-│    ├── StatusServer :4242  (bridge API for webapp)            │
-│    │     ├── NanobotTaskRunner  (triggers agent tasks)         │
-│    │     ├── NanobotChatRunner  (wallet assistant chat)        │
-│    │     └── WalletBridge       (live balance cache)           │
-│    │                                                          │
-│    └── Scheduler  (manual / startup task triggers)             │
-│                                                                │
-│  React Dashboard :5173  (Vite + Tailwind)                     │
-└──────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    BOOT["index.ts (Node.js Bootstrap)"]
+    NM["NanobotManager"]
+    NB["Nanobot Gateway (Scheduling · LLM · Telegram · Memory)"]
+    MCP["kaleido-mcp (Unified Wallet + DEX + Payments)"]
+    SS["StatusServer :4242 (TaskRunner · ChatRunner · WalletBridge)"]
+    SCHED["Scheduler (Manual & Startup Triggers)"]
+    UI["React Dashboard :5173"]
+
+    BOOT --> NM --> NB --> MCP
+    BOOT --> SS
+    BOOT --> SCHED
+    UI --> SS
 ```
 
 **Nanobot is the core runtime.** It handles agent execution, cron scheduling, MCP tool integration, Telegram messaging, and memory. Node.js is a thin bridge that boots Nanobot and serves a local control-panel API on `:4242`.

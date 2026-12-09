@@ -77,6 +77,20 @@ The claim must confirm before `timeoutBlockHeight`. If the maker does not cooper
 
 ## Chain: on-chain → on-chain
 
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant M as Maker
+    C->>M: POST /v2/swap/chain (preimageHash, claimPublicKey, refundPublicKey)
+    M-->>C: lockupDetails, claimDetails, swapAuth
+    C->>C: verify both lockup and claim addresses
+    C->>C: fund source-chain lockup
+    M->>M: lock destination-chain funds
+    C->>C: claim destination lockup (reveals preimage)
+    C->>M: POST /v2/swap/chain/{id}/claim (co-sign maker claim)
+    Note over C,M: status: transaction.claimed
+```
+
 | Step | Call |
 |---|---|
 | Create | `POST /v2/swap/chain` with `preimageHash`, `claimPublicKey`, `refundPublicKey`, and one of `userLockAmount` / `serverLockAmount` |
@@ -117,6 +131,20 @@ A status is the maker's report. Check lockups and the chain tip on your own chai
 ## Atomic RGB swaps
 
 Atomic swaps have no lockup and no refund: one transaction moves both legs. The client's rgb-lib wallet signs; the maker signs last and broadcasts.
+
+```mermaid
+sequenceDiagram
+    participant C as Client (rgb-lib)
+    participant M as Maker
+    C->>M: POST /v2/swap/atomic/quote
+    M-->>C: quote + rgb-lib offer
+    C->>C: verify amounts and asset in offer
+    C->>M: POST /v2/swap/atomic/{id}/request
+    M-->>C: unsigned PSBT proposal
+    C->>C: verify inputs/outputs and sign
+    C->>M: POST /v2/swap/atomic/{id}/complete (signed PSBT)
+    M->>M: counter-sign and broadcast single tx
+```
 
 | Step | Call |
 |---|---|

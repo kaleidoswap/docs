@@ -56,7 +56,45 @@ The practical consequences:
 
 Swaps use a **Request for Quote** model settled by hash-locked contracts. The maker prices the trade; the shared preimage makes it atomic.
 
-![Diagram of desktop, browser, and extension clients connecting to an RGB Lightning Node and a Lightning Service Provider, both linked to a chain of hash-locked blocks representing Bitcoin settlement](/assets/images/overview/architecture-overview.png)
+```mermaid
+flowchart TB
+    subgraph Clients["Clients & Integrators"]
+        EXT["Browser Extension"]
+        DESK["Desktop App"]
+        CLI["KaleidoCLI"]
+        AI["AI Agents (MCP / Mind)"]
+        THIRD["Third-Party Apps & Wallets"]
+    end
+
+    subgraph Integration["Integration Layer"]
+        SWSDK["Swap SDK (kaleidoswap)"]
+        WENG["Wallet Engine (@kaleidoswap/wallet-engine)"]
+        NSDK["Node SDK (kaleido-sdk)"]
+    end
+
+    subgraph Layers["Bitcoin Layers"]
+        L1["Bitcoin L1"]
+        LN["Lightning"]
+        RGB["RGB (L1 & LN)"]
+        SPK["Spark"]
+        ARK["Arkade"]
+        LIQ["Liquid"]
+    end
+
+    subgraph Liquidity["Liquidity Layer"]
+        MAKER["KaleidoSwap Maker (/v2 API + Intents)"]
+        LSP["RGB-LSPS1 Channel Provider"]
+    end
+
+    EXT & THIRD --> WENG
+    EXT & THIRD --> SWSDK
+    DESK & CLI & AI --> NSDK
+    WENG --> SWSDK
+    WENG --> Layers
+    SWSDK --> MAKER
+    NSDK --> LSP
+    MAKER & LSP --> Layers
+```
 
 The maker's [`/v2` API](/api-reference/introduction) is wire-compatible with the Boltz swap protocol. Through the Swap SDK, a client:
 

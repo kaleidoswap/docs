@@ -6,6 +6,8 @@ description: "The KaleidoSwap maker's public HTTP API: Boltz-compatible submarin
 
 The KaleidoSwap maker is the counterparty for every swap. Its public API is **wire-compatible with the Boltz `/v2` protocol** for submarine, reverse, and chain swaps, and adds routes for RGB assets, single-transaction atomic swaps, pay-through, swap credentials, and Lightning channel orders.
 
+![KaleidoSwap Maker /v2 API route overview: Submarine, Reverse, Chain, and Atomic RGB / Pay-Through / LSPS1 across Bitcoin, Lightning, Liquid, RGB, and Arkade](/assets/images/overview/maker-api-routes.webp)
+
 <Warning>
 **Use the [Swap SDK](/sdk/introduction) instead of calling this API directly.** Every swap the maker creates must be checked against your own keys before you fund it, and every claim and refund is a transaction you build and sign. The SDK does both. Call the API directly only if you are building your own client, and read [Swap flow](/api-reference/swap-protocol) first.
 </Warning>

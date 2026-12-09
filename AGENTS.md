@@ -19,7 +19,7 @@ Source of [docs.kaleidoswap.com](https://docs.kaleidoswap.com), built with Mintl
 | `mintlify-docs/cn/` | Simplified Chinese, a one-to-one mirror of the English tree |
 | `mintlify-docs/snippets/` | Shared MDX: `versions.mdx`, `feature-video.mdx`, `swap-sdk-setup.mdx` |
 | `mintlify-docs/assets/` | Images, logos, and feature videos (`videos/<name>.mp4` + `<name>.jpg` poster) |
-| `scripts/` | `check-cn-parity.py`, `pin-cn-anchors.py`, `check-sdk-version.sh` |
+| `scripts/` | `check-cn-parity.py`, `pin-cn-anchors.py`, `check-sdk-version.sh`, `render-overview-diagrams.py` |
 
 ## Commands
 
@@ -29,6 +29,7 @@ cd mintlify-docs && mint broken-links  # internal link check
 python scripts/check-cn-parity.py      # en/cn structure, links, anchors
 python scripts/pin-cn-anchors.py       # add --apply to write
 bash scripts/check-sdk-version.sh      # documented versions vs npm (warns only)
+python3 scripts/render-overview-diagrams.py  # regenerate 2x WebP overview diagrams
 ```
 
 Run one `mint dev` at a time: two instances share a cache and serve stale 500s.

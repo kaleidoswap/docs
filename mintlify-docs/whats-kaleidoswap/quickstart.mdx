@@ -1,205 +1,124 @@
 ---
 title: "KaleidoSwap Quickstart"
 sidebarTitle: "Quickstart"
-description: "Set up KaleidoSwap and make your first non-custodial swap in minutes. Install the app, fund your Lightning wallet, and trade Bitcoin L2 assets"
+description: "Set up KaleidoSwap and make your first non-custodial swap in minutes with the Browser Extension, Desktop App, or Swap SDK."
 ---
 
 import { FeatureVideo } from "/snippets/feature-video.mdx";
 
-<CardGroup cols={3}>
-  <Card title="Desktop App" icon="desktop" href="#desktop-app-quickstart">
-    Atomic swaps via the desktop application
-  </Card>
+Choose your path below — the **Browser Extension** is the fastest way to start with no node setup, the **Desktop App** runs a full RGB Lightning Node, and the **Swap SDK** embeds atomic swaps into your own application.
 
-  <Card title="Extension" icon="puzzle-piece" href="#extension-quickstart">
-    A wallet and swaps in your browser
-  </Card>
+<Tabs>
+  <Tab title="Browser Extension">
+    <FeatureVideo name="deposit-options" title="Receive options across Bitcoin layers" portrait />
 
-  <Card title="SDK" icon="code" href="#sdk-quickstart">
-    Integrate KaleidoSwap into your application
-  </Card>
-</CardGroup>
+    <Steps>
+      <Step title="Install the Extension">
+        Download the latest release from [GitHub Releases](https://github.com/kaleidoswap/web-extension/releases) (or build from source), then load it into Chrome, Brave, or Arc.
 
----
+        Full setup and signature verification: [Installation Guide →](/extension/kaleidoswap-extension/installation)
+      </Step>
 
-## Desktop App Quickstart
+      <Step title="Create Wallet">
+        Open the extension and choose **Create New Wallet**:
+        1. Set a secure password
+        2. **Save your 12-word recovery phrase offline**
+        3. Optionally add a passkey and Nostr identity
 
-<FeatureVideo name="desktop-onboarding" title="Setting up a local node and creating a wallet" />
+        <Warning>
+          **Never share your recovery phrase.** Anyone with access to it can spend your funds.
+        </Warning>
+      </Step>
 
-<Steps>
-  <Step title="Download & Install">
-    Download the latest release for your platform:
+      <Step title="Fund Your Wallet">
+        Click **Deposit** on the dashboard and choose a route: Bitcoin on-chain, Lightning, Spark, Arkade, Liquid, or RGB. Copy the address or invoice and send funds from another wallet.
+      </Step>
 
-    - [macOS (Apple Silicon)](https://github.com/kaleidoswap/desktop-app/releases)
-    - [macOS (Intel)](https://github.com/kaleidoswap/desktop-app/releases)
-    - [Windows](https://github.com/kaleidoswap/desktop-app/releases)
-    - [Linux (AppImage)](https://github.com/kaleidoswap/desktop-app/releases)
+      <Step title="Make Your First Swap">
+        Click **Swap** on the dashboard, choose your **From** and **To** assets, review the quote and estimated settlement time, and confirm before the quote expires.
 
-    <Warning>
-      Always verify the binary signatures before installing. [Learn how →](/desktop-app/getting-started/verify-binaries)
-    </Warning>
-  </Step>
+        Details: [Swaps Guide →](/extension/kaleidoswap-extension/swaps)
+      </Step>
+    </Steps>
+  </Tab>
 
-  <Step title="Create Wallet">
-    Launch KaleidoSwap and create a new wallet:
+  <Tab title="Desktop App">
+    <FeatureVideo name="desktop-onboarding" title="Setting up a local node and creating a wallet" />
 
-    1. Click "Create New Wallet"
-    2. **Save your 12-word recovery phrase securely**
-    3. Set a strong password
-    4. Confirm your seed phrase
+    <Steps>
+      <Step title="Download & Verify">
+        Download the latest release for macOS (Apple Silicon / Intel), Windows, or Linux from [GitHub Releases](https://github.com/kaleidoswap/desktop-app/releases) and verify the GPG-signed `SHA256SUMS`.
 
-    <Warning>
-      **Never share your recovery phrase!** Anyone with access to it can steal your funds.
-    </Warning>
-  </Step>
+        Walkthrough: [Verify Binaries →](/desktop-app/getting-started/verify-binaries)
+      </Step>
 
-  <Step title="Deposit Funds">
-    Get your Bitcoin address and deposit funds:
+      <Step title="Create Wallet">
+        Launch KaleidoSwap, click **Create New Wallet**, set a strong password, and **store your 12-word recovery phrase offline**.
+      </Step>
 
-    1. Navigate to "Wallet" → "Receive"
-    2. Copy your Bitcoin address
-    3. Send BTC to this address from your exchange or wallet
-    4. Wait for confirmations (usually 10-60 minutes)
-  </Step>
+      <Step title="Deposit & Open a Channel">
+        Go to **Wallet → Receive** to fund your node with BTC, then open or order a channel under **Channels** with the BTC and RGB capacity you want to trade.
 
-  <Step title="Open a Channel">
-    Connect to a Lightning Service Provider:
+        Guides: [Deposits →](/desktop-app/wallet/deposits) · [Open Channel →](/desktop-app/channels/opening-channel)
+      </Step>
 
-    1. Go to "Channels" → "Open Channel"
-    2. Select an LSP or use the default
-    3. Choose channel capacity (recommended: 1M sats minimum)
-    4. Select RGB assets to allocate (e.g., USDT)
-    5. Confirm and wait for channel to open
-  </Step>
+      <Step title="Make Your First Swap">
+        Open the **Swap** tab, pick a pair (e.g. BTC ↔ USDT), review the live quote, and confirm. Atomic RGB-LN swaps settle in seconds.
 
-  <Step title="Make Your First Swap">
-    Execute an atomic swap:
+        Guide: [Asset Swaps →](/desktop-app/trading/asset-swaps)
+      </Step>
+    </Steps>
+  </Tab>
 
-    1. Go to "Swap" tab
-    2. Select assets: BTC → USDT (or vice versa)
-    3. Enter amount to swap
-    4. Review the quote
-    5. Confirm swap
-    6. Wait for completion (usually less than 30 seconds)
-  </Step>
-</Steps>
+  <Tab title="Swap SDK">
+    List the routes the signet maker trades with no keys or funds required:
 
-<Check>
-  **Congratulations!** You've completed your first atomic RGB asset swap on Lightning Network.
-</Check>
+    <CodeGroup>
+    ```bash TypeScript
+    npm install kaleidoswap
+    ```
 
----
+    ```bash Python
+    pip install kaleidoswap
+    ```
+    </CodeGroup>
 
-## Extension Quickstart
+    <CodeGroup>
+    ```typescript TypeScript
+    import { init, SwapClient } from "kaleidoswap";
 
-<FeatureVideo name="deposit-options" title="Receive options across Bitcoin layers" portrait />
+    await init();
+    const client = SwapClient.forNetwork("signet");
 
-<Steps>
-  <Step title="Install the Extension">
-    Download the latest closed beta zip from your invite, then load it into your browser:
+    const submarine = await client.submarinePairs(); // on-chain -> Lightning
+    const reverse = await client.reversePairs();     // Lightning -> on-chain
+    console.log(Object.keys(submarine), Object.keys(reverse));
+    ```
 
-    1. Extract the zip archive
-    2. Open `chrome://extensions` and enable **Developer mode**
-    3. Click **Load unpacked** and select the extracted folder
-    4. Pin the KaleidoSwap icon to your toolbar
+    ```python Python
+    import asyncio
+    import kaleidoswap as sdk
 
-    <Note>
-      Full walkthrough, including checksum verification: [Installation Guide →](/extension/kaleidoswap-extension/installation)
-    </Note>
-  </Step>
+    async def main():
+        client = sdk.SwapClient.default(sdk.Network.SIGNET)
+        print(await client.get_submarine_pairs())  # on-chain -> Lightning
+        print(await client.get_reverse_pairs())    # Lightning -> on-chain
 
-  <Step title="Create Wallet">
-    Open the extension and create a new wallet:
+    asyncio.run(main())
+    ```
+    </CodeGroup>
 
-    1. Choose "Create New Wallet"
-    2. Set a secure password
-    3. **Save your 12-word recovery phrase securely**
-    4. Optionally register a passkey and set up your Nostr identity
+    <CardGroup cols={2}>
+      <Card title="Swap SDK Quickstart" icon="rocket" href="/sdk/getting-started">
+        Continue to a full swap, from creation to claim →
+      </Card>
 
-    <Warning>
-      **Never share your recovery phrase!** Anyone with access to it can steal your funds.
-    </Warning>
-  </Step>
-
-  <Step title="Fund Your Wallet">
-    Deposit BTC or assets into a connected account:
-
-    1. Click "Deposit" on the dashboard
-    2. Choose a route: Bitcoin on-chain, Lightning, Spark, Arkade, Liquid, or RGB
-    3. Copy the address or invoice and send funds from your exchange or another wallet
-    4. Wait for confirmation (instant on Spark/Arkade, block-time on-chain)
-  </Step>
-
-  <Step title="Connect a Swap Venue">
-    Swaps need a compatible venue connected:
-
-    - Spark pools become available once your Spark account is funded
-    - For RGB swaps, connect an RGB Lightning Node from "Settings" → "Accounts" → "RGB" (direct URL or Nostr Wallet Connect)
-  </Step>
-
-  <Step title="Make Your First Swap">
-    Execute a swap from the dashboard:
-
-    1. Click "Swap"
-    2. Select the **From** and **To** assets
-    3. Enter the amount and review the quote
-    4. Confirm the swap before the quote expires
-    5. Track status until it completes
-  </Step>
-</Steps>
-
-<Check>
-  **Congratulations!** You've completed your first swap in the KaleidoSwap Extension.
-</Check>
-
----
-
-## SDK Quickstart
-
-The Swap SDK adds non-custodial swaps to any wallet or app. This lists the routes the signet maker trades, with no keys or funds needed.
-
-<CodeGroup>
-```bash TypeScript
-npm install kaleidoswap
-```
-
-```bash Python
-pip install kaleidoswap
-```
-</CodeGroup>
-
-<CodeGroup>
-```typescript TypeScript
-import { init, SwapClient } from "kaleidoswap";
-
-await init();
-const client = SwapClient.forNetwork("signet");
-
-const submarine = await client.submarinePairs(); // on-chain -> Lightning
-const reverse = await client.reversePairs();     // Lightning -> on-chain
-console.log(Object.keys(submarine), Object.keys(reverse));
-```
-
-```python Python
-import asyncio
-import kaleidoswap as sdk
-
-async def main():
-    client = sdk.SwapClient.default(sdk.Network.SIGNET)
-    print(await client.get_submarine_pairs())  # on-chain -> Lightning
-    print(await client.get_reverse_pairs())    # Lightning -> on-chain
-
-asyncio.run(main())
-```
-</CodeGroup>
-
-<Card title="Swap SDK Quickstart" icon="rocket" href="/sdk/getting-started">
-  Continue to a full swap, from creation to claim →
-</Card>
-
-<Card title="Maker API" icon="book" href="/api-reference/introduction">
-  Building your own client? See the maker's /v2 API →
-</Card>
+      <Card title="Maker API Reference" icon="book" href="/api-reference/introduction">
+        Building your own client? See the maker's /v2 API →
+      </Card>
+    </CardGroup>
+  </Tab>
+</Tabs>
 
 ---
 
@@ -213,8 +132,8 @@ asyncio.run(main())
 
     **Chain access**: `https://esplora.signet.kaleidoswap.com`
 
-    - Mutinynet, a custom Bitcoin signet with 30-second blocks. Use Mutinynet wallets and the [Mutinynet faucet](https://faucet.mutinynet.com)
-    - Recommended for integration testing before mainnet
+    - Mutinynet, a custom Bitcoin signet with 30-second blocks. Use Mutinynet wallets and the [Mutinynet faucet](https://faucet.mutinynet.com).
+    - Recommended for integration testing before mainnet.
     - **Currently live**
   </Tab>
 

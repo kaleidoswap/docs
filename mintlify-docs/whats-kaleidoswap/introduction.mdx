@@ -6,9 +6,31 @@ description: "Non-custodial atomic swap provider for bitcoin, stablecoins, and o
 
 ![Abstract KaleidoSwap emblem: a faceted purple and green gem mark surrounded by lightning bolts and coin icons over a dark circuit-board background](/assets/images/overview/hero-banner.png)
 
-KaleidoSwap is building the liquidity layer for Bitcoin-native atomic swaps, enabling anyone to exchange Bitcoin-based assets freely, privately, and without intermediaries.
+KaleidoSwap is a non-custodial atomic swap provider and multi-protocol Bitcoin wallet stack for moving and trading bitcoin, stablecoins, and other assets across Bitcoin L1, Lightning, RGB, Spark, Arkade, and Liquid — built for both humans and AI agents.
 
-Its vertically integrated stack spans end-user applications such as the Desktop App and the Browser Extension, a multi-language SDK, AI tools for autonomous AI agents and local AI brains, and market-maker software.
+---
+
+## Start Here
+
+Pick the entry point that matches what you want to do:
+
+### For Users
+
+| Goal | Start with | Notes |
+|------|------------|-------|
+| **Use a multi-protocol Bitcoin wallet in your browser** | [Browser Extension](/extension/introduction) | Fastest start — one recovery phrase for BTC, Lightning, Spark, Arkade, Liquid, and RGB. Open source (MIT). |
+| **Run your own RGB Lightning Node & trade with limit/DCA orders** | [Desktop App](/desktop-app/getting-started/introduction) | macOS, Windows, Linux. Bundled or Docker RLN, channel management, and local AI via KaleidoMind. |
+| **Make your first swap in 5 minutes** | [Quickstart](/whats-kaleidoswap/quickstart) | Step-by-step setup for Extension, Desktop App, or Swap SDK. |
+
+### For Builders
+
+| Goal | Start with | Package / Surface |
+|------|------------|-------------------|
+| **Add non-custodial atomic swaps to an app or wallet** | [Swap SDK](/sdk/introduction) | `kaleidoswap` (TypeScript, Python, React Native, Rust) |
+| **Build a multi-protocol Bitcoin L2 wallet** | [Wallet Engine](/wallet-engine/introduction) | `@kaleidoswap/wallet-engine` (TypeScript) |
+| **Integrate directly with the maker HTTP/WS API** | [API Reference](/api-reference/introduction) | Boltz-compatible `/v2` REST & WebSocket API |
+| **Connect AI agents or coding tools to wallets & swaps** | [AI Tools](/ai-tools/introduction) | `kaleido-mcp`, `kaleidoswap-agent-kit`, KaleidoMind |
+| **Operate an RGB Lightning Node from terminal or scripts** | [CLI & Node SDK](/cli/introduction) | `kaleido` CLI and `kaleido-sdk` |
 
 ---
 
@@ -16,156 +38,19 @@ Its vertically integrated stack spans end-user applications such as the Desktop 
 
 <CardGroup cols={2}>
   <Card title="Multi-Protocol" icon="layer-group">
-    Hold, spend, and swap assets across Bitcoin Layers. BTC ↔ RGB swaps settle atomically over Lightning; other routes run through supported venues
+    Hold, spend, and swap assets across Bitcoin L1, Lightning, RGB, Spark, Arkade, and Liquid from one stack.
   </Card>
 
   <Card title="Non-Custodial" icon="shield-check">
-    Your keys, your coins. No accounts, no intermediaries. Just connect your wallet or run your own node
+    Your keys, your coins. Every swap is enforced by hash-locked contracts and timelocks — makers never take custody.
   </Card>
 
   <Card title="Open Source" icon="code-branch">
-    The desktop app, SDKs, CLI, and wallet engine are MIT-licensed, and the AI tooling is Apache 2.0. Inspect the code, contribute, or build your own integration
+    The browser extension, desktop app, SDKs, CLI, and wallet engine are MIT-licensed; AI tooling is Apache 2.0.
   </Card>
 
-  <Card title="Multi-Platform" icon="desktop">
-    Desktop App available for macOS, Windows, and Linux. Extension available in the browser
-  </Card>
-</CardGroup>
-
----
-
-## Platform Overview
-
-![KaleidoSwap platform diagram: Desktop, Extension, Mobile, and Web App clients connecting through the swap-sdk and wallet-sdk integration layer to Bitcoin, Lightning, and Layer 2 protocol icons, the KaleidoSwap LSP and market makers, and the KaleidoMind and KaleidoAgent intelligence layer](/assets/images/overview/kaleidoswap-platform-overview.jpg)
-
-The stack is vertically integrated: the same SDKs power every client we ship and every third-party integration, so each surface talks to the same swap engine, the same protocols, and the same liquidity.
-
-- **Clients & integrators** — Desktop, Extension, Mobile, and Web App, alongside third-party wallets, neobanks, payment processors, and AI agents building on the same interfaces.
-- **Integration layer** — the Swap SDK (`kaleidoswap`: TypeScript, Python, React Native, and Rust) for non-custodial swaps against the maker, and `@kaleidoswap/wallet-engine` for wallet primitives (TypeScript). [Start with the SDK →](/sdk/introduction)
-- **Protocols** — Bitcoin on-chain and Lightning, plus the Bitcoin Layer protocols swaps can settle on. [How it works →](/whats-kaleidoswap/background)
-- **Liquidity layer** — the KaleidoSwap LSP bootstraps liquidity today; external market makers join from 2027.
-- **Intelligence layer** — KaleidoMind, the self-hosted AI brain (QVAC runtime, Skills and MCP libraries, fine-tuned models), and KaleidoAgent, an autonomous trading agent that runs against a local model or Claude and OpenAI. [Explore AI Tools →](/ai-tools/introduction)
-
-Components marked LIVE are in production today; the rest are on the roadmap.
-
----
-
-## For Users
-
-Manage funds across Bitcoin layers from your own wallet with our apps and extension:
-
-### Getting Started
-
-<Steps>
-  <Step title="Install the app">
-    Download for macOS, Windows, or Linux.
-    [Installation Guide →](/desktop-app/getting-started/installation)
-  </Step>
-
-  <Step title="Create a wallet">
-    Generate a new wallet and save your recovery phrase.
-    [Wallet Setup →](/desktop-app/wallet/creating-wallet)
-  </Step>
-
-  <Step title="Deposit & open channels">
-    Fund your wallet and open Lightning channels.
-    [Deposit Guide →](/desktop-app/wallet/deposits) · [Channel Guide →](/desktop-app/channels/opening-channel)
-  </Step>
-
-  <Step title="Start trading">
-    Execute atomic swaps with RGB assets.
-    [Trading Guide →](/desktop-app/trading/asset-swaps)
-  </Step>
-</Steps>
-
-### Guides
-
-<CardGroup cols={3}>
-  <Card title="Desktop Guide" icon="desktop" href="/desktop-app/getting-started/introduction">
-    Nodes, wallets, channels, and trading
-  </Card>
-
-  <Card title="Extension" icon="puzzle-piece" href="/extension/introduction">
-    Multi-layer wallet, swaps, and DApp connectivity
-  </Card>
-
-  <Card title="AI Tools" icon="sparkles" href="/ai-tools/introduction">
-    Autonomous agent for portfolio management and local-AI brain
-  </Card>
-</CardGroup>
-
----
-
-## For Builders
-
-Build on KaleidoSwap with our SDKs, APIs, and AI Tools:
-
-### Getting Started
-
-<Steps>
-  <Step title="Install the Swap SDK">
-    `npm install kaleidoswap` for TypeScript, `pip install kaleidoswap` for Python.
-    [Installation →](/sdk/installation)
-  </Step>
-
-  <Step title="List what the maker trades">
-    Connect to the signet maker and read its routes, limits, and fees. Mainnet is coming soon.
-    [Quickstart →](/sdk/getting-started)
-  </Step>
-
-  <Step title="Make a swap">
-    Create a swap, verify it against your own keys, fund it, and claim. The SDK builds and signs every transaction on your side.
-    [Receive on-chain from Lightning →](/sdk/reverse-swaps)
-  </Step>
-
-  <Step title="Go deeper">
-    Every maker endpoint, if you are building your own client.
-    [Maker API →](/api-reference/introduction)
-  </Step>
-</Steps>
-
-<CodeGroup>
-```typescript TypeScript
-import { init, SwapClient } from "kaleidoswap";
-
-await init();
-const client = SwapClient.forNetwork("signet");
-
-// Lightning -> on-chain routes, with limits and fees
-const reverse = await client.reversePairs();
-console.log(reverse.BTC["L-BTC"]);
-```
-
-```python Python
-import asyncio
-import kaleidoswap as sdk
-
-async def main():
-    client = sdk.SwapClient.default(sdk.Network.SIGNET)
-    # Lightning -> on-chain routes, with limits and fees
-    print(await client.get_reverse_pairs())
-
-asyncio.run(main())
-```
-</CodeGroup>
-
-### Guides
-
-<CardGroup cols={2}>
-  <Card title="SDK" icon="code" href="/sdk/introduction">
-    Swap SDK guides, reference, and examples
-  </Card>
-
-  <Card title="API Reference" icon="brackets-curly" href="/api-reference/introduction">
-    The maker's /v2 endpoints and swap flow
-  </Card>
-
-  <Card title="CLI" icon="terminal" href="/cli/introduction">
-    Run local nodes, swaps, and channel flows from the terminal
-  </Card>
-
-  <Card title="AI Tools" icon="sparkles" href="/ai-tools/introduction">
-    MCP servers for wallet operations and Skills files for specific behaviors
+  <Card title="System Design" icon="diagram-project" href="/whats-kaleidoswap/architecture">
+    See how the clients, SDKs, protocol adapters, and maker liquidity layer fit together.
   </Card>
 </CardGroup>
 
@@ -183,8 +68,6 @@ asyncio.run(main())
   </Card>
 
   <Card title="GitHub" icon="github" href="https://github.com/kaleidoswap">
-    Contribute to the project
+    Inspect the code and contribute
   </Card>
 </CardGroup>
-
-KaleidoSwap is open source software licensed under the [MIT License](https://github.com/kaleidoswap/desktop-app/blob/main/LICENSE).

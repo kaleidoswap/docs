@@ -15,7 +15,7 @@ Source of [docs.kaleidoswap.com](https://docs.kaleidoswap.com), built with Mintl
 | `mintlify-docs/sdk/` | `kaleidoswap`, the SDK integrators use against the maker |
 | `mintlify-docs/cli/` | KaleidoCLI, plus `cli/node-sdk/` for `kaleido-sdk` (the Node SDK the CLI, MCP server and Desktop app use) |
 | `mintlify-docs/api-reference/` | API overview and integration guides; endpoint pages come from `openapi.json` |
-| `mintlify-docs/{whats-kaleidoswap,desktop-app,extensions,ai-tools,wallet-engine}/` | Product sections, one per navigation tab |
+| `mintlify-docs/{whats-kaleidoswap,desktop-app,extension,ai-tools,wallet-engine}/` | Product sections, one per navigation tab |
 | `mintlify-docs/cn/` | Simplified Chinese, a one-to-one mirror of the English tree |
 | `mintlify-docs/snippets/` | Shared MDX: `versions.mdx`, `feature-video.mdx`, `swap-sdk-setup.mdx` |
 | `mintlify-docs/assets/` | Images, logos, and feature videos (`videos/<name>.mp4` + `<name>.jpg` poster) |

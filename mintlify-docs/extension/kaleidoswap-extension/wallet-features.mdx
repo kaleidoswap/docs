@@ -15,7 +15,7 @@ The KaleidoSwap Extension derives multiple protocol accounts from one recovery p
 | **Spark** | Spark BTC, Spark-native assets, Lightning send/receive | Also powers Flashnet swaps and the cross-chain bridge |
 | **Arkade** | Arkade BTC and Arkade-native assets | Boarding/offboarding, Lightning in and out through Arkade Intents, VTXO renewal and delegation; optional rotating-address (HD) mode |
 | **Liquid** | L-BTC and Liquid assets such as USDt | Node-less and self-custodial; mainnet by default |
-| **RGB-L1** | RGB assets and BTC on Bitcoin L1 | Node-less, runs in WebAssembly; mainnet by default |
+| **RGB-L1** | RGB assets (tokens, UDA/CFA collectibles, Instant Offers) and BTC on Bitcoin L1 | Node-less, runs in WebAssembly; defaults to Signet (mainnet RGB is an explicit opt-in) via `proxy.kaleidoswap.com/0.4/json-rpc` |
 | **RGB Lightning (RLN)** | RGB assets over Lightning channels | Optional, experimental; replaces the RGB-L1 backing when connected |
 
 ## Asset Management
@@ -30,7 +30,7 @@ The KaleidoSwap dashboard displays all your assets:
 - **Spark assets** from the Spark account
 - **Arkade assets** from the Arkade account
 - **Liquid assets** from the Liquid account
-- **RGB assets** from the node-less RGB-L1 account, or from RLN when connected
+- **RGB assets** from the node-less RGB-L1 account (fungible tokens, UDA/CFA collectibles shown in their own image grid, and Instant Offers), or from RLN when connected
 - **Protocol and network filters** for focusing on a single backing or network slice
 
 BTC held on several layers shows as one row that expands into its per-network balances. USDT held on RGB and on Liquid is also shown as a single **Tether USD** card, whose detail page lists both networks. Only known Tether assets are combined: tickers are chosen by the issuer, so any other asset stays on its own row even if it uses the same ticker.
@@ -86,7 +86,7 @@ The KaleidoSwap Extension automatically detects the payment type based on what y
   </Step>
 
   <Step title="Review">
-    Select **Review Payment**. The review is a single card: the amount the recipient receives, **To** (the destination, shown once), **Network** (the layer and the account that pays), each fee, and the **total deducted** from your balance.
+    Select **Review Payment**. The review is a single card: the amount the recipient receives, **To** (the destination, shown once), **Network** (the layer and the account that pays), each fee (including the estimated Lightning routing fee on Spark Lightning sends), and the **total deducted** from your balance.
 
     For an RGB invoice the review decodes the invoice first and shows the asset, the amount, the recipient and the bitcoin fee; nothing is signed until you confirm, and the transfer is followed until it confirms.
   </Step>
@@ -283,10 +283,10 @@ The wallet normally opens in the browser side panel (or a toolbar popup). For a 
 ### About
 
 - Extension version and build information
-- Links to GitHub and Documentation, and **Report Issue** (email to beta@kaleidoswap.com)
+- Links to GitHub and Documentation, and **Report Issue** ([GitHub Issues](https://github.com/kaleidoswap/web-extension/issues))
 
 ---
 
-<Card title="Access the Beta" icon="puzzle-piece" href="https://kaleidoswap.com/products/extension/beta">
-  Request access to the KaleidoSwap Extension closed beta.
+<Card title="Download the Extension" icon="download" href="https://github.com/kaleidoswap/web-extension/releases">
+  Get the latest open-source release on GitHub.
 </Card>

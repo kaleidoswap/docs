@@ -23,7 +23,7 @@ Before swapping:
 2. The relevant account must be connected
 3. You must have sufficient balance for the source asset and network fees
 
-The amount input is gated by your **spendable** balance for the selected source asset, so you cannot quote more than the wallet can actually send.
+The amount input shows an indicative quote even when your balance is insufficient, while keeping the confirm button disabled until you have enough **spendable** balance for the selected source asset and fees.
 
 ## Swap Flow
 
@@ -47,7 +47,7 @@ The amount input is gated by your **spendable** balance for the selected source 
   </Step>
 
   <Step title="Review">
-    The **Swap Review** screen shows what you pay and receive, the **Provider** (KaleidoSwap or Flashnet), **Rate**, **Fee**, **Quote ID**, and a live **Expires** countdown. If the quote expires, the button becomes **Refresh Quote**.
+    The **Swap Review** screen shows what you pay and receive, the **Provider** (KaleidoSwap or Flashnet), **Rate**, **Fee**, **Estimated Time** (for cross-chain maker swaps), **Quote ID**, and a live **Expires** countdown. If the quote expires, the button becomes **Refresh Quote**.
   </Step>
 
   <Step title="Confirm">
@@ -120,6 +120,6 @@ If no compatible venue or pair is available, the KaleidoSwap Extension shows an 
 
 ---
 
-<Card title="Access the Beta" icon="puzzle-piece" href="https://kaleidoswap.com/products/extension/beta">
-  Request access to the KaleidoSwap Extension closed beta.
+<Card title="Download the Extension" icon="download" href="https://github.com/kaleidoswap/web-extension/releases">
+  Get the latest open-source release on GitHub.
 </Card>

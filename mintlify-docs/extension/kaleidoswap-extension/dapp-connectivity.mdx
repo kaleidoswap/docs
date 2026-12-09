@@ -153,10 +153,10 @@ Approving `signPsbt`, `finalizePsbt`, or `pushPsbt` is never blind-signing: the 
 
 ## RGB Provider
 
-`window.rgb` exposes the wallet's RGB runtime to DApps — the node-less RGB wallet or a connected RGB Lightning node, whichever the wallet is configured with — so an app can issue, receive, send and track RGB assets without running its own RGB backend. Every funds-touching call confirms in the extension popup, and the connect prompt lets the user restrict an origin to specific capabilities (minting is gated by its own `issueAsset` capability).
+`window.rgb` exposes the wallet's RGB runtime to DApps — the node-less RGB wallet or a connected RGB Lightning node, whichever the wallet is configured with — so an app can issue, receive, send, track RGB assets (including UDA/CFA collectibles and Instant Offers) without running its own RGB backend. Every funds-touching call confirms in the extension popup, showing the paying account and requesting provider, and the connect prompt lets the user restrict an origin to specific capabilities (minting is gated by its own `issueAsset` capability).
 
 <Note>
-`window.rgb` ships from extension 0.3.0 on. It is not present in 0.2.0 builds; feature-detect it with the `rgb:ready` event rather than assuming it exists. The WebRGB 0.4 methods (`witnessReceive`, `createUtxos`, `cancelReceive`, `getBtcBalance`, `refresh`, `getAssetMetadata`, `signPsbt`, `signMessage`) ship from extension 0.4.0; check `getInfo().methods` before calling them.
+Feature-detect `window.rgb` with the `rgb:ready` event (or `@kaleidoswap/webrgb`'s `requestProvider()`) and check `getInfo().methods` before calling optional or Lightning-specific methods.
 </Note>
 
 ### TypeScript Support
@@ -410,6 +410,6 @@ This keeps wallet-side actions explicit while still allowing DApps to use the Ka
 
 ---
 
-<Card title="Access the Beta" icon="puzzle-piece" href="https://kaleidoswap.com/products/extension/beta">
-  Request access to the KaleidoSwap Extension closed beta.
+<Card title="Download the Extension" icon="download" href="https://github.com/kaleidoswap/web-extension/releases">
+  Get the latest open-source release on GitHub.
 </Card>

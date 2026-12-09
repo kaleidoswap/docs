@@ -50,11 +50,11 @@ Add a protocol and all four pick it up with no changes to existing protocol code
 | Protocol | Maturity | Layers | Assets | Swaps | Notable quirks |
 |---|:---:|---|---|:---:|---|
 | **BTC** | `stable` | on-chain | — | — | base on-chain only |
-| **SPARK** | `beta` | Spark, LN, on-chain | Spark tokens | — | zero-fee, static receive address |
+| **SPARK** | `beta` | Spark, LN, on-chain | Spark tokens | ✅ | zero-fee, static receive address, Flashnet |
 | **RGB-LN** | `beta` | RGB-L1, RGB-LN, BTC-L1, BTC-LN | RGB (USDT, XAUT) | ✅ | needs channel liquidity (LSPS1) |
-| **RGB-L1** | `beta` | RGB-L1, BTC-L1 | RGB (USDT, XAUT) | — | on-chain only, local rgb-lib |
-| **LIQUID** | `beta` | Liquid, Liquid assets | USDt | — | own L1, no Lightning |
-| **ARKADE** | `beta` | Arkade, LN | Arkade assets | — | boarding address, static receive |
+| **RGB-L1** | `beta` | RGB-L1, BTC-L1 | RGB tokens, UDA/CFA collectibles, Instant Offers, BFA (testnets) | ✅ | on-chain only, local `rgb-lib-wasm`, HTLC lock funding |
+| **LIQUID** | `beta` | Liquid, Liquid assets | USDt | ✅ | own L1, `fundLiquidPset` for atomic swaps |
+| **ARKADE** | `beta` | Arkade, LN | Arkade assets | ✅ | boarding address, `sendOnchain` / `canSpendOffchain`, Intents LN |
 
 ## Where it sits
 

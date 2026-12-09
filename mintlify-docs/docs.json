@@ -22,8 +22,7 @@
                 "icon": "flag",
                 "pages": [
                   "whats-kaleidoswap/introduction",
-                  "whats-kaleidoswap/quickstart",
-                  "whats-kaleidoswap/key-features"
+                  "whats-kaleidoswap/quickstart"
                 ]
               },
               {
@@ -470,19 +469,14 @@
         "global": {
           "anchors": [
             {
-              "anchor": "Access Extension Beta",
-              "href": "https://kaleidoswap.com/products/extension/beta",
+              "anchor": "Install Extension",
+              "href": "https://github.com/kaleidoswap/web-extension/releases",
               "icon": "puzzle-piece"
             },
             {
               "anchor": "Download Desktop App",
               "href": "https://github.com/kaleidoswap/desktop-app/releases",
               "icon": "download"
-            },
-            {
-              "anchor": "Build with the SDK",
-              "href": "/sdk/installation",
-              "icon": "code"
             },
             {
               "anchor": "Website",
@@ -508,8 +502,7 @@
                 "icon": "flag",
                 "pages": [
                   "cn/whats-kaleidoswap/introduction",
-                  "cn/whats-kaleidoswap/quickstart",
-                  "cn/whats-kaleidoswap/key-features"
+                  "cn/whats-kaleidoswap/quickstart"
                 ]
               },
               {
@@ -819,19 +812,14 @@
         "global": {
           "anchors": [
             {
-              "anchor": "体验扩展 Beta",
-              "href": "https://kaleidoswap.com/products/extension/beta",
+              "anchor": "安装浏览器扩展",
+              "href": "https://github.com/kaleidoswap/web-extension/releases",
               "icon": "puzzle-piece"
             },
             {
               "anchor": "下载桌面应用",
               "href": "https://github.com/kaleidoswap/desktop-app/releases",
               "icon": "download"
-            },
-            {
-              "anchor": "使用 SDK 构建",
-              "href": "/cn/sdk/installation",
-              "icon": "code"
             },
             {
               "anchor": "官网",
@@ -957,6 +945,14 @@
     {
       "source": "/cn/extensions/:slug*",
       "destination": "/cn/extension/:slug*"
+    },
+    {
+      "source": "/whats-kaleidoswap/key-features",
+      "destination": "/whats-kaleidoswap/introduction"
+    },
+    {
+      "source": "/cn/whats-kaleidoswap/key-features",
+      "destination": "/cn/whats-kaleidoswap/introduction"
     }
   ],
   "footer": {

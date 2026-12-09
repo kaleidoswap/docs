@@ -13,7 +13,9 @@
   which breaks playback in Safari/iOS and scrubbing in Chromium. We therefore
   load the primary stream from jsDelivr (backed by this repo's main branch with
   proper HTTP 206 byte-range responses) and keep the local path as a fallback
-  for offline `mint dev` previews and unpushed clips.
+  for offline `mint dev` previews and unpushed clips. Once `web/` loops are
+  uploaded to R2 (`pnpm upload --all --only web` in kaleido-demo-studio),
+  `cdnSrc` can be pointed at `https://videos.kaleidoswap.com/${name}/web/${name}.mp4`.
 */}
 
 export const FeatureVideo = ({ name, title, portrait = false }) => {

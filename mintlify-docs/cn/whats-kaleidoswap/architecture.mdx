@@ -56,45 +56,7 @@ KaleidoSwap 是垂直整合的：同一套 SDK 驱动我们发布的每一个客
 
 交换采用**询价**（Request for Quote）模型，由哈希锁定合约完成结算。做市方给出价格；闪电网络负责传输；共享的原像保证交换的原子性。
 
-```mermaid
-flowchart TB
-    subgraph Clients["Clients & Integrators"]
-        EXT["Browser Extension"]
-        DESK["Desktop App"]
-        CLI["KaleidoCLI"]
-        AI["AI Agents (MCP / Mind)"]
-        THIRD["Third-Party Apps & Wallets"]
-    end
-
-    subgraph Integration["Integration Layer"]
-        SWSDK["Swap SDK (kaleidoswap)"]
-        WENG["Wallet Engine (@kaleidoswap/wallet-engine)"]
-        NSDK["Node SDK (kaleido-sdk)"]
-    end
-
-    subgraph Layers["Bitcoin Layers"]
-        L1["Bitcoin L1"]
-        LN["Lightning"]
-        RGB["RGB (L1 & LN)"]
-        SPK["Spark"]
-        ARK["Arkade"]
-        LIQ["Liquid"]
-    end
-
-    subgraph Liquidity["Liquidity Layer"]
-        MAKER["KaleidoSwap Maker (/v2 API + Intents)"]
-        LSP["RGB-LSPS1 Channel Provider"]
-    end
-
-    EXT & THIRD --> WENG
-    EXT & THIRD --> SWSDK
-    DESK & CLI & AI --> NSDK
-    WENG --> SWSDK
-    WENG --> Layers
-    SWSDK --> MAKER
-    NSDK --> LSP
-    MAKER & LSP --> Layers
-```
+![KaleidoSwap 全栈架构：连接客户端、集成层（Swap SDK、Wallet Engine、Node SDK）、流动性层（Maker /v2 与 LSPS1）以及比特币分层协议（Bitcoin L1、Lightning、RGB、Spark、Arkade、Liquid）](/assets/images/overview/stack-architecture.webp)
 
 在已上线的 BTC ↔ RGB 路径上，流程如下：
 

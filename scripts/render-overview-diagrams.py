@@ -483,12 +483,323 @@ PREIMAGE_HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>
   </div>
 </div></body></html>"""
 
+# 6. FULL STACK ARCHITECTURE
+STACK_ARCH_HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>
+{BASE_CSS}
+.row {{
+  position: absolute; left: 56px; right: 56px;
+  background: rgba(15, 23, 42, 0.86); border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 16px; padding: 14px 20px; z-index: 3;
+  display: flex; align-items: center; justify-content: space-between;
+}}
+.row-lbl {{ font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #64748B; font-weight: 700; width: 146px; flex-shrink: 0; }}
+.row-items {{ display: flex; gap: 12px; flex: 1; }}
+.chip {{
+  flex: 1; display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(148,163,184,0.16);
+  border-radius: 12px; padding: 10px 14px;
+}}
+.chip.accent-g {{ border-color: rgba(7,201,131,0.35); background: rgba(7,201,131,0.06); }}
+.chip.accent-p {{ border-color: rgba(111,50,255,0.40); background: rgba(111,50,255,0.08); }}
+.chip-t {{ font-size: 13.5px; font-weight: 600; color: #F8FAFC; }}
+.chip-s {{ font-size: 11px; color: #94A3B8; margin-top: 2px; }}
+.r1 {{ top: 38px; }}
+.r2 {{ top: 164px; border-color: rgba(7,201,131,0.38); }}
+.r3 {{ top: 296px; border-color: rgba(111,50,255,0.38); }}
+.r4 {{ top: 432px; }}
+</style></head><body>
+<div class="bg-grid"></div><div class="glow-l"></div><div class="glow-r"></div><div class="glow-c"></div>
+<svg class="wires" viewBox="0 0 1200 580" fill="none">
+  <path d="M 600 122 L 600 164" stroke="#07C983" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M 600 256 L 600 296" stroke="#6F32FF" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M 600 390 L 600 432" stroke="#07C983" stroke-width="2" stroke-dasharray="4 4"/>
+</svg>
+<div class="canvas">
+  <div class="row r1">
+    <div class="row-lbl">Clients &amp; Agents</div>
+    <div class="row-items">
+      <div class="chip"><div class="icon-box sm"><img src="{U['ks_mark']}" alt="KS"/></div><div><div class="chip-t">Browser Extension</div><div class="chip-s">MIT · 5 layers</div></div></div>
+      <div class="chip"><div><div class="chip-t">Desktop App</div><div class="chip-s">RLN + KaleidoMind</div></div></div>
+      <div class="chip"><div><div class="chip-t">KaleidoCLI &amp; AI</div><div class="chip-s">MCP · Agent Kit</div></div></div>
+      <div class="chip"><div><div class="chip-t">Third-Party Apps</div><div class="chip-s">Wallets &amp; exchanges</div></div></div>
+    </div>
+  </div>
+  <div class="row r2">
+    <div class="row-lbl" style="color:#34D399;">Integration Layer</div>
+    <div class="row-items">
+      <div class="chip accent-g"><div><div class="chip-t">Swap SDK (kaleidoswap)</div><div class="chip-s">TS · Python · React Native · Rust</div></div></div>
+      <div class="chip accent-p"><div><div class="chip-t">Wallet Engine</div><div class="chip-s">@kaleidoswap/wallet-engine</div></div></div>
+      <div class="chip"><div><div class="chip-t">Node SDK (kaleido-sdk)</div><div class="chip-s">Direct RLN control</div></div></div>
+    </div>
+  </div>
+  <div class="row r3">
+    <div class="row-lbl" style="color:#C4B5FD;">Liquidity Layer</div>
+    <div class="row-items">
+      <div class="chip accent-g"><div class="icon-box sm"><img src="{U['ks_mark']}" alt="KS"/></div><div><div class="chip-t">KaleidoSwap Maker (/v2 API + Intents)</div><div class="chip-s">Boltz-compatible submarine, reverse, chain &amp; atomic RGB swaps</div></div></div>
+      <div class="chip accent-p"><div class="icon-box sm"><img src="{U['ln']}" alt="LN"/></div><div><div class="chip-t">RGB-LSPS1 Channel Provider</div><div class="chip-s">Inbound BTC &amp; RGB Lightning liquidity</div></div></div>
+    </div>
+  </div>
+  <div class="row r4">
+    <div class="row-lbl">Bitcoin Layers</div>
+    <div class="row-items">
+      <div class="chip"><div class="icon-box sm"><img src="{U['btc']}" alt="BTC"/></div><div class="chip-t">Bitcoin L1</div></div>
+      <div class="chip"><div class="icon-box sm"><img src="{U['ln']}" alt="LN"/></div><div class="chip-t">Lightning</div></div>
+      <div class="chip"><div class="icon-box sm"><img src="{U['rgb']}" alt="RGB"/></div><div class="chip-t">RGB</div></div>
+      <div class="chip"><div class="icon-box sm"><img src="{U['spark']}" alt="Spark"/></div><div class="chip-t">Spark</div></div>
+      <div class="chip"><div class="icon-box sm full-bleed"><img src="{U['arkade']}" alt="Arkade"/></div><div class="chip-t">Arkade</div></div>
+      <div class="chip"><div class="icon-box sm"><img src="{U['liquid']}" alt="Liquid"/></div><div class="chip-t">Liquid</div></div>
+    </div>
+  </div>
+</div></body></html>"""
+
+# 7. SWAP LIFECYCLE STATE MACHINE
+SWAP_LIFECYCLE_HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>
+{BASE_CSS}
+.hdr {{ position: absolute; top: 44px; left: 68px; display: flex; align-items: center; gap: 12px; z-index: 3; }}
+.hdr img {{ width: 28px; height: 28px; }}
+.st {{
+  position: absolute; width: 170px; height: 74px; border-radius: 14px; padding: 12px 14px;
+  background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(148, 163, 184, 0.24);
+  display: flex; flex-direction: column; justify-content: center; z-index: 3;
+}}
+.st.ok {{ border-color: rgba(7, 201, 131, 0.55); background: rgba(7, 201, 131, 0.12); }}
+.st.ref {{ border-color: rgba(111, 50, 255, 0.55); background: rgba(111, 50, 255, 0.12); }}
+.st.err {{ border-color: rgba(244, 63, 94, 0.45); background: rgba(244, 63, 94, 0.10); }}
+.st-n {{ font-family: "SF Mono", "JetBrains Mono", Menlo, monospace; font-size: 13px; font-weight: 700; color: #F8FAFC; }}
+.st-s {{ font-size: 11.5px; color: #94A3B8; margin-top: 3px; }}
+.lbl {{ position: absolute; font-size: 11.5px; color: #94A3B8; background: #080C15; padding: 2px 6px; z-index: 4; }}
+</style></head><body>
+<div class="bg-grid"></div><div class="glow-l"></div><div class="glow-r"></div>
+<svg class="wires" viewBox="0 0 1200 580" fill="none">
+  <!-- Happy path -->
+  <path d="M 238 177 L 284 177" stroke="#07C983" stroke-width="2.2"/>
+  <path d="M 454 177 L 500 177" stroke="#07C983" stroke-width="2.2"/>
+  <path d="M 670 177 L 716 177" stroke="#07C983" stroke-width="2.2"/>
+  <path d="M 886 177 L 932 177" stroke="#07C983" stroke-width="2.2"/>
+  <!-- Failure / expired before funding -->
+  <path d="M 153 214 L 153 386" stroke="#F43F5E" stroke-width="2" stroke-dasharray="5 5"/>
+  <!-- Refund path from funded / locked -->
+  <path d="M 369 214 C 369 300, 420 300, 420 386" stroke="#6F32FF" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M 585 214 C 585 300, 500 300, 500 386" stroke="#6F32FF" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M 555 423 L 640 423" stroke="#6F32FF" stroke-width="2.2"/>
+  <path d="M 810 423 L 895 423" stroke="#6F32FF" stroke-width="2.2"/>
+</svg>
+<div class="canvas">
+  <div class="hdr">
+    <img src="{U['ks_mark']}" alt="KS"/>
+    <div><div class="node-title" style="font-size:18px;">Swap SDK Lifecycle Phases</div><div class="node-sub">Managed automatically by KaleidoSwap API (quote · start · resume)</div></div>
+  </div>
+  <!-- Top row: Happy path -->
+  <div class="st" style="left:68px;top:140px;"><div class="st-n">awaiting_funding</div><div class="st-s">Created &amp; saved</div></div>
+  <div class="st" style="left:284px;top:140px;"><div class="st-n">funded</div><div class="st-s">Payment or lockup seen</div></div>
+  <div class="st" style="left:500px;top:140px;"><div class="st-n">locked</div><div class="st-s">On-chain lockup confirmed</div></div>
+  <div class="st" style="left:716px;top:140px;"><div class="st-n">claiming</div><div class="st-s">Claim tx broadcast</div></div>
+  <div class="st ok" style="left:932px;top:140px;"><div class="st-n" style="color:#34D399;">settled ✓</div><div class="st-s">Swap completed</div></div>
+  <!-- Bottom row: Failure & Refund -->
+  <div class="st err" style="left:68px;top:386px;"><div class="st-n" style="color:#FB7185;">failed</div><div class="st-s">Expired before funding</div></div>
+  <div class="st ref" style="left:385px;top:386px;"><div class="st-n" style="color:#C4B5FD;">refundable</div><div class="st-s">Failed or timed out</div></div>
+  <div class="st ref" style="left:640px;top:386px;"><div class="st-n" style="color:#C4B5FD;">refunding</div><div class="st-s">Co-op or script-path tx</div></div>
+  <div class="st ref" style="left:895px;top:386px;"><div class="st-n" style="color:#C4B5FD;">refunded ↺</div><div class="st-s">Funds recovered</div></div>
+  <div class="lbl" style="left:96px;top:290px;color:#FB7185;">unfunded timeout</div>
+  <div class="lbl" style="left:415px;top:290px;color:#C4B5FD;">failed / timeout after funding</div>
+</div></body></html>"""
+
+# 8. ARKADE INTENTS FLOW
+ARKADE_FLOW_HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>
+{BASE_CSS}
+.box {{
+  position: absolute; left: 68px; right: 68px; height: 220px;
+  background: linear-gradient(180deg, rgba(20,28,48,0.92) 0%, rgba(11,16,29,0.95) 100%);
+  border: 1px solid rgba(148,163,184,0.2); border-radius: 20px; padding: 22px 28px; z-index: 3;
+}}
+.box.b1 {{ top: 48px; border-color: rgba(7,201,131,0.35); }}
+.box.b2 {{ bottom: 48px; border-color: rgba(111,50,255,0.40); }}
+.b-head {{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }}
+.steps {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }}
+.step {{
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(148,163,184,0.15);
+  border-radius: 12px; padding: 14px;
+}}
+.s-num {{ font-family: monospace; font-size: 11px; color: #34D399; font-weight: 700; margin-bottom: 5px; }}
+.s-num.p {{ color: #C4B5FD; }}
+.s-t {{ font-size: 13.5px; font-weight: 600; color: #F8FAFC; }}
+.s-d {{ font-size: 11.5px; color: #94A3B8; margin-top: 4px; line-height: 1.4; }}
+.icons-pair {{ display: flex; align-items: center; gap: 8px; }}
+</style></head><body>
+<div class="bg-grid"></div><div class="glow-l"></div><div class="glow-r"></div>
+<div class="canvas">
+  <div class="box b1">
+    <div class="b-head">
+      <div class="icons-pair">
+        <div class="icon-box sm full-bleed"><img src="{U['arkade']}" alt="Arkade"/></div>
+        <span style="color:#07C983;font-weight:700;">→</span>
+        <div class="icon-box sm"><img src="{U['ln']}" alt="LN"/></div>
+        <div style="margin-left:8px;"><div class="node-title">Pay Lightning from Arkade</div><div class="node-sub">IntentsCorridor.quoteLightningSend()</div></div>
+      </div>
+      <span class="pill green">VHTLC Atomic</span>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="s-num">01 QUOTE</div><div class="s-t">Request RFQ</div><div class="s-d">Send BOLT11 invoice &amp; refund pubkey to maker.</div></div>
+      <div class="step"><div class="s-num">02 FUND</div><div class="s-t">Lock Arkade VHTLC</div><div class="s-d">Funding the VHTLC accepts the quote directly.</div></div>
+      <div class="step"><div class="s-num">03 PAY</div><div class="s-t">Maker Pays LN</div><div class="s-d">Maker pays invoice and learns the preimage.</div></div>
+      <div class="step"><div class="s-num">04 SETTLE</div><div class="s-t">Maker Claims VHTLC</div><div class="s-d">Revealed preimage settles lockup; refund on timeout.</div></div>
+    </div>
+  </div>
+  <div class="box b2">
+    <div class="b-head">
+      <div class="icons-pair">
+        <div class="icon-box sm"><img src="{U['ln']}" alt="LN"/></div>
+        <span style="color:#C4B5FD;font-weight:700;">→</span>
+        <div class="icon-box sm full-bleed"><img src="{U['arkade']}" alt="Arkade"/></div>
+        <div style="margin-left:8px;"><div class="node-title">Receive Lightning into Arkade</div><div class="node-sub">IntentsCorridor.quoteLightningReceive()</div></div>
+      </div>
+      <span class="pill purple">Hold Invoice</span>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="s-num p">01 QUOTE</div><div class="s-t">Get Hold Invoice</div><div class="s-d">Submit payment_hash &amp; payout Arkade pubkey.</div></div>
+      <div class="step"><div class="s-num p">02 HOLD</div><div class="s-t">Payer Pays LN</div><div class="s-d">Lightning payment is held until preimage reveal.</div></div>
+      <div class="step"><div class="s-num p">03 LOCK</div><div class="s-t">Maker Locks VHTLC</div><div class="s-d">Maker funds an Arkade VHTLC locked to your hash.</div></div>
+      <div class="step"><div class="s-num p">04 CLAIM</div><div class="s-t">Claim &amp; Settle</div><div class="s-d">You claim VHTLC with preimage; maker settles LN.</div></div>
+    </div>
+  </div>
+</div></body></html>"""
+
+# 9. KALEIDOMIND TIERED FUNNEL
+MIND_FUNNEL_HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>
+{BASE_CSS}
+.hdr {{ position: absolute; top: 44px; left: 68px; display: flex; align-items: center; gap: 12px; z-index: 3; }}
+.hdr img {{ width: 28px; height: 28px; }}
+.tiers {{ position: absolute; top: 132px; left: 68px; right: 68px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; z-index: 3; }}
+.t-card {{
+  background: linear-gradient(180deg, rgba(20,28,48,0.94) 0%, rgba(11,16,29,0.96) 100%);
+  border: 1px solid rgba(148,163,184,0.22); border-radius: 18px; padding: 22px;
+  height: 264px; display: flex; flex-direction: column; justify-content: space-between;
+}}
+.t-card.t0 {{ border-color: rgba(7,201,131,0.45); }}
+.t-card.t2 {{ border-color: rgba(111,50,255,0.45); }}
+.ex {{ font-family: monospace; font-size: 12px; color: #CBD5E1; background: rgba(255,255,255,0.05); padding: 8px 10px; border-radius: 8px; margin-top: 10px; }}
+.gate-bar {{
+  position: absolute; bottom: 44px; left: 68px; right: 68px;
+  background: rgba(7,201,131,0.10); border: 1px solid rgba(7,201,131,0.42);
+  border-radius: 16px; padding: 16px 24px;
+  display: flex; align-items: center; justify-content: space-between; z-index: 3;
+}}
+</style></head><body>
+<div class="bg-grid"></div><div class="glow-l"></div><div class="glow-r"></div>
+<div class="canvas">
+  <div class="hdr">
+    <img src="{U['ks_mark']}" alt="KS"/>
+    <div><div class="node-title" style="font-size:18px;">KaleidoMind Tiered Request Funnel</div><div class="node-sub">Most wallet requests bypass the LLM entirely — deterministic first, on-device QVAC when needed</div></div>
+  </div>
+  <div class="tiers">
+    <div class="t-card t0">
+      <div>
+        <span class="pill green">T0 · Fast Path</span>
+        <div class="node-title" style="font-size:18px;margin-top:14px;">Deterministic Match</div>
+        <div class="node-sub" style="margin-top:6px;line-height:1.45;">Zero LLM inferences. Instant read-only wallet &amp; price queries.</div>
+        <div class="ex">"balance" · "address" · "btc price"</div>
+      </div>
+      <div class="node-sub" style="color:#34D399;font-weight:600;">0 inferences · Instant</div>
+    </div>
+    <div class="t-card t2">
+      <div>
+        <span class="pill purple">T2 · Recipe Engine</span>
+        <div class="node-title" style="font-size:18px;margin-top:14px;">Ordered Skill Plan</div>
+        <div class="node-sub" style="margin-top:6px;line-height:1.45;">Model only fills slots; deterministic chain resolves, prices, and executes.</div>
+        <div class="ex">"pay bob 3 EUR" · "buy 0.001 BTC"</div>
+      </div>
+      <div class="node-sub" style="color:#C4B5FD;font-weight:600;">~1 inference · Confirm-gated</div>
+    </div>
+    <div class="t-card">
+      <div>
+        <span class="pill">T1 · Agentic Loop</span>
+        <div class="node-title" style="font-size:18px;margin-top:14px;">Skill-Scoped Local LLM</div>
+        <div class="node-sub" style="margin-top:6px;line-height:1.45;">Open-ended reasoning on QVAC, scoped strictly to the active skill's tools.</div>
+        <div class="ex">"find a cafe nearby accepting BTC"</div>
+      </div>
+      <div class="node-sub" style="color:#CBD5E1;font-weight:600;">On-device QVAC · Confirm-gated</div>
+    </div>
+  </div>
+  <div class="gate-bar">
+    <div><div class="node-title" style="color:#34D399;font-size:15px;">Structural Confirm-Before-Spend Gate (onConfirm)</div><div class="node-sub">Every fund-moving tool pauses for deterministic host readback — the model cannot bypass it.</div></div>
+    <div style="display:flex;gap:8px;">
+      <div class="icon-box sm"><img src="{U['spark']}" alt="Spark"/></div>
+      <div class="icon-box sm"><img src="{U['rgb']}" alt="RGB"/></div>
+      <div class="icon-box sm full-bleed"><img src="{U['arkade']}" alt="Arkade"/></div>
+    </div>
+  </div>
+</div></body></html>"""
+
+# 10. KALEIDOAGENT ARCHITECTURE
+AGENT_ARCH_HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>
+{BASE_CSS}
+.left-p {{ left: 64px; width: 280px; }}
+.mid-p {{ left: 416px; width: 344px; border-color: rgba(111,50,255,0.45); }}
+.right-col {{ position: absolute; right: 64px; top: 50%; transform: translateY(-50%); width: 300px; display: flex; flex-direction: column; gap: 32px; z-index: 3; }}
+.right-col .node-card {{ height: 96px; }}
+.dual {{ display: flex; gap: 8px; }}
+</style></head><body>
+<div class="bg-grid"></div><div class="glow-l"></div><div class="glow-r"></div>
+<svg class="wires" viewBox="0 0 1200 580" fill="none">
+  <defs>
+    <linearGradient id="gG1" x1="344" y1="0" x2="416" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07C983" stop-opacity="0.8"/><stop offset="100%" stop-color="#6F32FF" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="gG2" x1="760" y1="0" x2="836" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6F32FF" stop-opacity="0.8"/><stop offset="100%" stop-color="#07C983" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+  <path d="M 344 290 L 416 290" stroke="url(#gG1)" stroke-width="2.2"/>
+  <path d="M 760 250 C 798 250, 798 226, 836 226" stroke="url(#gG2)" stroke-width="2.2"/>
+  <path d="M 760 330 C 798 330, 798 354, 836 354" stroke="url(#gG2)" stroke-width="2.2"/>
+  <circle cx="416" cy="290" r="4" fill="#6F32FF"/>
+  <circle cx="836" cy="226" r="4" fill="#07C983"/>
+  <circle cx="836" cy="354" r="4" fill="#07C983"/>
+</svg>
+<div class="canvas">
+  <div class="panel left-p">
+    <div class="node-title" style="font-size:18px;margin-bottom:6px;">Control Surfaces</div>
+    <div class="node-sub" style="margin-bottom:14px;">Human-in-the-loop triggers</div>
+    <div class="sub-card"><div class="code-name">React Dashboard :5173</div><div class="code-desc">Portfolio, chat &amp; task controls</div></div>
+    <div class="sub-card"><div class="code-name" style="color:#C4B5FD;">Telegram &amp; Cron</div><div class="code-desc">Daily summary · DCA · Heartbeat</div></div>
+  </div>
+  <div class="panel mid-p">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+      <img src="{U['ks_mark']}" style="width:32px;height:32px;" alt="KS"/>
+      <div><div class="node-title" style="font-size:18px;">KaleidoAgent Runtime</div><div class="node-sub">Node.js bootstrap + Nanobot gateway</div></div>
+    </div>
+    <div class="sub-card"><div class="code-name">Nanobot Gateway</div><div class="code-desc">Scheduling · LLM · Memory · SKILL.md</div></div>
+    <div class="sub-card"><div class="code-name" style="color:#C4B5FD;">StatusServer :4242</div><div class="code-desc">TaskRunner · ChatRunner · WalletBridge</div></div>
+  </div>
+  <div class="right-col">
+    <div class="node-card">
+      <div class="dual">
+        <div class="icon-box sm"><img src="{U['ks_mark']}" alt="KS"/></div>
+        <div class="icon-box sm"><img src="{U['ln']}" alt="LN"/></div>
+      </div>
+      <div><div class="node-title">kaleido-mcp</div><div class="node-sub">Unified Wallet, DEX &amp; L402</div></div>
+    </div>
+    <div class="node-card">
+      <div class="dual">
+        <div class="icon-box sm"><img src="{U['rgb']}" alt="RGB"/></div>
+        <div class="icon-box sm"><img src="{U['spark']}" alt="Spark"/></div>
+      </div>
+      <div><div class="node-title">RLN &amp; WDK Wallets</div><div class="node-sub">Non-custodial channels &amp; L2s</div></div>
+    </div>
+  </div>
+</div></body></html>"""
+
 DIAGRAMS = {
     "wallet-engine-architecture": WALLET_ENGINE_HTML,
     "ai-tools-architecture": AI_TOOLS_HTML,
     "maker-api-routes": MAKER_API_HTML,
     "desktop-app-architecture": DESKTOP_HTML,
     "atomic-swap-preimage": PREIMAGE_HTML,
+    "stack-architecture": STACK_ARCH_HTML,
+    "swap-lifecycle": SWAP_LIFECYCLE_HTML,
+    "arkade-intents-flow": ARKADE_FLOW_HTML,
+    "kaleidomind-funnel": MIND_FUNNEL_HTML,
+    "kaleidoagent-architecture": AGENT_ARCH_HTML,
 }
 
 
@@ -508,6 +819,8 @@ def main():
             html_path.write_text(html, encoding="utf-8")
             subprocess.run([
                 CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                "--no-first-run", "--no-default-browser-check",
+                f"--user-data-dir={tmp_dir / 'chrome-profile'}",
                 "--window-size=1200,580", "--force-device-scale-factor=2",
                 f"--screenshot={png_path}", f"file://{html_path}",
             ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

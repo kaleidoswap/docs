@@ -60,18 +60,4 @@ Add a protocol and all four pick it up with no changes to existing protocol code
 
 ## Where it sits
 
-The engine consumes the KaleidoSwap SDKs internally. Consumers of the engine never import them directly.
-
-```mermaid
-flowchart TD
-    APP["Your App (Rate, Browser Extension, Node)"]
-    WE["@kaleidoswap/wallet-engine — Router · Unified Receive · Manifest · Adapters"]
-    SWAP["kaleidoswap (Swap SDK) — Boltz /v2 Swaps · Arkade Intents"]
-    NODE["kaleido-sdk (Node SDK) — RLN Node Access · RFQ Swaps"]
-
-    APP --> WE
-    WE --> SWAP
-    WE --> NODE
-```
-
-`kaleidoswap` is the [Swap SDK](/sdk/introduction); `kaleido-sdk` is the [Node SDK](/cli/node-sdk/introduction).
+The engine consumes the KaleidoSwap SDKs internally — consumers of the engine never import them directly. `kaleidoswap` ([Swap SDK](/sdk/introduction)) handles Boltz `/v2` swaps and Arkade Intents; `kaleido-sdk` ([Node SDK](/cli/node-sdk/introduction)) handles direct RGB Lightning Node access.

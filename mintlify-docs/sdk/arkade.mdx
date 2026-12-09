@@ -15,27 +15,7 @@ Your user has bitcoin in an Arkade wallet and wants to pay or receive over Light
 
 Funding the lockup **is** accepting the quote: there is no separate accept step.
 
-```mermaid
-sequenceDiagram
-    participant W as Arkade Wallet
-    participant M as Maker (Intents Corridor)
-    participant LN as Lightning Network
-
-    Note over W,LN: Pay Lightning from Arkade
-    W->>M: quoteLightningSend (BOLT11 invoice)
-    M-->>W: quote + VHTLC parameters
-    W->>W: fund Arkade VHTLC lockup
-    M->>LN: pay BOLT11 invoice (learns preimage)
-    M->>W: claim Arkade VHTLC with preimage
-
-    Note over W,LN: Receive Lightning into Arkade
-    W->>M: quoteLightningReceive (payment_hash)
-    M-->>W: hold invoice
-    LN->>M: payer pays hold invoice
-    M->>W: fund Arkade VHTLC for wallet
-    W->>M: claim Arkade VHTLC (reveals preimage)
-    M->>LN: settle hold invoice
-```
+![Arkade Intents corridor flows for paying Lightning from Arkade and receiving Lightning into Arkade via atomic VHTLCs](/assets/images/overview/arkade-intents-flow.webp)
 
 The SDK splits the work in two:
 

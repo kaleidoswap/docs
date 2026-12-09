@@ -8,25 +8,7 @@ description: "The states each Swap SDK swap moves through, what your app does at
 
 The [`KaleidoSwap` API](/sdk/kaleidoswap) reports one set of phases for every swap, and acts on them for you.
 
-```mermaid
-stateDiagram-v2
-    [*] --> created
-    created --> awaiting_funding
-    awaiting_funding --> funded: pay invoice or fund lockup
-    funded --> locked: on-chain lockup confirmed
-    locked --> claiming: broadcast claim tx
-    claiming --> settled
-    settled --> [*]
-
-    funded --> refundable: swap failed or timed out
-    locked --> refundable: swap failed or timed out
-    refundable --> refunding: cooperative or script-path refund
-    refunding --> refunded
-    refunded --> [*]
-
-    awaiting_funding --> failed: expired before funding
-    failed --> [*]
-```
+![Swap SDK lifecycle phases from awaiting_funding through funded, locked, claiming, and settled, with failed and refundable/refunded fallback paths](/assets/images/overview/swap-lifecycle.webp)
 
 | Phase | What happened | Your app |
 |---|---|---|

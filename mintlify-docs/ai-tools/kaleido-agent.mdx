@@ -26,21 +26,7 @@ It manages a Lightning and RGB wallet, executes atomic HTLC swaps on the Kaleido
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    BOOT["index.ts (Node.js Bootstrap)"]
-    NM["NanobotManager"]
-    NB["Nanobot Gateway (Scheduling · LLM · Telegram · Memory)"]
-    MCP["kaleido-mcp (Unified Wallet + DEX + Payments)"]
-    SS["StatusServer :4242 (TaskRunner · ChatRunner · WalletBridge)"]
-    SCHED["Scheduler (Manual & Startup Triggers)"]
-    UI["React Dashboard :5173"]
-
-    BOOT --> NM --> NB --> MCP
-    BOOT --> SS
-    BOOT --> SCHED
-    UI --> SS
-```
+![KaleidoAgent architecture connecting the React Dashboard, Telegram, and Cron through Nanobot Gateway and StatusServer to kaleido-mcp and RLN/WDK wallets](/assets/images/overview/kaleidoagent-architecture.webp)
 
 **Nanobot is the core runtime.** It handles agent execution, cron scheduling, MCP tool integration, Telegram messaging, and memory. Node.js is a thin bridge that boots Nanobot and serves a local control-panel API on `:4242`.
 

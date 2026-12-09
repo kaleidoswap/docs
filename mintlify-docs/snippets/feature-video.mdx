@@ -9,35 +9,44 @@
 
   `portrait` sizes the browser-extension clips (a 320px-wide popup).
 
-  The clip starts on its own and loops, but it carries native controls, so a
-  reader can pause it, scrub back to a step they missed, slow it down or open
-  it full screen. The control bar fades out while the clip plays and comes
-  back on hover, focus or pause. The clips have no audio; the volume control
-  is part of the native bar and cannot be hidden on its own.
+  Mintlify serves local /assets/videos/*.mp4 as HTTP 200 without Content-Range,
+  which breaks playback in Safari/iOS and scrubbing in Chromium. We therefore
+  load the primary stream from jsDelivr (backed by this repo's main branch with
+  proper HTTP 206 byte-range responses) and keep the local path as a fallback
+  for offline `mint dev` previews and unpushed clips. Once `web/` loops are
+  uploaded to R2 (`pnpm upload --all --only web` in kaleido-demo-studio),
+  `cdnSrc` can be pointed at `https://videos.kaleidoswap.com/${name}/web/${name}.mp4`.
 */}
 
-export const FeatureVideo = ({ name, title, portrait = false }) => (
-  <video
-    autoPlay
-    muted
-    loop
-    controls
-    controlsList="nodownload"
-    playsInline
-    preload="metadata"
-    poster={`/assets/videos/${name}.jpg`}
-    title={title}
-    aria-label={title}
-    style={{
-      width: "100%",
-      maxWidth: portrait ? "320px" : "100%",
-      height: "auto",
-      display: "block",
-      margin: "1.5rem auto",
-      borderRadius: "12px",
-      border: "1px solid rgba(127, 127, 127, 0.25)",
-    }}
-  >
-    <source src={`/assets/videos/${name}.mp4`} type="video/mp4" />
-  </video>
-);
+export const FeatureVideo = ({ name, title, portrait = false }) => {
+  const cdnSrc = `https://cdn.jsdelivr.net/gh/kaleidoswap/docs@main/mintlify-docs/assets/videos/${name}.mp4`;
+  const localSrc = `/assets/videos/${name}.mp4`;
+
+  return (
+    <video
+      key={name}
+      autoPlay
+      muted
+      loop
+      controls
+      controlsList="nodownload"
+      playsInline
+      preload="auto"
+      poster={`/assets/videos/${name}.jpg`}
+      title={title}
+      aria-label={title}
+      style={{
+        width: "100%",
+        maxWidth: portrait ? "320px" : "100%",
+        height: "auto",
+        display: "block",
+        margin: "1.5rem auto",
+        borderRadius: "12px",
+        border: "1px solid rgba(127, 127, 127, 0.25)",
+      }}
+    >
+      <source src={cdnSrc} type="video/mp4" />
+      <source src={localSrc} type="video/mp4" />
+    </video>
+  );
+};

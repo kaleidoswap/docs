@@ -8,6 +8,8 @@ Bitcoin is no longer one layer. Assets now live on Lightning channels, on statec
 
 What almost all of them *can* express is a **hash-locked contract**: pay out only to whoever reveals the preimage of a hash, or refund after a deadline. That single shared primitive is what KaleidoSwap builds on. One preimage, used on both legs of a trade, makes an exchange across two incompatible layers either complete on both sides or complete on neither.
 
+![Atomic swap guarantee: one preimage shared across two hashlocks so either both legs settle or both refund after timeout](/assets/images/overview/atomic-swap-preimage.webp)
+
 ## Bitcoin: the settlement layer
 
 Every KaleidoSwap wallet is a Bitcoin wallet at its core: it holds UTXOs, signs transactions, and broadcasts to the Bitcoin network. On-chain transactions are used for:

@@ -14,7 +14,7 @@ Building swaps into a wallet or app? Use the [Swap SDK](/sdk/introduction) inste
 
 Both SDKs share the same API design and are built independently:
 
-![Node SDK Architecture](/assets/images/overview/sdk-architecture.jpg)
+![Node SDK Architecture](/assets/images/overview/sdk-architecture.webp)
 
 Your application connects through `KaleidoClient`, which provides two sub-clients: **MakerClient** for market operations (quotes, atomic swaps, LSPS1 channel orders) and **RlnClient** for RGB Lightning Node operations (wallets, channels, invoices). Both use HTTP clients internally, with optional WebSocket support for real-time streaming.
 

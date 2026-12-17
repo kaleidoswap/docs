@@ -470,7 +470,7 @@
           "anchors": [
             {
               "anchor": "Install Extension",
-              "href": "https://github.com/kaleidoswap/web-extension/releases",
+              "href": "https://chromewebstore.google.com/detail/kaleidoswap/pldmplalbmdfhjinohkeloepmhopjlcg",
               "icon": "puzzle-piece"
             },
             {
@@ -813,7 +813,7 @@
           "anchors": [
             {
               "anchor": "安装浏览器扩展",
-              "href": "https://github.com/kaleidoswap/web-extension/releases",
+              "href": "https://chromewebstore.google.com/detail/kaleidoswap/pldmplalbmdfhjinohkeloepmhopjlcg",
               "icon": "puzzle-piece"
             },
             {

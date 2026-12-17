@@ -276,7 +276,7 @@ description: "跨比特币分层协议交易所需的核心术语：原子交换
 
 <AccordionGroup>
   <Accordion title="助记词 (Recovery Phrase, BIP39 mnemonic)" icon="key">
-    由 12 或 24 个单词组成的短语，可以恢复你的整个钱包，也称为 mnemonic 或种子短语。一组助记词派生出所有账户：在扩展中，它掌控 Spark、Arkade、Liquid 和 RGB-L1，以及默认的 Nostr 身份。任何拿到它的人都能动用你的资金，因此请离线保存，绝不外传。
+    由 12 或 24 个单词组成，用于恢复钱包派生密钥。任何拿到助记词的人都可以控制这些密钥，请离线保密保存。在扩展中，[RGB 数据、导入的 Nostr 私钥和外部节点需要单独备份](/cn/extension/kaleidoswap-extension/wallet-features#security)。
   </Accordion>
 
   <Accordion title="公钥 (Public Key)" icon="lock-open">
@@ -300,7 +300,7 @@ description: "跨比特币分层协议交易所需的核心术语：原子交换
   </Accordion>
 
   <Accordion title="VSS 备份 (VSS Backup)" icon="cloud-arrow-up">
-    针对无需节点的 RGB-L1 账户的加密云端 RGB 状态备份，每次接收时都会自动写入，并同时生成一份本地文件备份。重新导入时，引导流程会提示从中恢复 —— 绝不会在你未明确同意的情况下进行。RLN 的状态则改由节点自身的备份材料恢复。
+    本机 RGB 数据的加密云备份。启用后钱包会在活动后更新备份。文件备份需要手动导出。恢复前请核对网络和版本。
   </Accordion>
 </AccordionGroup>
 

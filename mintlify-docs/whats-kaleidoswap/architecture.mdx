@@ -19,7 +19,7 @@ This page walks the stack from the top down. For the protocols themselves and wh
 | **Intelligence layer** | KaleidoMind for local reasoning, KaleidoAgent for autonomous execution |
 | **Settlement** | Bitcoin — where every layer above anchors |
 
-The browser extension, desktop app, SDKs, CLI, and wallet engine are open source under MIT, and the AI tooling (`kaleido-mcp`, KaleidoAgent, KaleidoMind) under Apache 2.0, all inspectable on [GitHub](https://github.com/kaleidoswap); the maker-side RFQ engine is not public today.
+The desktop app, SDKs, CLI, and wallet engine are open source under MIT, and the AI tooling (`kaleido-mcp`, KaleidoAgent, KaleidoMind) under Apache 2.0, all inspectable on [GitHub](https://github.com/kaleidoswap); the maker-side RFQ engine is not public today.
 
 ## Integration layer
 
@@ -119,7 +119,7 @@ The AI surfaces are clients of the same stack. They call the same tools a human 
 Everything that touches keys runs on your device. Clients hold or drive the wallet locally, validate state themselves, and talk to makers and LSPs only over the network interfaces above. No third party has access to your funds at any point in a swap.
 
 - **Your keys, your coins** — private keys never leave your device
-- **Encrypted storage** — sensitive data encrypted at rest with your password
+- **Encrypted storage** — password wallets encrypt the recovery phrase locally. Passkey wallets derive keys using the original passkey.
 - **No custody** — makers and LSPs are counterparties, never custodians
 - **Client-side validation** — you validate RGB state yourself rather than trusting a server
 
@@ -128,7 +128,7 @@ Everything that touches keys runs on your device. Clients hold or drive the wall
 | Client | Protocols | Wallet model |
 |--------|-----------|--------------|
 | **[Desktop App](/desktop-app/getting-started/introduction)** | Bitcoin L1, Lightning, RGB on Lightning | Drives a full RGB Lightning Node — local, Docker, or remote |
-| **[Browser Extension](/extension/introduction)** | Bitcoin L1, Lightning, Spark, Arkade, Liquid, node-less RGB-L1, optional RGB Lightning Node | One recovery phrase derives every protocol account |
+| **[Browser Extension](/extension/introduction)** | Bitcoin L1, Lightning, Spark, Arkade, Liquid, node-less RGB-L1, optional RGB Lightning Node | Passkey or recovery phrase and password. RGB data needs a separate backup. |
 | **[CLI](/cli/introduction)** | Bitcoin L1, Lightning, RGB on Lightning | One-command local node via Docker |
 
 ### Component layers

@@ -1,55 +1,39 @@
 ---
 title: "KaleidoSwap Browser Extension"
 sidebarTitle: "Overview"
-description: "Open-source multi-layer Bitcoin wallet extension for Spark, Arkade, Liquid, and RGB, with external Lightning nodes, built-in swaps, and DApp connectivity."
+description: "Manage Bitcoin, Lightning, Spark, Arkade, Liquid and RGB in a browser wallet. Create a wallet with a passkey, receive payments and swap assets."
 ---
 
+import Install from "/snippets/extension-install.mdx";
 import { FeatureVideo } from "/snippets/feature-video.mdx";
 
-![KaleidoSwap Browser Extension connecting Bitcoin L1, Lightning, Spark, Arkade, Liquid, and RGB from one recovery phrase](/assets/images/overview/kaleidoswap-extension.webp)
+![KaleidoSwap browser extension and its supported Bitcoin layers](/assets/images/overview/kaleidoswap-extension.webp)
 
-The KaleidoSwap Extension is an open-source (MIT) multi-protocol Bitcoin wallet for Chromium browsers and Firefox (from source). From a single 12-word recovery phrase, it manages **Bitcoin L1, Lightning, Spark, Arkade, Liquid, and node-less RGB-L1** — plus an optional RGB Lightning Node — in the browser side panel, popup, or full tab.
+KaleidoSwap is a self-custodial Bitcoin wallet for Chromium browsers. Create a wallet with a passkey or a recovery phrase and password. Open it in the side panel, popup or a full tab.
 
-<img src="/assets/images/extension/08-dashboard.png" alt="KaleidoSwap Extension dashboard with network status chips, the BTC balance card with Receive, Swap, and Send, and Your Assets" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
+<Install />
+
+If you used the unpacked beta, [move your wallet and RGB backup](/extension/kaleidoswap-extension/installation) before removing it.
 
 ## What It Covers
 
-| Capability | Summary | Guide |
-|------------|---------|-------|
-| **Multi-Layer Wallet** | One seed for BTC, Spark, Arkade, Liquid (L-BTC & USDt), RGB-L1 tokens & collectibles (UDA/CFA), and RGB Instant Offers | [Wallet](/extension/kaleidoswap-extension/wallet-features) |
-| **Smart Send & Receive** | Auto-routes Bitcoin, BOLT11/BOLT12, Lightning addresses, LNURL, Spark, Arkade, Liquid, and RGB | [Wallet](/extension/kaleidoswap-extension/wallet-features) |
-| **Swaps & Bridge** | In-extension swaps (KaleidoSwap maker, Spark/Flashnet, Arkade Intents) and cross-chain Spark bridge | [Swaps](/extension/kaleidoswap-extension/swaps) · [Bridge](/extension/kaleidoswap-extension/bridge) |
-| **DApp Connectivity** | `window.webln`, `window.webbtc`, `window.rgb` (WebRGB), `window.bitcoin`, `window.nostr` (NIP-07), all exposed under `window.kaleidoswap`, plus NIP-46 and NWC with per-site wallet selection | [DApp Connectivity](/extension/kaleidoswap-extension/dapp-connectivity) |
+| Task | Guide |
+| --- | --- |
+| Create or recover a wallet and choose accounts | [Getting Started](/extension/kaleidoswap-extension/getting-started) |
+| Send, receive, review activity and back up your data | [Wallet](/extension/kaleidoswap-extension/wallet-features) |
+| Exchange assets or move funds between Spark and external chains | [Swaps](/extension/kaleidoswap-extension/swaps) · [Bridge](/extension/kaleidoswap-extension/bridge) |
+| Connect apps using WebLN, WebBTC, WebRGB, Nostr or NWC | [DApp Connectivity](/extension/kaleidoswap-extension/dapp-connectivity) |
 
-<FeatureVideo name="address-auto-routing" title="Pasting any destination: the wallet picks the network" portrait />
+<FeatureVideo name="address-auto-routing" title="How the wallet chooses a payment route" portrait />
 
-<FeatureVideo name="usdt-on-rgb-swap" title="Atomic BTC to USDT swap on RGB over Lightning" portrait />
+## Accounts
 
-## Protocol Architecture
-
-| Protocol | Backing | What It Provides |
-|----------|---------|------------------|
-| **Spark** | Derived from seed | Spark BTC, Spark assets, Lightning send/receive, Flashnet routes, and cross-chain bridge |
-| **Arkade** | Derived from seed | Arkade BTC and assets, boarding/offboarding, Lightning via Arkade Intents, VTXO renewal/delegation, optional HD address rotation |
-| **Liquid** | Derived from seed | Self-custodial L-BTC and Liquid assets (USDt) via Esplora/waterfalls |
-| **RGB-L1** | Derived from seed (WASM) | Node-less RGB on Bitcoin L1 (NIA, IFA, UDA/CFA collectibles, Instant Offers) with encrypted cloud (VSS) and local backups |
-| **RGB Lightning (RLN)** | Optional external node | RGB Lightning channels and maker-based RGB swaps (mutually exclusive with RGB-L1) |
-| **Lightning Node** | Optional external node | Connect one external node (RLN, LND, or NWC) for Lightning balance and payments |
+Bitcoin and RGB on-chain are active during setup. Spark is selected by default for new wallets. You can also enable Arkade and Liquid. In **Settings → Accounts**, connect an external Lightning node or configure a test network. An RGB Lightning Node replaces the on-device RGB account while connected.
 
 ## Security Model
 
-- Master mnemonic encrypted locally in `chrome.storage.local` with Argon2id + AES-GCM, decrypted only in memory while unlocked; optional passkey (WebAuthn) unlock and configurable auto-lock.
-- PSBT confirmations decode destinations, amounts, and fees before signing and refuse to sign inputs holding RGB assets.
-- Site permissions are granted per capability and per wallet account, with a Connected Apps manager for review and revocation.
+- A passkey wallet uses the original passkey to recreate your wallet keys. A password wallet stores the recovery phrase encrypted locally and can add a passkey for unlocking.
+- Save your recovery phrase offline. **RGB assets require a separate backup.** Keep separate backups of imported Nostr keys and external nodes.
+- Review each site’s capabilities under **Settings → Connected Apps**. **Wallet used by sites** selects the account shared by sites and NWC.
 
----
-
-<CardGroup cols={2}>
-  <Card title="Install the Extension" icon="download" href="/extension/kaleidoswap-extension/installation">
-    Download a verified release or build from source.
-  </Card>
-
-  <Card title="Source Code on GitHub" icon="github" href="https://github.com/kaleidoswap/web-extension">
-    Inspect, audit, or contribute to the MIT-licensed repository.
-  </Card>
-</CardGroup>
+<FeatureVideo name="usdt-on-rgb-swap" title="Test network demo of an RGB Lightning swap" portrait />

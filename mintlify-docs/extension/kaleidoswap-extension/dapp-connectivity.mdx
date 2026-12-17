@@ -3,6 +3,8 @@ title: DApp Connectivity
 description: "Connect the KaleidoSwap Extension to trusted DApps with the WebLN, WebBTC, RGB, and Nostr (NIP-07) providers, plus Nostr Wallet Connect, covering approval flow, permissions, and methods"
 ---
 
+import Install from "/snippets/extension-install.mdx";
+
 ## Overview
 
 The KaleidoSwap Extension injects standard wallet providers into browser pages so DApps can interact with wallet capabilities after user approval. It follows the same provider conventions as other browser wallets (e.g., Alby), so most existing WebLN, WebBTC, and Nostr apps work without any KaleidoSwap-specific integration.
@@ -33,7 +35,7 @@ The injected script dispatches ready events (both with and without the colon, fo
 - `nostr:ready`
 - `bitcoin:ready`
 - `rgb:ready`
-- `kaleidoswap:ready`
+- `kaleidoswap:ready` only when the extension installed its own namespace. If the name was already taken, this event will not fire.
 
 ### Reaching KaleidoSwap When Other Wallets Are Installed
 
@@ -181,7 +183,7 @@ if (supports(info, "makeLnInvoice")) {
 
 A rejection crosses a `postMessage` boundary on its way out of the wallet, so what a page catches is a plain `Error` carrying `code` — test it with `isProviderError(err)`, never `instanceof`.
 
-`listAssets()` and `listTransfers()` always resolve to arrays from 0.3.0 on; `toAssetArray()` / `toTransferArray()` in the package tolerate wallets that wrap them.
+`listAssets()` and `listTransfers()` return arrays. The package also provides `toAssetArray()` and `toTransferArray()` for wallets that wrap their results.
 
 ### Building without the extension
 
@@ -215,7 +217,7 @@ Discovery is additive: reading `window.rgb` directly still works, and `requestPr
 | Method | Description |
 |--------|-------------|
 | `enable()` | Connect the DApp; shares the origin approval with the other providers |
-| `getInfo()` | `{ ready, network, protocol, methods }` — `ready` is `false` when no RGB wallet is connected |
+| `getInfo()` | `{ ready, network, protocol, methods, issueSchemas }` — `ready` is `false` when no RGB wallet is connected |
 | `getAddress()` | Bitcoin address of the RGB wallet, used to anchor RGB state |
 | `blindReceive(args)` | Blinded-UTXO receive invoice (optional `assetId`: omit it for an invoice that accepts any asset; optional `amount`, `durationSeconds`, `minConfirmations`, never below 3) |
 | `witnessReceive(args)` | Witness receive invoice: the sender funds a new output to this wallet, so it works without a free colorable UTXO (same arguments as `blindReceive`) |
@@ -223,10 +225,14 @@ Discovery is additive: reading `window.rgb` directly still works, and `requestPr
 | `cancelReceive(recipientId)` | Cancel an unpaid receive this wallet created and release the UTXO it reserved; confirms in the popup; `{ cancelled }` |
 | `getBtcBalance()` | Bitcoin held by the RGB wallet, split into vanilla and colored `{ settled, future, spendable }`, plus `freeColorableUtxos` |
 | `refresh(assetId?)` | Sync and advance pending transfers; `{ refreshed }` |
-| `getAssetMetadata(assetId)` | The asset's RGB metadata as the wallet knows it |
+| `getAssetMetadata(assetId)` | Returns `issuedSupply` as a decimal string. Use `BigInt(meta.issuedSupply)` for exact arithmetic. An unknown asset returns `ASSET_NOT_FOUND`. |
+| `isEnabled()` | Check an existing site approval after a reload without opening a prompt. If false, call `enable()` on user action. |
+| `getReceivedMint({ invoice })` | Check a bridge mint for an invoice this origin requested. Returns `null` while pending. Verify the receipt’s asset ID and network. |
+| `burnAsset(args)` | Request a burn for a supported bridge payout. The wallet asks for confirmation. Never automatically repeat a timed-out burn. |
+| `getConsignment({ assetId, txid })` | Request proof of a burn. An unknown asset or missing burn returns `INVALID_PARAMS`. The wallet may ask before sharing the proof. |
 | `signPsbt(psbt, { finalize? })` | Sign the wallet-owned inputs of a base64 PSBT after a confirmation that shows each input; an input holding RGB assets rejects with `UNSAFE_PSBT`; `{ psbt, signedInputs }` |
 | `signMessage(message)` | Sign a message with the wallet's message key (LND `signmessage` format) after confirmation, so a backend can authenticate the wallet; `{ signature }` |
-| `issueAsset(args)` | Issue a new asset (`schema: "nia"`, `ticker`, `name`, `amounts`, `precision`); listed in `methods` only when the wallet can mint |
+| `issueAsset(args)` | Check `getInfo().issueSchemas` for the supported schemas (`nia`, `uda` or `cfa`) before requesting issuance. |
 | `listAssets()` | Assets held by the wallet |
 | `getAssetBalance(assetId)` | `{ assetId, balance }` for one asset |
 | `sendAsset(args)` | Send against a receiver's RGB invoice (`{ invoice }`) or explicitly (`assetId`, `amount`, `recipientId`) |
@@ -236,6 +242,12 @@ Discovery is additive: reading `window.rgb` directly still works, and `requestPr
 | `makeLnInvoice(args)` | BOLT-11 invoice carrying an asset (`assetId`, optional `assetAmount`, `amountSats`, `description`, `expirySeconds`); RGB Lightning wallets only |
 | `payLnInvoice(args)` | Pay a BOLT-11 invoice that carries an asset (`{ invoice }`); RGB Lightning wallets only |
 | `on(event, listener)` / `off(event, listener)` | Subscribe to `transferReceived` and `transferSettled` |
+
+### Optional RGB methods
+
+Read `(await rgb.getInfo()).methods` after connecting. Bridge and Instant Offer support depends on the active wallet and network. Burn and proof methods require a supported payout route.
+
+For Instant Offers, use `getInstantOfferCapacity` to check available amounts, `createInstantOffer` to prepare a listing and `signInstantOffer` if a preparatory transfer was needed and has confirmed. Use `getInstantOffer` or `listInstantOffers` to check progress. Sellers can request `cancelInstantOffer` and buyers can use `buyInstantOffer`. Check the returned stage before treating an offer as ready or cancelled.
 
 ### Example Usage
 
@@ -323,7 +335,7 @@ If you deny a site's connection, `window.nostr` stops prompting for the rest of 
 
 ## Nostr Connect (NIP-46)
 
-Beyond in-page NIP-07 signing, the extension can act as a **remote signer** for Nostr apps that support [NIP-46](https://github.com/nostr-protocol/nips/blob/master/46.md) (nsecBunker). From **Settings > Nostr > Nostr Connect**, generate a `bunker://` connection string and paste it into the client app; signing requests then travel over Nostr relays and are approved in the extension. Active NIP-46 sessions appear in Connected Apps, where they can be reviewed and revoked.
+Beyond in-page NIP-07 signing, the extension can act as a **remote signer** for Nostr apps that support [NIP-46](https://github.com/nostr-protocol/nips/blob/master/46.md) (nsecBunker). From **Settings > Accounts > Nostr > Nostr Connect**, generate a `bunker://` connection string and paste it into the client app; signing requests then travel over Nostr relays and are approved in the extension. Active NIP-46 sessions appear in Connected Apps, where they can be reviewed and revoked.
 
 <img src="/assets/images/extension/34-nostr-connect-bunker.png" alt="Nostr Connect remote signing screen with a listening status, the generated bunker connection string, and a revoke action" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
 
@@ -333,7 +345,7 @@ The extension can also expose the wallet to external apps over **Nostr Wallet Co
 
 ### For Developers
 
-NWC is the integration path for anything that is not a web page in the same browser — mobile apps, desktop clients, bots and backends. The extension acts as the [NIP-47](https://github.com/nostr-protocol/nips/blob/master/47.md) **wallet service**; any NIP-47 client library works against it, so nothing KaleidoSwap-specific is required. The pairing string generated in **Settings > Nostr > Wallet Connect** has the standard shape:
+NWC is the integration path for anything that is not a web page in the same browser — mobile apps, desktop clients, bots and backends. The extension acts as the [NIP-47](https://github.com/nostr-protocol/nips/blob/master/47.md) **wallet service**; any NIP-47 client library works against it, so nothing KaleidoSwap-specific is required. The pairing string generated in **Settings > Accounts > Nostr > Wallet Connect** has the standard shape:
 
 ```text
 nostr+walletconnect://<wallet-pubkey>?relay=<wss-relay-url>&secret=<client-secret>
@@ -369,7 +381,9 @@ When a connected site makes a sensitive request, the KaleidoSwap Extension asks 
 
 **Settings > Connected Apps** lists every site and app connected to the wallet, including NIP-46 (bunker) clients, showing which capabilities each one has been granted. You can revoke individual capabilities or disconnect a site entirely at any time.
 
-<img src="/assets/images/extension/33-connected-sites.png" alt="Connected Apps screen listing connected apps, Nostr Wallet Connect sessions, and a field to block a site" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
+**Wallet used by sites** selects a single account for sites and Nostr Wallet Connect. Check this account before approving a payment. Permissions and spending limits are managed separately for each site.
+
+<img src="/assets/images/extension/33-connected-sites.png" alt="Connected Apps with the shared account selector" style={{ maxWidth: "320px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
 
 <Warning>
 Always review what a DApp is requesting before approving. Only approve payments, invoices, asset sends, and signing requests from sites you trust.
@@ -381,13 +395,13 @@ The KaleidoSwap Extension derives a Nostr identity from the wallet recovery phra
 
 ### Nostr Key Management
 
-Your Nostr keypair is managed in **Settings > Nostr > Nostr Identity**:
+Your Nostr keypair is managed in **Settings > Accounts > Nostr > Nostr Identity**:
 
 - View your public key (`npub`)
 - View/copy the session private key when the wallet is unlocked
 - Import a key, or revert an imported key to the identity derived from your recovery phrase
 
-By default the identity is derived from the recovery phrase (NIP-06). If you already have a Nostr identity, you can import your own key (`nsec1…` or 64-character hex) during onboarding or later from **Settings > Nostr > Nostr Identity**; it is stored encrypted and used everywhere the derived identity would be.
+The default identity is derived from the wallet phrase (NIP-06). Import an existing key (`nsec1…` or 64 hexadecimal characters) in **Settings → Accounts → Nostr → Nostr Identity**. Back up that key separately.
 
 ## Browser Approval Flow
 
@@ -410,6 +424,4 @@ This keeps wallet-side actions explicit while still allowing DApps to use the Ka
 
 ---
 
-<Card title="Download the Extension" icon="download" href="https://github.com/kaleidoswap/web-extension/releases">
-  Get the latest open-source release on GitHub.
-</Card>
+<Install />

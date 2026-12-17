@@ -1,120 +1,50 @@
 ---
-title: "KaleidoSwap Extension: Installation"
+title: "Install the KaleidoSwap Extension"
 sidebarTitle: "Installation"
-description: "Install the open-source KaleidoSwap Extension from GitHub Releases or build from source for Chromium browsers and Firefox."
+description: "Install KaleidoSwap from the Chrome Web Store, check for updates, or move an unpacked beta wallet and its RGB data to the Store extension."
 ---
 
-## Browser Requirements
+import Install from "/snippets/extension-install.mdx";
+import Backup from "/snippets/extension-backup.mdx";
 
-The KaleidoSwap Extension is a Manifest V3 web extension, open source under the MIT license at [github.com/kaleidoswap/web-extension](https://github.com/kaleidoswap/web-extension).
+Use Chrome or a Chromium browser that supports Chrome Web Store extensions, such as Brave, Arc or Edge. The Store package does not run in Firefox or Safari.
 
-| Browser | Support |
-|---------|---------|
-| **Google Chrome** | Supported (release archive or build from source) |
-| **Brave** | Supported |
-| **Arc** | Supported |
-| **Edge / Opera** | Chromium-based; works with the Chromium build |
-| **Firefox 121+** | Build from source (no AMO listing yet) |
-| **Safari** | Not yet |
+<Install />
 
-## Installation
+## Install from the Chrome Web Store
 
-<Tabs>
-  <Tab title="GitHub Releases (Recommended)">
-    <Steps>
-      <Step title="Download the Release Archive">
-        Download the latest Chromium `.zip` archive, its `.sha256` checksum, and `.asc` signature from [GitHub Releases](https://github.com/kaleidoswap/web-extension/releases).
-      </Step>
+1. Open the listing above. In Chrome, select **Add to Chrome** and review the permissions. Other browsers may use a different button.
+2. Select **Add extension**. Open the browser’s extensions menu and pin KaleidoSwap to the toolbar.
+3. Select the KaleidoSwap icon to open the side panel or popup. Follow [Getting Started](/extension/kaleidoswap-extension/getting-started) to create or import a wallet.
 
-      <Step title="Verify Checksum and Signature">
-        Check the SHA-256 hash against the published checksum file:
+<img src="/assets/images/extension/01-welcome.png" alt="Welcome screen with Create New Wallet and Import Existing Wallet" style={{ maxWidth: "320px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
 
-        ```bash
-        shasum -a 256 -c kaleidoswap-extension-*.zip.sha256
-        ```
+## Updating
 
-        Verify the detached GPG signature against the KaleidoSwap release signing key (`696F19C9DA0ADBE8B38E5346E007BFF05941433B`):
+Chrome updates Store installations automatically. If an update is pending, close the wallet’s side panel, popup and tabs to let it finish. Reopen the wallet and check **Settings → About**. See [Chrome’s update instructions](https://developer.chrome.com/docs/extensions/develop/concepts/extensions-update-lifecycle) for manual checks.
 
-        ```bash
-        gpg --verify kaleidoswap-extension-*.zip.asc kaleidoswap-extension-*.zip
-        ```
-      </Step>
+## Moving from the unpacked beta
 
-      <Step title="Extract and Load Unpacked">
-        1. Unzip the archive into a permanent folder on your machine (the browser loads the extension from this folder).
-        2. Open `chrome://extensions` in your Chromium browser.
-        3. Enable **Developer mode** in the top-right corner.
-        4. Click **Load unpacked** and select the extracted folder containing `manifest.json`.
-        5. Pin the KaleidoSwap icon to your toolbar.
-      </Step>
-    </Steps>
-  </Tab>
+If you installed a ZIP with **Load unpacked**, keep it installed. The beta and Store extension have different IDs. Local data does not move automatically, and a passkey created in the unpacked beta cannot open the Store wallet.
 
-  <Tab title="Build from Source">
-    Requires Node.js and `pnpm`.
+<Backup />
 
-    ```bash
-    git clone https://github.com/kaleidoswap/web-extension.git
-    cd web-extension
-    pnpm install
-    pnpm build
-    ```
-
-    Load the built output directory in `chrome://extensions` (**Load unpacked**) or in Firefox via `about:debugging` (**Load Temporary Add-on**). See the repository [README](https://github.com/kaleidoswap/web-extension#readme) for browser-specific build targets.
-  </Tab>
-</Tabs>
-
-## First Launch
-
-Clicking the KaleidoSwap toolbar icon opens the wallet in the browser **side panel** (falling back to a toolbar popup where side panels are unavailable). Onboarding walks through:
-
-<img src="/assets/images/extension/01-welcome.png" alt="KaleidoSwap Extension first launch" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
-
-1. **Welcome** — Create a new wallet or import an existing 12 or 24-word recovery phrase (choose **Mainnet** or **Test networks** when importing).
-2. **Password** — Encrypts the wallet locally on this device.
-3. **Recovery phrase** — Save the 12 words that derive Spark, Arkade, Liquid, RGB-L1, and your Nostr identity.
-4. **Passkey (optional)** — Unlock with biometrics or a security key.
-5. **Nostr identity** — Keep the derived identity or import an existing key.
-6. **RGB setup** — Run node-less RGB-L1 on this device (defaults to Signet; mainnet RGB is an explicit opt-in) or connect your own RGB Lightning Node.
-
-See [Getting Started](/extension/kaleidoswap-extension/getting-started) for the full walkthrough.
+1. In the **beta**, open **Settings → Security → Backup Wallet**. Authenticate and write down the recovery phrase offline. Save the separate RGB backup, any imported Nostr key and any external node backup you need.
+2. Install the **Store extension** alongside the beta. In the Store extension, select **Import Existing Wallet → Recovery phrase**. Enter the phrase only in the extension and select the networks you used before.
+3. Restore the matching RGB backup if needed. Verify your accounts, networks, balances and RGB assets in the new installation **before removing the beta**. If assets are missing, [check recovery options](/extension/kaleidoswap-extension/troubleshooting) before making further changes.
 
 ## Permissions
 
 | Permission | Purpose |
-|-----------|---------|
-| **Storage** | Store encrypted wallet data, preferences, and account configuration locally |
-| **Tabs** | Coordinate approval and confirmation windows |
-| **Alarms** | Run scheduled wallet and session tasks |
-| **Notifications** | Notify you about wallet events where supported |
-| **Clipboard Read** | Read pasted invoices, addresses, and connection strings |
-| **Side Panel** | Open the wallet in the browser side panel |
-| **Declarative Net Request (with host access)** | Adjust request headers on the wallet's own API calls to permitted hosts |
+| --- | --- |
+| Storage | Save wallet configuration and local data |
+| Tabs and side panel | Open the wallet and coordinate confirmations |
+| Alarms and notifications | Run scheduled checks and report wallet events |
+| Clipboard read | Read pasted addresses, invoices and connection strings |
+| Host access and request rules | Connect to wallet services and adjust headers for permitted endpoints |
 
-The manifest declares `host_permissions` for KaleidoSwap services, block explorers/indexers, the RGB proxy (`proxy.kaleidoswap.com/0.4/json-rpc`), Spark/Flashnet, Arkade, and price APIs, plus optional host permissions requested only when you configure a custom endpoint (LND, Esplora, or VSS).
-
-<Note>
-The encrypted mnemonic is stored in `chrome.storage.local`. If Chrome Sync is enabled, you can disable extension sync in `chrome://settings/syncSetup/advanced`.
-</Note>
-
-## Updating
-
-Download the new release archive, extract it over your existing folder (or point **Load unpacked** at the new folder), then click **Reload** on the KaleidoSwap card in `chrome://extensions`. Do **not** remove the old extension first — removing it deletes local wallet data and requires restoring from your recovery phrase.
+The extension makes wallet providers available to websites. Review requests in the wallet and manage permissions in **Settings → Connected Apps**. Custom services may request additional host access.
 
 ## Uninstalling
 
-<Warning>
-Uninstalling removes all locally stored wallet data. Back up your recovery phrase and any RGB Lightning Node backup before uninstalling.
-</Warning>
-
----
-
-<CardGroup cols={2}>
-  <Card title="GitHub Releases" icon="download" href="https://github.com/kaleidoswap/web-extension/releases">
-    Download the latest signed release archive.
-  </Card>
-
-  <Card title="Getting Started" icon="rocket" href="/extension/kaleidoswap-extension/getting-started">
-    Create your wallet and fund your first account.
-  </Card>
-</CardGroup>
+[Removing an extension clears its local storage](https://developer.chrome.com/docs/extensions/reference/api/storage#storage_areas). Chrome Sync cannot restore your wallet. Check your [wallet and RGB backups](/extension/kaleidoswap-extension/wallet-features#security) before uninstalling.

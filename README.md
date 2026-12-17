@@ -10,7 +10,7 @@ All documentation lives in the `mintlify-docs/` directory. Each section below ma
 
 - `whats-kaleidoswap/` - Overview: introduction, quickstart, key features, architecture, glossary
 - `desktop-app/` - Desktop App guides: getting started, wallet, channels, trading, KaleidoMind, support
-- `extension/` - Browser extension (multi-layer wallet for Spark, Arkade and Liquid)
+- `extension/` - Browser extension (Bitcoin, Lightning, RGB, Spark, Arkade and Liquid)
 - `sdk/` - Swap SDK (`kaleidoswap`): swaps against the KaleidoSwap maker
 - `cli/` - KaleidoCLI: local multi-asset Lightning nodes, channels, market and swaps from the terminal; `cli/node-sdk/` covers the Node SDK (`kaleido-sdk`)
 - `ai-tools/` - AI tools: MCP servers, skills, KaleidoAgent and KaleidoMind
@@ -49,6 +49,12 @@ mint dev
 ## Version checks
 
 SDK and API versions quoted in the docs are defined once in `mintlify-docs/snippets/versions.mdx`. On every pull request, the `Check SDK version` workflow (`scripts/check-sdk-version.sh`) compares the documented versions against the latest `kaleidoswap` and `kaleido-sdk` on npm and warns if they have drifted.
+
+### Browser extension
+
+Run `python3 scripts/check-extension-docs.py` to check both guides, the Store links and the referenced files. Add `--store` to compare the live Chrome Web Store listing with `extensionVersion` in `mintlify-docs/snippets/versions.mdx`. Pull requests run the offline check. The daily and manual runs also check the public listing.
+
+Before advancing `extensionVersion`, review installation and beta migration, passkey recovery, RGB backups, network defaults, swap limits and WebRGB methods. Check screenshots against the release using test data and update both languages together.
 
 ## Contributing
 

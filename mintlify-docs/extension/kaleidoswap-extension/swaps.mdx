@@ -4,122 +4,57 @@ sidebarTitle: "Swaps"
 description: "Swap assets directly in the KaleidoSwap Extension by requesting a quote, executing, and tracking your swap across supported networks"
 ---
 
+import Install from "/snippets/extension-install.mdx";
 import { FeatureVideo } from "/snippets/feature-video.mdx";
 
-## Overview
+## Choose a network and route
 
-The KaleidoSwap Extension includes an in-extension swap surface. It can use KaleidoSwap maker pairs when the optional RGB Lightning Node account is connected, and it can use Spark/Flashnet routes when Spark pools are available.
+Open **Swap** from the dashboard. The wallet offers routes for your connected accounts. Use Spark for Flashnet pools. KaleidoSwap maker routes depend on the pair, network and accounts. Only RGB Lightning routes require an RGB Lightning Node. For transfers between Spark and external chains, use [Bridge](/extension/kaleidoswap-extension/bridge).
 
-<Note>
-Swaps exchange one asset for another inside your wallet. To move funds between Spark and external chains (EVM networks, Solana, and more), use the [Bridge](/extension/kaleidoswap-extension/bridge) instead.
-</Note>
+With connected test accounts, select **Mainnet** or **Signet** in the Swap header or **Settings → Swap Network**. The selector filters eligible accounts without changing their networks. In Swap, **Signet** refers to Mutinynet. Public Bitcoin signet is a separate chain. Check the network on both sides before funding a test swap.
 
-<FeatureVideo name="usdt-on-rgb-swap" title="Atomic BTC to USDT swap on RGB over Lightning" portrait />
+<img src="/assets/images/extension/41-swap-network.png" alt="Swap network choices, Mainnet and Signet" style={{ maxWidth: "320px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
 
-## Prerequisites
+## Review and confirm
 
-Before swapping:
-1. At least one compatible swap venue must be available
-2. The relevant account must be connected
-3. You must have sufficient balance for the source asset and network fees
+1. Choose what you pay and receive. Check the asset and network for each side.
+2. Enter an amount. You can see an estimate even if you need more spendable funds for the amount and fees.
+3. Review the provider, rate, fees, amount received and any expiry. If the quote expires, request a fresh one and review it again.
+4. Confirm once. Open **Activity** to follow settlement.
 
-The amount input shows an indicative quote even when your balance is insufficient, while keeping the confirm button disabled until you have enough **spendable** balance for the selected source asset and fees.
+### Flashnet slippage
 
-## Swap Flow
+For Flashnet swaps, **Max slippage** is fixed at **1%**. **Minimum received** is the smallest output the wallet will accept for this quote. If the output drops below that amount, the swap fails.
 
-<Steps>
-  <Step title="Open Swap">
-    Click the **Swap** button on the dashboard action grid.
-  </Step>
+<FeatureVideo name="spark-swap-usdb" title="Swap BTC for USDB on Spark" portrait />
 
-  <Step title="Select Assets">
-    Choose the **From** and **To** assets:
-    - **From** - The asset you want to trade (e.g., BTC)
-    - **To** - The asset you want to receive
-  </Step>
+### RGB Lightning example
 
-  <Step title="Enter Amount">
-    Enter the amount you want to swap. The extension fetches a quote from the selected venue showing:
-    - Exchange rate
-    - Output amount
-    - Fees
-    - Expiry
-  </Step>
+This example uses a test network. The routes visible in your wallet depend on your network and connected accounts.
 
-  <Step title="Review">
-    The **Swap Review** screen shows what you pay and receive, the **Provider** (KaleidoSwap or Flashnet), **Rate**, **Fee**, **Estimated Time** (for cross-chain maker swaps), **Quote ID**, and a live **Expires** countdown. If the quote expires, the button becomes **Refresh Quote**.
-  </Step>
+<FeatureVideo name="usdt-on-rgb-swap" title="Test network demo of an RGB Lightning swap" portrait />
 
-  <Step title="Confirm">
-    Confirm the swap before the quote expires.
-  </Step>
+## If you cannot get a quote
 
-  <Step title="Track Status">
-    For KaleidoSwap maker swaps, the status screen shows a three-step progress tracker:
-    - Requesting
-    - Atomic Swap
-    - Completing
+<Tabs>
+  <Tab title="No swaps available">
+    Check the selected network. Use **Manage accounts** to connect a compatible account or switch to a network where your accounts have routes.
 
-    followed by a success or failure result. Flashnet swaps show a single **Settling on Spark…** state instead.
-  </Step>
-</Steps>
+    <img src="/assets/images/extension/42-swap-accounts.png" alt="Switch network or manage accounts when a route is missing" style={{ maxWidth: "320px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
+  </Tab>
+  <Tab title="Provider unavailable">
+    If KaleidoSwap or Flashnet cannot be reached, select **Try again** to reload providers. You can also retry when loading takes longer than usual.
 
-<img src="/assets/images/extension/24-swap-review.png" alt="Swap Review screen showing pay and receive amounts, provider, rate, fee, quote ID, and an mm:ss Expires countdown above the Confirm Swap button" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
+    <img src="/assets/images/extension/43-swap-retry.png" alt="Provider unavailable with Try again button" style={{ maxWidth: "320px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
+  </Tab>
+</Tabs>
 
-<FeatureVideo name="spark-swap-usdb" title="Swapping BTC to USDB on Spark" portrait />
+## After confirmation
 
-## Real-Time Quotes
+Flashnet shows **Settling on Spark** while the swap completes. For a funded maker swap, open **Activity** and select the swap. If the wallet asks you to unlock it to complete a claim, do so before starting another swap.
 
-When you enter an amount, the KaleidoSwap Extension fetches a quote from the active venue:
-
-| Quote Field | Description |
-|------------|-------------|
-| **Rate** | Exchange rate between the two assets |
-| **Output Amount** | How much you will receive |
-| **Fee** | Protocol and network fees |
-| **Expiry** | How long the quote is valid |
-| **Venue** | The route provider, such as KaleidoSwap maker or Flashnet |
-
-Quotes update in real time as you change the amount.
-
-### Slippage Protection
-
-Flashnet swaps enforce a built-in maximum slippage of 5%: the minimum output amount is derived from that limit, and the swap fails rather than executing at a worse rate. Slippage is not user-configurable.
-
-## Swap Status
-
-After confirming a KaleidoSwap maker swap, the status screen tracks it through three steps:
-
-| Step | Description |
-|------|-------------|
-| **Requesting** | The swap order is being created |
-| **Atomic Swap** | The swap is executing atomically |
-| **Completing** | The swap is being finalized |
-
-When the swap finishes, the screen shows a success result. If a step fails, an error message with the failure details is shown instead. Flashnet swaps skip the tracker and show a single **Settling on Spark…** state until they settle.
-
-<Note>
-If no compatible venue or pair is available, the KaleidoSwap Extension shows an empty state instead of a quote. Wallet features such as receives, sends, balances, and settings still work.
-</Note>
-
-## Tips
-
-<AccordionGroup>
-  <Accordion title="Check your balance first">
-    Make sure you have enough of the source asset to cover both the swap amount and any fees.
-  </Accordion>
-
-  <Accordion title="Confirm quickly">
-    Quotes expire after a short period. Review and confirm promptly to avoid needing a new quote.
-  </Accordion>
-
-  <Accordion title="Read the failure message">
-    If a swap fails, the status screen shows an error message with the failure details.
-  </Accordion>
-</AccordionGroup>
+If **Refund** becomes available, review the destination account, network, fee and amount. Some refunds require a timeout. Check the block height and timing shown before confirming. Track the refund in the same swap details. If the balance is missing, verify that the receiving account is active on the indicated network.
 
 ---
 
-<Card title="Download the Extension" icon="download" href="https://github.com/kaleidoswap/web-extension/releases">
-  Get the latest open-source release on GitHub.
-</Card>
+<Install />

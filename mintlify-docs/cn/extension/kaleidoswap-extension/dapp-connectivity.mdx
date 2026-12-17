@@ -3,6 +3,8 @@ title: DApp 连接
 description: "用 WebLN、WebBTC、RGB 和 Nostr（NIP-07）提供方及 Nostr Wallet Connect 把 KaleidoSwap 扩展连接到受信任的 DApp：授权流程、权限与方法一览。"
 ---
 
+import Install from "/snippets/extension-install-cn.mdx";
+
 ## 概览
 
 KaleidoSwap 扩展会把标准钱包提供方注入浏览器页面，DApp 在获得用户授权后即可调用钱包能力。它沿用与其他浏览器钱包（例如 Alby）相同的提供方约定，因此大多数现有的 WebLN、WebBTC 和 Nostr 应用无需为 KaleidoSwap 做任何专门集成即可使用。
@@ -14,7 +16,7 @@ KaleidoSwap 扩展会把标准钱包提供方注入浏览器页面，DApp 在获
 - **`window.nostr`** — 完整的 [NIP-07](https://github.com/nostr-protocol/nips/blob/master/07.md) 提供方，用于 Nostr 事件签名与加密。
 - **`window.bitcoin`** — Bitcoin Wallet Standard 提供方（Unisat／OKX／Leather 风格），部分 DApp 会探测它来获取链上账户。
 - **`window.rgb`** — KaleidoSwap 专有的 RGB 资产提供方：发行、接收、发送和跟踪资产；接入闪电节点后还可通过闪电网络收付资产。
-- **`window.kaleidoswap`** — 以 KaleidoSwap 名称暴露的同一组提供方，即使通用键名已被其他钱包占用也能访问（见[下文](#安装了其他钱包时如何连接-kaleidoswap)）。
+- **`window.kaleidoswap`** — 以 KaleidoSwap 名称暴露的同一组提供方，即使通用键名已被其他钱包占用也能访问（见[下文](#reaching-kaleidoswap-when-other-wallets-are-installed)）。
 
 ### 工作原理
 
@@ -33,9 +35,9 @@ KaleidoSwap 扩展会把标准钱包提供方注入浏览器页面，DApp 在获
 - `nostr:ready`
 - `bitcoin:ready`
 - `rgb:ready`
-- `kaleidoswap:ready`
+- 仅当扩展成功注册自己的命名空间时，才会触发 `kaleidoswap:ready`。若名称已被占用，则不会触发。
 
-### 安装了其他钱包时如何连接 KaleidoSwap
+### 安装了其他钱包时如何连接 KaleidoSwap {#reaching-kaleidoswap-when-other-wallets-are-installed}
 
 通用键名（`window.webln`、`window.webbtc`、`window.nostr`、`window.bitcoin`、`window.rgb`）归最先注入的钱包所有。如果同时安装了其他钱包，`window.bitcoin` 可能属于 UniSat 或 OKX，`window.webln` 可能属于 Alby，此时 DApp 就无法访问 KaleidoSwap 的提供方。
 
@@ -156,7 +158,7 @@ window.addEventListener('webln:ready', async () => {
 `window.rgb` 把钱包的 RGB 运行时暴露给 DApp——无节点的 RGB 钱包或已连接的 RGB 闪电节点，取决于钱包的配置——让应用无需自建 RGB 后端即可发行、接收、发送和跟踪 RGB 资产。每个涉及资金的调用都会在扩展弹窗中确认，连接提示还允许用户把某个来源限制在特定能力范围内（发行资产受独立的 `issueAsset` 能力控制）。
 
 <Note>
-`window.rgb` 从扩展 0.3.0 起提供，0.2.0 构建中不存在；请用 `rgb:ready` 事件做特性检测，不要假定它一定存在。WebRGB 0.4 的方法（`witnessReceive`、`createUtxos`、`cancelReceive`、`getBtcBalance`、`refresh`、`getAssetMetadata`、`signPsbt`、`signMessage`）从扩展 0.4.0 起提供；调用前请先检查 `getInfo().methods`。
+使用 `rgb:ready` 事件或 `@kaleidoswap/webrgb` 的 `requestProvider()` 检查提供方，调用可选方法或闪电方法前先检查 `getInfo().methods`。
 </Note>
 
 ### TypeScript 支持
@@ -181,7 +183,7 @@ if (supports(info, "makeLnInvoice")) {
 
 拒绝信息会穿过 `postMessage` 边界离开钱包，因此页面捕获到的是一个携带 `code` 的普通 `Error`——请用 `isProviderError(err)` 判断，不要用 `instanceof`。
 
-从 0.3.0 起，`listAssets()` 与 `listTransfers()` 始终返回数组；包中的 `toAssetArray()` / `toTransferArray()` 可兼容那些把数组包起来的钱包。
+`listAssets()` 和 `listTransfers()` 返回数组。包中的 `toAssetArray()` 和 `toTransferArray()` 也兼容将数组包装在对象中的钱包。
 
 ### 在没有扩展的情况下开发
 
@@ -215,7 +217,7 @@ for (const { info, provider } of await listProviders()) {
 | 方法 | 说明 |
 |--------|-------------|
 | `enable()` | 连接 DApp；与其他提供方共用同一份来源授权 |
-| `getInfo()` | `{ ready, network, protocol, methods }`——未连接 RGB 钱包时 `ready` 为 `false` |
+| `getInfo()` | `{ ready, network, protocol, methods, issueSchemas }`——未连接 RGB 钱包时 `ready` 为 `false` |
 | `getAddress()` | RGB 钱包的比特币地址，用于锚定 RGB 状态 |
 | `blindReceive(args)` | 盲化 UTXO 接收发票（可选 `assetId`：省略则生成接受任意资产的发票；可选 `amount`、`durationSeconds`、`minConfirmations`，最低为 3） |
 | `witnessReceive(args)` | 见证接收发票：由发送方向本钱包新建一个输出，因此不需要空闲的可着色 UTXO（参数与 `blindReceive` 相同） |
@@ -223,10 +225,14 @@ for (const { info, provider } of await listProviders()) {
 | `cancelReceive(recipientId)` | 取消本钱包创建且未被支付的接收，释放其保留的 UTXO；在弹窗中确认；返回 `{ cancelled }` |
 | `getBtcBalance()` | RGB 钱包持有的比特币，分为普通（vanilla）和已着色（colored）的 `{ settled, future, spendable }`，以及 `freeColorableUtxos` |
 | `refresh(assetId?)` | 同步并推进待处理的转账；返回 `{ refreshed }` |
-| `getAssetMetadata(assetId)` | 钱包所知的该资产的 RGB 元数据 |
+| `getAssetMetadata(assetId)` | `issuedSupply` 是十进制字符串。用 `BigInt(meta.issuedSupply)` 精确计算。未知资产返回 `ASSET_NOT_FOUND`。 |
+| `isEnabled()` | 页面重新加载后无弹窗检查已有授权。返回 false 时，由用户操作触发 `enable()`。 |
+| `getReceivedMint({ invoice })` | 查询当前来源请求的发票所对应的跨链铸造。待处理时返回 `null`。请核对回执中的资产 ID 和网络。 |
+| `burnAsset(args)` | 为受支持的跨链出款请求销毁资产。钱包会要求确认。超时后切勿自动重复销毁。 |
+| `getConsignment({ assetId, txid })` | 请求销毁证明。未知资产或缺少销毁记录时返回 `INVALID_PARAMS`。分享前钱包可能要求确认。 |
 | `signPsbt(psbt, { finalize? })` | 在显示每个输入的确认之后，签名 base64 PSBT 中属于本钱包的输入；持有 RGB 资产的输入会以 `UNSAFE_PSBT` 拒绝；返回 `{ psbt, signedInputs }` |
 | `signMessage(message)` | 确认后用钱包的消息密钥签名一条消息（LND `signmessage` 格式），便于后端验证钱包；返回 `{ signature }` |
-| `issueAsset(args)` | 发行新资产（`schema: "nia"`、`ticker`、`name`、`amounts`、`precision`）；仅当钱包可发行时才出现在 `methods` 中 |
+| `issueAsset(args)` | 请求发行资产前，先查看 `getInfo().issueSchemas` 支持的类型（`nia`、`uda` 或 `cfa`）。 |
 | `listAssets()` | 钱包持有的资产 |
 | `getAssetBalance(assetId)` | 单个资产的 `{ assetId, balance }` |
 | `sendAsset(args)` | 按接收方的 RGB 发票发送（`{ invoice }`），或显式指定（`assetId`、`amount`、`recipientId`） |
@@ -236,6 +242,12 @@ for (const { info, provider } of await listProviders()) {
 | `makeLnInvoice(args)` | 携带资产的 BOLT-11 发票（`assetId`，可选 `assetAmount`、`amountSats`、`description`、`expirySeconds`）；仅限 RGB 闪电钱包 |
 | `payLnInvoice(args)` | 支付携带资产的 BOLT-11 发票（`{ invoice }`）；仅限 RGB 闪电钱包 |
 | `on(event, listener)` / `off(event, listener)` | 订阅 `transferReceived` 和 `transferSettled` |
+
+### 可选的 RGB 方法
+
+连接后读取 `(await rgb.getInfo()).methods`。跨链桥和 Instant Offers 是否可用取决于当前钱包与网络。销毁和获取证明的方法需要受支持的出款路径。
+
+使用 Instant Offers 时，先用 `getInstantOfferCapacity` 查看可用数量，再用 `createInstantOffer` 准备挂单。若需预先转账，请在转账确认后调用 `signInstantOffer`。用 `getInstantOffer` 或 `listInstantOffers` 查看进度。卖方可请求 `cancelInstantOffer`，买方可使用 `buyInstantOffer`。请根据返回的阶段判断挂单是否就绪或已取消。
 
 ### 用法示例
 
@@ -322,7 +334,7 @@ window.addEventListener('nostr:ready', async () => {
 
 ## Nostr Connect（NIP-46）
 
-除了页面内的 NIP-07 签名，扩展还可以为支持 [NIP-46](https://github.com/nostr-protocol/nips/blob/master/46.md)（nsecBunker）的 Nostr 应用充当**远程签名器**。在**设置 > Nostr > Nostr Connect**（Settings > Nostr > Nostr Connect）中生成 `bunker://` 连接字符串，粘贴到客户端应用中，签名请求随后会通过 Nostr 中继传输，并在扩展中批准。活跃的 NIP-46 会话会出现在**已连接应用**（Connected Apps）中，可在那里查看和撤销。
+除了页面内的 NIP-07 签名，扩展还可以为支持 [NIP-46](https://github.com/nostr-protocol/nips/blob/master/46.md)（nsecBunker）的 Nostr 应用充当**远程签名器**。在**设置 > 账户 > Nostr > Nostr Connect**（Settings > Accounts > Nostr > Nostr Connect）中生成 `bunker://` 连接字符串，粘贴到客户端应用中，签名请求随后会通过 Nostr 中继传输，并在扩展中批准。活跃的 NIP-46 会话会出现在**已连接应用**（Connected Apps）中，可在那里查看和撤销。
 
 <img src="/assets/images/extension/34-nostr-connect-bunker.png" alt="Nostr Connect 远程签名界面，显示监听状态、生成的 bunker 连接字符串和撤销操作" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
 
@@ -332,7 +344,7 @@ window.addEventListener('nostr:ready', async () => {
 
 ### 面向开发者
 
-凡是不在同一浏览器中运行的网页之外的一切——移动应用、桌面客户端、机器人和后端——都应通过 NWC 集成。扩展充当 [NIP-47](https://github.com/nostr-protocol/nips/blob/master/47.md) **钱包服务**；任何 NIP-47 客户端库都能与之配合，无需任何 KaleidoSwap 专有的实现。在**设置 > Nostr > Wallet Connect**（Settings > Nostr > Wallet Connect）中生成的配对字符串采用标准格式：
+凡是不在同一浏览器中运行的网页之外的一切——移动应用、桌面客户端、机器人和后端——都应通过 NWC 集成。扩展充当 [NIP-47](https://github.com/nostr-protocol/nips/blob/master/47.md) **钱包服务**；任何 NIP-47 客户端库都能与之配合，无需任何 KaleidoSwap 专有的实现。在**设置 > 账户 > Nostr > Wallet Connect**（Settings > Accounts > Nostr > Wallet Connect）中生成的配对字符串采用标准格式：
 
 ```text
 nostr+walletconnect://<wallet-pubkey>?relay=<wss-relay-url>&secret=<client-secret>
@@ -368,7 +380,9 @@ nostr+walletconnect://<wallet-pubkey>?relay=<wss-relay-url>&secret=<client-secre
 
 **设置 > 已连接应用**（Settings > Connected Apps）列出连接到钱包的每个站点和应用（包括 NIP-46（bunker）客户端），并显示各自被授予的能力。你可以随时撤销单项能力，或彻底断开某个站点。
 
-<img src="/assets/images/extension/33-connected-sites.png" alt="已连接应用界面，列出已连接的应用、Nostr Wallet Connect 会话，以及用于屏蔽站点的输入框" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
+「网站使用的钱包」(Wallet used by sites) 选择网站与 Nostr Wallet Connect 共用的一个账户。批准支付前请核对该账户。各网站的权限和消费限额可分别管理。
+
+<img src="/assets/images/extension/33-connected-sites.png" alt="已连接的应用页面中的共用账户选择器" style={{ maxWidth: "320px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
 
 <Warning>
 批准之前务必看清 DApp 请求的内容。只批准来自你信任的站点的支付、发票、资产发送和签名请求。
@@ -380,13 +394,13 @@ KaleidoSwap 扩展从钱包助记词（或导入的身份）派生 Nostr 身份�
 
 ### Nostr 密钥管理
 
-你的 Nostr 密钥对在**设置 > Nostr > Nostr 身份**（Settings > Nostr > Nostr Identity）中管理：
+你的 Nostr 密钥对在**设置 > 账户 > Nostr > Nostr 身份**（Settings > Accounts > Nostr > Nostr Identity）中管理：
 
 - 查看公钥（`npub`）
 - 钱包处于解锁状态时查看／复制会话私钥
 - 导入密钥，或把已导入的密钥恢复为从助记词派生的身份
 
-默认情况下，身份由助记词派生（NIP-06）。如果你已经有 Nostr 身份，可以在初始设置时或之后从**设置 > Nostr > Nostr 身份**中导入自己的密钥（`nsec1…` 或 64 位十六进制字符串）；它会被加密存储，并在所有原本使用派生身份的场景中生效。
+钱包根据助记词派生默认身份 (NIP-06)。可在「设置 → 账户 → Nostr → Nostr 身份」(Settings → Accounts → Nostr → Nostr Identity) 导入已有密钥（`nsec1…` 或 64 位十六进制字符串）。请单独备份导入的密钥。
 
 ## 浏览器授权流程
 
@@ -409,6 +423,4 @@ KaleidoSwap 扩展让 DApp 授权始终由用户驱动：
 
 ---
 
-<Card title="申请测试版访问权限" icon="puzzle-piece" href="https://kaleidoswap.com/products/extension/beta">
-  申请加入 KaleidoSwap 扩展的封闭测试。
-</Card>
+<Install />

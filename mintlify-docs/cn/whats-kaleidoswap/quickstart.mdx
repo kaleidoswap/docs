@@ -4,6 +4,7 @@ sidebarTitle: "快速开始"
 description: "通过浏览器扩展、桌面应用或 Swap SDK，在几分钟内配置 KaleidoSwap 并完成首次非托管互换。"
 ---
 
+import Install from "/snippets/extension-install-cn.mdx";
 import { FeatureVideo } from "/snippets/feature-video.mdx";
 
 根据需求选择路径：**浏览器扩展**无需运行节点即可最快上手，**桌面应用**运行完整 RGB Lightning Node，**Swap SDK** 可将原子互换集成到你的应用中。
@@ -14,32 +15,24 @@ import { FeatureVideo } from "/snippets/feature-video.mdx";
 
     <Steps>
       <Step title="安装扩展">
-        从 [GitHub Releases](https://github.com/kaleidoswap/web-extension/releases) 下载最新版本（或从源码构建），然后在 Chrome、Brave 或 Arc 中加载。
+        <Install />
 
-        完整安装与签名校验步骤：[安装指南 →](/cn/extension/kaleidoswap-extension/installation)
+        如从解压安装的 ZIP 版本迁移，请先阅读[迁移指南](/cn/extension/kaleidoswap-extension/installation)。
       </Step>
 
-      <Step title="创建钱包">
-        打开扩展并选择「创建新钱包」(Create New Wallet)：
-        1. 设置安全密码
-        2. **离线妥善备份 12 词助记词**
-        3. 可选添加通行密钥（Passkey）与 Nostr 身份
-
-        <Warning>
-          **切勿泄露助记词。**任何获得助记词的人都可以动用你的资金。
-        </Warning>
+      <Step title="创建并备份钱包">
+        选择「创建新钱包」(Create New Wallet)，使用通行密钥或助记词与密码。本示例请保持 Spark 勾选。[核对设置](/cn/extension/kaleidoswap-extension/getting-started)，并离线保存助记词。切勿将其透露给任何人。RGB 数据需要单独备份。
       </Step>
 
-      <Step title="为钱包充值">
-        在主界面点击「充值」(Deposit) 并选择网络路径：比特币链上、Lightning、Spark、Arkade、Liquid 或 RGB。复制地址或发票并从其他钱包转入资金。
+      <Step title="通过 Spark 接收 BTC">
+        新钱包默认使用主网。选择「接收 → 比特币 → 按账户 → Spark」(Receive → Bitcoin → By account → Spark)，选择付款方支持的方式。分享地址或发票之前，请核对网络和最低存入金额。等待资金变为可用余额。
       </Step>
 
-      <Step title="完成首次互换">
-        在主界面点击「互换」(Swap)，选择**支付**与**接收**资产，核对报价与预计结算时间，并在报价过期前确认。
-
-        详见：[互换指南 →](/cn/extension/kaleidoswap-extension/swaps)
+      <Step title="核对交换">
+        打开「交换」(Swap)，查找 Spark 上的 BTC 与 USDB 交易对。如可用，请输入金额，核对汇率、费用和最低到账金额。有意交易时再确认。在「交易记录」(Activity) 中跟踪进度。其他路径请参阅[交换](/cn/extension/kaleidoswap-extension/swaps)。
       </Step>
     </Steps>
+
   </Tab>
 
   <Tab title="桌面应用">

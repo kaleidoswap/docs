@@ -1,8 +1,28 @@
 ---
 title: "KaleidoSwap Extension Troubleshooting"
 sidebarTitle: "Troubleshooting"
-description: "Fix node connection, payment, and DApp provider problems in the KaleidoSwap Extension, plus what to include when reporting a bug to the support team."
+description: "Recover missing RGB assets, check your backups before a reset, and troubleshoot wallet connections, payments and swaps."
 ---
+
+import Backup from "/snippets/extension-backup.mdx";
+import Install from "/snippets/extension-install.mdx";
+import Support from "/snippets/extension-support.mdx";
+
+## Missing RGB assets after an update
+
+**Keep the extension installed and do not reset it.** If the wallet opens empty, the account pauses, or you saw `Invalid backup data`, update the existing installation first. [Check how you installed it](/extension/kaleidoswap-extension/installation) if you used a ZIP.
+
+1. Unlock the wallet. Open **Settings → Accounts → RGB**. Check the network and connection mode against the original wallet, then check the balances again. If the assets are back, no restore is needed.
+2. If assets are still missing, preserve your existing backups. Check the wallet, network and backup version before proceeding. **Restoring replaces local RGB data. Changes missing from that backup will be lost.** If you cannot confirm that the backup is correct, stop and contact support.
+3. For on-device RGB, open **Backup and recovery**. Choose **Restore from cloud** for the matching encrypted cloud backup or **Restore from file** for a saved file and enter its file password. Check the asset list after recovery. An external RGB Lightning Node uses its own backup.
+
+## Locked out
+
+<Backup />
+
+Try the original passkey on a compatible device with the same extension ID. A login passkey on a password wallet can unlock the existing installation. Creating another passkey opens a different wallet.
+
+Only reset if you have verified your recovery material and intend to erase local data. On the lock screen choose **Forgot password? Reset wallet** or **Recovery options / reset wallet**, then type `RESET`. Follow [Import an existing wallet](/extension/kaleidoswap-extension/getting-started), restore separate backups and reconnect any external nodes.
 
 ## Connection Issues
 
@@ -16,17 +36,11 @@ description: "Fix node connection, payment, and DApp provider problems in the Ka
     3. If using a local node, ensure it is running on the expected port
     4. If using a remote node, check network/firewall settings
     5. If using a Biscuit/auth token, verify the **token is valid**
-    6. Reconnect from **Settings > RGB > RLN node**, or **Settings > Lightning Node** for LND/NWC
+    6. Reconnect from **Settings > Accounts > RGB > RLN node**, or **Settings > Accounts > Lightning Node** for LND/NWC
   </Accordion>
 
-  <Accordion title="Swap venue not connecting" icon="plug-circle-xmark">
-    **Symptoms:** Swap feature is disabled or shows connection error
-    
-    **Solutions:**
-    1. Check that the relevant account is connected
-    2. Verify RLN if using KaleidoSwap maker pairs
-    3. Verify Spark availability if using Flashnet routes
-    4. Try refreshing the swap screen
+  <Accordion title="Cannot load swap routes" icon="plug-circle-xmark">
+    Check the network and connected accounts. Use **Try again** for a provider error. If you have already confirmed, check **Activity** before starting another swap. See [Swap troubleshooting and refunds](/extension/kaleidoswap-extension/swaps).
   </Accordion>
 
   <Accordion title="Provider not detected by a DApp" icon="eye-slash">
@@ -37,8 +51,7 @@ description: "Fix node connection, payment, and DApp provider problems in the Ka
     2. Refresh the web page
     3. Check that the extension is **enabled** for the site
     4. Confirm the DApp uses a standard provider -- the KaleidoSwap Extension injects `window.webln` (WebLN), `window.webbtc`, `window.nostr` (NIP-07), `window.bitcoin`, and `window.rgb`
-    5. If another wallet is installed, it may own those generic names -- the KaleidoSwap providers are always available under `window.kaleidoswap`
-    6. Some apps wait for a ready event -- the extension dispatches `webln:ready`, `webbtc:ready`, `nostr:ready`, `bitcoin:ready`, `rgb:ready`, and `kaleidoswap:ready`
+    5. If another wallet owns the generic keys, ask the app to check `window.kaleidoswap` or wait for `kaleidoswap:ready`.
   </Accordion>
 </AccordionGroup>
 
@@ -53,7 +66,7 @@ description: "Fix node connection, payment, and DApp provider problems in the Ka
     2. Verify the **destination** is correct
     3. For Lightning, ensure there is a **route** to the destination
     4. Check that the sending account is **online and synced**
-    5. Try again after a few moments
+    5. Check **Activity**. Only retry after confirming the payment failed.
   </Accordion>
 
   <Accordion title="Lightning payment stuck pending" icon="hourglass-half">
@@ -90,17 +103,6 @@ description: "Fix node connection, payment, and DApp provider problems in the Ka
     5. For manual installs, try **reloading** the extension
   </Accordion>
 
-  <Accordion title="Locked out / forgot password" icon="lock">
-    **Symptoms:** Cannot unlock the extension
-    
-    **Solutions:**
-    1. The KaleidoSwap Extension cannot recover passwords
-    2. On the lock screen, select **Forgot password? Reset wallet** and type `RESET` to confirm. This erases the wallet from this browser.
-    3. Choose **Import Existing Wallet** and enter your recovery phrase
-    4. Set a new password
-    5. Restore RGB state (cloud backup prompt or a backup file) and reconnect optional services such as your Lightning node
-  </Accordion>
-
   <Accordion title="Balances not updating" icon="arrows-rotate">
     **Symptoms:** Stale balances shown
     
@@ -114,28 +116,8 @@ description: "Fix node connection, payment, and DApp provider problems in the Ka
 
 ## Get Help
 
-Check the [FAQ](/extension/kaleidoswap-extension/faq) for questions rather than errors, and [Additional Resources](/extension/kaleidoswap-extension/additional-resources) for upstream documentation and links.
-
-For anything else, report a problem through your preferred channel from the options below, including:
-
-1. Browser name and version
-2. KaleidoSwap Extension version (Settings > About)
-3. Lightning node type (RGB Lightning node, LND, NWC), if connected
-4. Steps to reproduce
-5. Error messages or screenshots
-6. Diagnostics: **Settings > Send Feedback** → **Append diagnostics to message**, or **Download diagnostics**
-
-<CardGroup cols={2}>
-  <Card title="Telegram Community" icon="telegram" href="https://t.me/kaleidoswap">
-    Ask the community.
-  </Card>
-  <Card title="Report a bug" icon="envelope" href="mailto:beta@kaleidoswap.com">
-    Bug reports and beta feedback.
-  </Card>
-</CardGroup>
+<Support />
 
 ---
 
-<Card title="Download the Extension" icon="download" href="https://github.com/kaleidoswap/web-extension/releases">
-  Get the latest open-source release on GitHub.
-</Card>
+<Install />

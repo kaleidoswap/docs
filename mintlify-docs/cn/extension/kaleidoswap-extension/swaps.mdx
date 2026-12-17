@@ -4,122 +4,57 @@ sidebarTitle: "交换"
 description: "在 KaleidoSwap 扩展中直接完成资产交换：获取报价、核对费用与有效期、执行原子交换，并跨多个受支持的比特币分层网络跟踪进度。"
 ---
 
+import Install from "/snippets/extension-install-cn.mdx";
 import { FeatureVideo } from "/snippets/feature-video.mdx";
 
-## 概览
+## 选择网络和路径
 
-KaleidoSwap 扩展内置了交换界面。当可选的 RGB Lightning Node 账户已连接时，它可以使用 KaleidoSwap 做市方交易对；当 Spark 池可用时，它可以使用 Spark/Flashnet 路由。
+在仪表盘打开「交换」(Swap)。钱包会根据已连接的账户提供路径。Flashnet 资金池使用 Spark。KaleidoSwap 做市方提供的路径取决于交易对、网络和账户。只有 RGB 闪电路径需要 RGB Lightning Node。在 Spark 与外部链之间转账请使用[跨链桥](/cn/extension/kaleidoswap-extension/bridge)。
 
-<Note>
-交换是在你的钱包内部把一种资产换成另一种。要在 Spark 与外部链（EVM 网络、Solana 等）之间转移资金，请改用[跨链桥](/cn/extension/kaleidoswap-extension/bridge)。
-</Note>
+连接测试账户后，可通过交换页顶部或「设置 → 交换网络」(Settings → Swap Network) 选择「主网」(Mainnet) 或 Signet。此选项筛选可用账户，原账户网络保持不变。交换页的 **Signet** 指 Mutinynet。比特币公共 signet 是另一条链。测试交换前请确认两端网络。
 
-<FeatureVideo name="usdt-on-rgb-swap" title="通过闪电网络在 RGB 上原子交换 BTC 与 USDT" portrait />
+<img src="/assets/images/extension/41-swap-network.png" alt="交换网络选项 Mainnet 和 Signet" style={{ maxWidth: "320px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
 
-## 前置条件
+## 核对并确认
 
-开始交换前：
-1. 至少要有一个可用的兼容交易场所
-2. 相关账户必须已连接
-3. 源资产余额必须足以覆盖交换金额和网络费用
+1. 选择支付和接收的资产，核对两端的资产与网络。
+2. 输入金额。即使可用余额不足以支付金额和费用，你仍可查看估算结果。
+3. 核对提供方、汇率、费用、到账金额和有效期。如果报价过期，重新获取并核对。
+4. 只确认一次。在「交易记录」(Activity) 中跟踪结算。
 
-金额输入受所选源资产的**可用**余额限制，因此你无法对超出钱包实际可发送金额的数量询价。
+### Flashnet 滑点
 
-## 交换流程
+Flashnet 交换的「最大滑点」(Max slippage) 固定为 **1%**。「最低到账金额」(Minimum received) 是钱包接受此报价的最低输出金额。若实际输出低于该值，交换将失败。
 
-<Steps>
-  <Step title="打开交换">
-    在仪表盘的操作区点击**交换**（Swap）按钮。
-  </Step>
+<FeatureVideo name="spark-swap-usdb" title="在 Spark 上用 BTC 交换 USDB" portrait />
 
-  <Step title="选择资产">
-    选择**支出**（From）和**获得**（To）资产：
-    - **支出** - 你想卖出的资产（例如 BTC）
-    - **获得** - 你想收到的资产
-  </Step>
+### RGB 闪电交换示例
 
-  <Step title="输入金额">
-    输入想要交换的金额。扩展会从所选交易场所获取报价，其中包含：
-    - 汇率
-    - 输出金额
-    - 费用
-    - 有效期
-  </Step>
+此示例使用测试网络。钱包中可用的路径取决于你的网络及已连接的账户。
 
-  <Step title="核对">
-    **交换核对**（Swap Review）界面会显示你支付和收到的金额、**提供方**（Provider，KaleidoSwap 或 Flashnet）、**汇率**（Rate）、**费用**（Fee）、**报价 ID**（Quote ID），以及实时的**有效期**（Expires）倒计时。如果报价过期，按钮会变为**刷新报价**（Refresh Quote）。
-  </Step>
+<FeatureVideo name="usdt-on-rgb-swap" title="测试网络上的 RGB 闪电交换演示" portrait />
 
-  <Step title="确认">
-    在报价过期前确认交换。
-  </Step>
+## 无法获取报价时
 
-  <Step title="跟踪状态">
-    对于 KaleidoSwap 做市方交换，状态界面会显示一个三步进度跟踪器：
-    - 请求中
-    - 原子交换
-    - 收尾中
+<Tabs>
+  <Tab title="没有可用交换">
+    检查所选网络。通过「管理账户」(Manage accounts) 连接兼容账户，也可切换到具有可用路径的网络。
 
-    随后给出成功或失败的结果。Flashnet 交换则只显示一个**正在 Spark 上结算…**（Settling on Spark…）状态。
-  </Step>
-</Steps>
+    <img src="/assets/images/extension/42-swap-accounts.png" alt="没有可用路径时切换网络或管理账户" style={{ maxWidth: "320px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
+  </Tab>
+  <Tab title="提供方不可用">
+    若无法连接 KaleidoSwap 或 Flashnet，点击「重试」(Try again) 重新加载提供方。加载时间过长时也可以重试。
 
-<img src="/assets/images/extension/24-swap-review.png" alt="交换核对界面，在「确认交换」按钮上方显示支付与收到金额、提供方、汇率、费用、报价 ID，以及 mm:ss 格式的有效期倒计时" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
+    <img src="/assets/images/extension/43-swap-retry.png" alt="提供方不可用时的重试按钮" style={{ maxWidth: "320px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
+  </Tab>
+</Tabs>
 
-<FeatureVideo name="spark-swap-usdb" title="在 Spark 上将 BTC 兑换为 USDB" portrait />
+## 确认后
 
-## 实时报价
+Flashnet 在结算期间显示「正在 Spark 上结算」(Settling on Spark)。已向做市方交换转入资金后，在「交易记录」中打开该笔交换。若提示解锁钱包以完成领取，请在发起另一笔交换之前先解锁。
 
-输入金额后，KaleidoSwap 扩展会从当前交易场所获取报价：
-
-| 报价字段 | 说明 |
-|------------|-------------|
-| **汇率**（Rate） | 两种资产之间的兑换比率 |
-| **输出金额**（Output Amount） | 你将收到多少 |
-| **费用**（Fee） | 协议费用和网络费用 |
-| **有效期**（Expiry） | 报价的有效时长 |
-| **交易场所**（Venue） | 路由提供方，例如 KaleidoSwap 做市方或 Flashnet |
-
-你调整金额时，报价会实时更新。
-
-### 滑点保护
-
-Flashnet 交换内置了 5% 的最大滑点限制：最小输出金额由该限制推导得出，一旦汇率变差，交换会直接失败而不会成交。滑点不可由用户配置。
-
-## 交换状态
-
-确认 KaleidoSwap 做市方交换后，状态界面会通过三个步骤跟踪进度：
-
-| 步骤 | 说明 |
-|------|-------------|
-| **请求中**（Requesting） | 正在创建交换订单 |
-| **原子交换**（Atomic Swap） | 交换正在原子性地执行 |
-| **收尾中**（Completing） | 交换正在完成收尾 |
-
-交换结束后，界面会显示成功结果。如果某个步骤失败，则会显示带有失败细节的错误信息。Flashnet 交换不使用跟踪器，在结算完成前只显示一个**正在 Spark 上结算…**状态。
-
-<Note>
-如果没有可用的兼容交易场所或交易对，KaleidoSwap 扩展会显示空状态而不是报价。接收、发送、余额和设置等钱包功能仍然可用。
-</Note>
-
-## 使用建议
-
-<AccordionGroup>
-  <Accordion title="先确认余额">
-    确保源资产的数量足以同时覆盖交换金额和各项费用。
-  </Accordion>
-
-  <Accordion title="尽快确认">
-    报价会在很短时间后过期。请及时核对并确认，以免需要重新询价。
-  </Accordion>
-
-  <Accordion title="读懂失败提示">
-    如果交换失败，状态界面会显示带有失败细节的错误信息。
-  </Accordion>
-</AccordionGroup>
+出现「退款」(Refund) 时，核对目标账户、网络、费用和金额。部分退款需要等待超时。确认前请查看页面显示的区块高度与时间。在同一交换详情中跟踪退款。若未显示余额，请检查收款账户是否已在指定网络上启用。
 
 ---
 
-<Card title="申请测试版访问权限" icon="puzzle-piece" href="https://kaleidoswap.com/products/extension/beta">
-  申请加入 KaleidoSwap 扩展的封闭测试。
-</Card>
+<Install />

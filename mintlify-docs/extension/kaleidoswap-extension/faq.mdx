@@ -4,106 +4,54 @@ sidebarTitle: "FAQ"
 description: "Common questions about the KaleidoSwap Extension, covering browser support, accounts, supported assets, backups, passwords, and DApp connections"
 ---
 
+import Backup from "/snippets/extension-backup.mdx";
+import Install from "/snippets/extension-install.mdx";
+import Support from "/snippets/extension-support.mdx";
+
 ## Frequently Asked Questions
 
 <AccordionGroup>
-  <Accordion title="What browsers does the KaleidoSwap Extension support?">
-    Google Chrome, Brave, Arc, and other Chromium-based browsers (Edge, Opera) via signed release archives or building from source. Firefox 121+ is supported by building from source. Safari is not yet supported.
+  <Accordion title="How do I install or update the extension?">
+    Use the Chrome Web Store on Chrome, Brave, Arc or Edge. Chrome updates Store installations automatically. If you installed the beta from a ZIP, [follow the migration steps](/extension/kaleidoswap-extension/installation) before removing it.
   </Accordion>
 
-  <Accordion title="Where do I get the extension and source code?">
-    The KaleidoSwap Extension is open source (MIT) at [github.com/kaleidoswap/web-extension](https://github.com/kaleidoswap/web-extension). Download signed release archives from [GitHub Releases](https://github.com/kaleidoswap/web-extension/releases) or build directly from source.
+  <Accordion title="Can I recover a wallet with a passkey?">
+    If you chose **Create with passkey**, use **Import Existing Wallet → Existing passkey** with the original passkey and extension ID. Verify the wallet ID. A new passkey creates a different wallet. You can also import the recovery phrase with a password.
+
+    A passkey added to a password wallet only unlocks that installation. To move it, use the recovery phrase. [Compare setup options](/extension/kaleidoswap-extension/getting-started).
   </Accordion>
 
-  <Accordion title="Do I need my own node?">
-    **No.** Spark, Arkade, Liquid, and node-less RGB-L1 accounts are all derived from the KaleidoSwap Extension recovery phrase and run without any node — including RGB assets on Bitcoin L1, which run entirely in the extension via WebAssembly.
-
-    An RGB Lightning Node (RLN) is only needed if you want RGB **Lightning channels** and maker-based RGB swaps. For RLN features, you can connect to:
-    - A **local node** by using the [KaleidoSwap Desktop App](/desktop-app/wallet/creating-wallet) or running [RGB Lightning Node](https://github.com/RGB-Tools/rgb-lightning-node) on a local machine.
-    - A **remote node** accessible via URL or over **Nostr Wallet Connect**.
-
-    Note that the node-less RGB-L1 account and the RLN account are mutually exclusive backings for RGB assets.
-
-    For Lightning, **Settings > Lightning Node** lets you connect one external node at a time: an RGB Lightning node, LND (REST URL and macaroon), or any Nostr Wallet Connect wallet. Its balance counts in the portfolio and it appears as a payment source in Send.
+  <Accordion title="Do I need a node?">
+    Bitcoin and RGB on-chain, Spark, Arkade and Liquid run without your own node. An RGB Lightning Node is optional for RGB Lightning channels on test networks. It replaces the on-device RGB connection. Other swaps depend on the accounts and routes available on the selected network.
   </Accordion>
 
-  <Accordion title="Is the KaleidoSwap Extension custodial?">
-    **No.** The KaleidoSwap Extension stores the wallet mnemonic encrypted locally and derives protocol accounts from it. For optional RLN use, the extension connects to the node you configure.
+  <Accordion title="Who controls the wallet?">
+    You control the wallet keys. KaleidoSwap cannot recover your password or move funds for you. If you connect an external node or wallet, its backup and access rules still apply.
   </Accordion>
 
-  <Accordion title="Do I need a swap venue for basic wallet features?">
-    **No.** Swap venues are optional. Without them:
-    - Send, receive, and balance features work normally
-    - Only the **swap** feature is disabled
+  <Accordion title="Can I connect more than one Lightning node?">
+    Under **Settings → Accounts → Lightning Node**, select one external connection at a time. Choose an RGB Lightning Node, LND or a Nostr Wallet Connect wallet. You can still use other enabled accounts for compatible payments.
   </Accordion>
 
-  <Accordion title="What assets does the KaleidoSwap Extension support?">
-    The KaleidoSwap Extension supports:
-    - **BTC** across Spark, Arkade, Liquid (L-BTC), Bitcoin L1, and RLN Lightning where connected
-    - **Spark-native assets** when available on the Spark account
-    - **Arkade-native assets** when available on the Arkade account
-    - **Liquid assets** such as USDt on the Liquid account; USDT held on RGB and on Liquid is shown together in one Tether USD card
-    - **RGB assets** on Bitcoin L1 through the node-less RGB-L1 account (fungible tokens, UDA/CFA collectibles, and Instant Offers), or over Lightning when an RGB Lightning Node is connected
+  <Accordion title="What can I recover from the phrase?">
+    It restores the wallet keys and derived Nostr identity. Keep separate backups of RGB data, external nodes and imported Nostr keys. [Check your backups](/extension/kaleidoswap-extension/wallet-features#security).
   </Accordion>
 
-  <Accordion title="How do I back up my wallet?">
-    Go to **Settings > Security > Backup Wallet** to decrypt and copy your recovery phrase with your password. Node-less RGB backups (automatic cloud backup, encrypted backup file, restore) are under **Settings > RGB > Backup**.
-
-    Keep separate offline copies of:
-    - Your **KaleidoSwap Extension recovery phrase** for Spark, Arkade, Liquid, RGB-L1, and the derived Nostr identity
-    - A recent **RGB node backup file** if you use an RGB Lightning Node
-    - Your **RLN node seed phrase or node backup material** if the node is managed separately
-
-    The node-less **RGB-L1 account backs itself up automatically** to an encrypted cloud (VSS) backup after wallet activity such as sends, receives, and UTXO changes. A local encrypted backup file can also be exported manually from **Settings > RGB > Backup**. When you re-import the wallet, onboarding offers to restore from the cloud backup — restore only happens with your explicit consent.
+  <Accordion title="What if I forget my password?">
+    KaleidoSwap cannot recover your password. If you set up passkey login, try it on this installation. If you are locked out, [check your recovery options](/extension/kaleidoswap-extension/troubleshooting) before any reset.
   </Accordion>
 
-  <Accordion title="What happens if I forget my password?">
-    The KaleidoSwap Extension cannot recover your password. If you forget it, you will need to:
-    1. On the lock screen, select **Forgot password? Reset wallet** and type `RESET` to confirm. This erases the wallet from this browser.
-    2. Choose **Import Existing Wallet** and enter your recovery phrase
-    3. Set a new password
-    4. Restore RGB state (cloud backup prompt or a backup file) and reconnect optional services such as your Lightning node
-    
-    Spark, Arkade, Liquid, and the derived Nostr identity are recoverable from the recovery phrase, and node-less RGB-L1 state can be restored from its cloud (VSS) backup during onboarding. RGB Lightning Node state must be recovered from the node's own backup material.
-  </Accordion>
-
-  <Accordion title="Can I connect to multiple nodes?">
-    The KaleidoSwap Extension manages Spark, Arkade, Liquid, RGB-L1, and optional RLN accounts. For RLN, connect one node endpoint at a time (direct URL or NWC). For Lightning, **Settings > Lightning Node** lets you connect one external node at a time: an RGB Lightning node, LND (REST URL and macaroon), or any Nostr Wallet Connect wallet. Its balance counts in the portfolio and it appears as a payment source in Send.
-  </Accordion>
-
-  <Accordion title="How does auto-lock work?">
-    The KaleidoSwap Extension automatically locks after a period of inactivity (default: 10 minutes). When locked, you must enter your password to unlock. Configure the timeout in **Settings > Security**.
-  </Accordion>
-
-  <Accordion title="Can I use the KaleidoSwap Extension with DApps?">
-    **Yes.** Trusted DApps can request wallet actions through the KaleidoSwap Extension's browser provider. Review each connection, payment, asset, or signing request before approving it.
+  <Accordion title="How do I check an asset or connection?">
+    Use [Wallet](/extension/kaleidoswap-extension/wallet-features) to check assets and networks. Review site permissions and the shared payment account in [Connected Apps](/extension/kaleidoswap-extension/dapp-connectivity).
   </Accordion>
 </AccordionGroup>
 
+<Backup />
+
 ## Get Help
 
-Check the [Troubleshooting](/extension/kaleidoswap-extension/troubleshooting) for errors rather than questions, and [Additional Resources](/extension/kaleidoswap-extension/additional-resources) for upstream documentation and links.
-
-For anything else, report a problem through your preferred channel from the options below, including:
-
-1. Browser name and version
-2. KaleidoSwap Extension version (Settings > About)
-3. Lightning node type (RGB Lightning node, LND, NWC), if connected
-4. Steps to reproduce
-5. Error messages or screenshots
-6. Diagnostics: **Settings > Send Feedback** → **Append diagnostics to message**, or **Download diagnostics**
-
-<CardGroup cols={2}>
-  <Card title="Telegram Community" icon="telegram" href="https://t.me/kaleidoswap">
-    Ask the community.
-  </Card>
-  <Card title="Report a bug" icon="github" href="https://github.com/kaleidoswap/web-extension/issues">
-    Open an issue on GitHub.
-  </Card>
-</CardGroup>
+<Support />
 
 ---
 
-<Card title="Download the Extension" icon="download" href="https://github.com/kaleidoswap/web-extension/releases">
-  Get the latest open-source release on GitHub.
-</Card>
+<Install />

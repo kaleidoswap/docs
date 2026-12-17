@@ -1,89 +1,47 @@
 ---
 title: "KaleidoSwap 扩展：快速开始"
 sidebarTitle: "快速开始"
-description: "在 KaleidoSwap 扩展中创建或导入钱包、备份助记词、选择 RGB 后端，几分钟内配置好 Spark、Arkade 和 Liquid 多协议账户并开始使用。"
+description: "使用通行密钥或助记词创建和恢复 KaleidoSwap 钱包，选择账户并检查网络，了解如何恢复 RGB 数据、连接外部节点及安全解锁钱包。"
 ---
 
-## 初始设置
+import Install from "/snippets/extension-install-cn.mdx";
 
-首次打开 KaleidoSwap 扩展时，初始设置流程会引导你完成基础配置。
+## 创建钱包
 
-<img src="/assets/images/extension/01-welcome.png" alt="KaleidoSwap 扩展欢迎界面" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
+选择「创建新钱包」(Create New Wallet)，然后选择打开钱包的方式。
 
-<Steps>
-  <Step title="欢迎">
-    选择**创建新钱包**（Create New Wallet）或**导入已有钱包**（Import Existing Wallet）。导入时，持有真实比特币的钱包选择**主网**（Mainnet），测试钱包选择**测试网络**（Test networks：Signet、regtest 和 Liquid Testnet），这样测试钱包就不会以零余额回到主网。新钱包默认使用主网。
-  </Step>
+- **使用通行密钥创建** (Create with passkey) 需要兼容的设备或安全密钥。按提示操作并记下钱包 ID。新的通行密钥会创建另一个钱包。完成设置后进入「设置 → 安全 → 备份钱包」(Settings → Security → Backup Wallet)，验证通行密钥并离线保存 24 词助记词。
+- **使用助记词和密码** (Use a recovery phrase and password) 会生成 12 词助记词。设置密码，显示助记词，按顺序离线记录并确认已保存。可再添加用于解锁的通行密钥。重新安装时，单靠这种解锁方式无法恢复密码钱包。
 
-  <Step title="创建密码">
-    设置一个安全密码来保护钱包。这个密码用于：
-    - 在扩展自动锁定后解锁
-    - 加密本地存储的钱包数据
+<img src="/assets/images/extension/02-passkey.png" alt="通行密钥与助记词加密码两种创建方式" style={{ maxWidth: "320px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
 
-    请选择一个强密码并记住它（密码无法找回）。
-  </Step>
+## 导入已有钱包
 
-  <Step title="备份助记词">
-    新钱包会生成 12 词助记词。这组 BIP39 助记词控制 Spark、Arkade、Liquid 和 RGB-L1 账户，以及扩展派生的默认 Nostr 身份。日后恢复钱包始终从这组助记词开始。勾选「我已将助记词保存在安全的位置」(I have saved my recovery phrase in a secure location) 后才能继续。
-  </Step>
+选择「导入已有钱包」(Import Existing Wallet)。若从 ZIP 安装的版本迁移，请先阅读[测试版迁移步骤](/cn/extension/kaleidoswap-extension/installation)。
 
-  <Step title="Passkey（可选）">
-    你可以选择注册一个 passkey（WebAuthn），用设备的生物识别或安全密钥解锁钱包，而不必输入密码。也可以先跳过，之后在**设置 > 安全**（Settings > Security）中再添加。
-  </Step>
+| 选项 | 适用场景 |
+| --- | --- |
+| **助记词** (Recovery phrase) | 输入 12 或 24 个单词，选择与原钱包一致的「主网」(Mainnet) 或「测试网络」(Test networks)，然后设置密码。 |
+| **已有通行密钥** (Existing passkey) | 钱包必须由通行密钥创建。使用原通行密钥和相同的扩展 ID，继续前核对钱包 ID。 |
+| **连接我的手机** (Connect my phone) | 与手机上的 KaleidoSwap 应用配对。钱包保留在手机上，支付也在手机上确认。 |
 
-  <Step title="Nostr 身份">
-    新钱包会获得一个从助记词派生的 Nostr 身份（NIP-06）。如果你已经有 Nostr 身份，可以在这一步导入已有密钥（`nsec1…` 或 64 位十六进制字符串），密钥会加密存储。跳过则保留派生出的身份。此步骤仅在创建新钱包时出现；导入钱包时，可稍后在**设置 > Nostr > Nostr 身份**（Settings > Nostr > Nostr Identity）中导入 Nostr 密钥。
-  </Step>
+## 选择账户
 
-  <Step title="RGB 设置">
-    在「选择你的 RGB 钱包设置」(Choose your RGB wallet setup) 界面选择 RGB 的运行方式，然后点击「继续」(Continue)：
-    - **使用此设备（推荐）**（Use this device） - 完全在你的设备上运行的自主保管 RGB 资产和 Bitcoin L1 上的 BTC，无需运行节点。
-    - **连接我的节点**（Connect my node） - 连接你自己的 RGB Lightning Node，在 RGB 之上增加闪电通道和基于做市方的 RGB 交换。实验性功能，仅支持测试网络。
+「比特币与链上 RGB」(Bitcoin + RGB on-chain) 始终开启。新钱包使用**主网**，默认勾选支持闪电支付的 **Spark**。可按需启用 **Arkade** 或 **Liquid**。恢复钱包时，三个可选账户均默认勾选。之后可在「设置 → 账户」(Settings → Accounts) 中更改。
 
-    之后可以在**设置 > RGB**（Settings > RGB）中更改。两种后端互斥。
-  </Step>
+<img src="/assets/images/extension/04-accounts.png" alt="新钱包已启用比特币与 RGB，默认勾选 Spark" style={{ maxWidth: "320px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
 
-  <Step title="恢复 RGB 备份（仅导入时）">
-    使用无节点 RGB 导入已有钱包时，扩展会询问是否从云端（VSS）备份恢复 RGB 状态。未经你在这一步明确同意，不会恢复任何内容。
-  </Step>
+点击「继续」(Continue)。如果导入时发现云备份，请先核对网络和版本，再恢复。也可在「设置 → 账户 → RGB → 备份与恢复」(Settings → Accounts → RGB → Backup and recovery) 中从文件恢复。仅凭助记词无法恢复 RGB 数据。如有资产缺失，请参阅[故障排查](/cn/extension/kaleidoswap-extension/troubleshooting)。
 
-  <Step title="完成">
-    进入钱包。一次性的测试版提示（「Beta — real funds at risk」）会要求你点击「我了解」(I understand) 确认。扩展会以 Spark、Arkade、Liquid 和 RGB 账户启动，连接节点后再加入 RLN 相关功能。
-  </Step>
-</Steps>
+请阅读条款和网络提示。账户使用主网时会显示「真实资金存在风险」(Real funds at risk)。使用测试钱包时，请先核对各账户的网络。
 
-<img src="/assets/images/extension/02-password.png" alt="KaleidoSwap 扩展设置密码步骤" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
+## 可选连接
 
-<Warning>
-恢复钱包时，请始终使用 **BIP39 助记词**，而不是 Nostr 密钥。导入的 Nostr 密钥只会替换 Nostr 身份，并不控制资金。
-</Warning>
+钱包自动派生 Nostr 身份。如要导入其他身份，打开「设置 → 账户 → Nostr → Nostr 身份」(Settings → Accounts → Nostr → Nostr Identity)。导入的私钥需要另行保存。切勿将 Nostr 私钥当作助记词输入。
 
-<img src="/assets/images/extension/12-restore-backup-consent.png" alt="发现云端备份的提示，询问是否从 VSS 备份服务器恢复加密的 RGB 状态，并提供「暂时跳过」选项" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
+RGB 在本机的 Bitcoin L1 上运行。在「设置 → 账户 → RGB → 网络与连接」(Settings → Accounts → RGB → Network and connection) 查看网络、比特币索引器和 RGB 代理。默认主网索引器不可用时，钱包可改用 mempool.space。
 
-## RGB 账户
-
-### 无节点 RGB（RGB-L1）
-
-默认的 RGB 后端完全在扩展内部（WebAssembly）运行 Bitcoin L1 上的 RGB，无需节点。它默认通过 Esplora 索引器连接主网（已提供默认端点，你也可以在**设置 > RGB > 无节点**（Settings > RGB > Node-less）的索引器 URL（Indexer URL）中填入自己的），自动创建盲化接收发票，替你管理 UTXO，并把 RGB 状态备份到加密云端（VSS）和本地文件。
-
-### RGB Lightning Node
-
-RLN 是可选的实验性功能。如果你需要 RGB 闪电通道、通过 Lightning 传输的 RGB 发票，或基于做市方的 RGB 交换，可以连接它。
-
-<img src="/assets/images/extension/04-rln-optional.png" alt="「RGB 设置」界面，标题为选择你的 RGB 钱包设置，提供「使用此设备（推荐）」和「连接我的节点」两个选项以及「继续」按钮" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
-
-扩展可以通过两种传输方式连接你的 RLN：
-
-- **直连**（Direct）- 填入**节点 URL**（Node URL，节点接口端点，例如 `http://localhost:3001`），以及节点要求时的可选 **Biscuit / JWT token**。
-- **Wallet Connect** - 粘贴 `nostr+walletconnect://` 连接字符串（例如来自 KaleidoSwap 桌面应用）。你的节点保持远程，只有签名后的请求经中继传输。
-
-用于 RGB 交换的**做市方 URL**（Maker URL）在直连方式下必填，在 Wallet Connect 方式下可选。
-
-<img src="/assets/images/extension/05-rln-connect.png" alt="KaleidoSwap 扩展的 RLN 连接表单" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
-
-<Note>
-在初始设置中，RGB Lightning 被标注为面向测试网络的实验性功能。你可以先跳过，之后在**设置 > RGB**中连接。连接 RLN 节点会替换掉无节点的 RGB-L1 后端。
-</Note>
+如需在测试网络上试用 RGB 闪电功能，选择「RLN 节点」(RLN node)，它会替代无节点连接。选择「直连」(Direct) 并填写节点 URL、必要的认证信息和做市方 URL，或选择「钱包连接」(Wallet Connect) 并输入 Nostr Wallet Connect 连接字符串。请单独保留节点备份。
 
 ## 仪表盘概览
 
@@ -91,18 +49,9 @@ RLN 是可选的实验性功能。如果你需要 RGB 闪电通道、通过 Ligh
 
 <img src="/assets/images/extension/08-dashboard.png" alt="KaleidoSwap 仪表盘：按颜色区分的网络状态标签、带接收、交换和发送按钮的 BTC 余额卡片，以及带筛选开关的你的资产列表" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
 
-### 账户状态
+### 账户状态与资产
 
-仪表盘顶部以按颜色区分的网络状态标签展示 Spark、Arkade、Liquid 和 RGB 账户的状态；点击某个标签会打开该账户的设置。如果某个已连接账户停止响应（例如余额请求持续超时），对应标签会变为琥珀色并显示**无响应**（Not responding）状态，同时仪表盘会出现一条可关闭的横幅，附带**重试**（Retry）操作。
-
-### 资产筛选
-
-筛选器默认收起在**你的资产**（Your Assets）旁的开关后面。展开后可以聚焦于：
-
-- **网络**：全部、链上、Lightning、Spark、Arkade、Liquid
-- **资产**：全部、BTC、RGB、Spark、Arkade、Liquid（L-BTC 以及 USDt 等已发行资产）
-
-不同后端中代码相同的资产会合并为仪表盘上的同一行。要隐藏单个资产，请使用**管理资产列表**（Manage asset list）。
+在「设置 → 账户」查看启用的账户及其网络。点击资产可查看各网络的余额。钱包会合并显示已识别的资产，例如 RGB 和 Liquid 上的 USDT。仅凭相同的代码无法确认资产身份。
 
 ### 操作
 
@@ -114,31 +63,10 @@ RLN 是可选的实验性功能。如果你需要 RGB 闪电通道、通过 Ligh
 
 ## 锁定与解锁
 
-### 自动锁定
+选择「设置 → 锁定钱包」(Settings → Lock Wallet) 可立即锁定。通过「设置 → 安全 → 自动锁定计时器」(Settings → Security → Auto-Lock Timer) 调整闲置超时时间，默认 10 分钟。
 
-KaleidoSwap 扩展会在一段时间无操作后自动锁定。锁定后，扩展需要你的密码（或已注册的 passkey）才会再次在内存中解密助记词。
-
-<img src="/assets/images/extension/13-lock-screen.png" alt="「欢迎回来」锁定界面，主操作为使用 Passkey 解锁，并提供使用密码解锁的备选方式" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
-
-### 解锁
-
-扩展处于锁定状态时，你会看到上图所示的**欢迎回来**（Welcome Back）界面。
-
-- **使用 passkey** - 如果已注册，点击**使用 Passkey 解锁**（Unlock with Passkey），并用设备的生物识别或安全密钥确认
-- **使用密码** - 输入密码后选择**解锁**（Unlock）
-
-如果忘记密码，KaleidoSwap 无法帮你找回 - 恢复步骤请参见[故障排查](/cn/extension/kaleidoswap-extension/troubleshooting)。
-
-### 手动锁定
-
-使用**设置 > 锁定钱包**（Settings > Lock Wallet）可立即锁定。
-
-### 修改锁定超时时间
-
-进入**设置 > 安全**（Settings > Security）调整自动锁定超时时间（从 1 分钟到 1 小时，或永不锁定）。比特币单位显示是设置主页面上的一个内嵌选择器。
+通行密钥钱包需要原通行密钥才能解锁。密码钱包可使用密码或已注册的登录通行密钥解锁。无法解锁时，请在重置前[查看恢复选项](/cn/extension/kaleidoswap-extension/troubleshooting)。
 
 ---
 
-<Card title="申请测试版访问权限" icon="puzzle-piece" href="https://kaleidoswap.com/products/extension/beta">
-  申请加入 KaleidoSwap 扩展的封闭测试。
-</Card>
+<Install />

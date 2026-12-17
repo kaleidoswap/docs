@@ -1,41 +1,69 @@
 {/*
-  Guided extension demos have localized instructions and sample wallet data.
-  Start them on demand. Existing desktop clips keep their looping playback.
-
-    import { FeatureVideo } from "/snippets/feature-video.mdx";
-
-    <FeatureVideo name="spark-swap-guide" title="Review a Flashnet swap" portrait guided />
-
-  Mintlify serves local /assets/videos/*.mp4 as HTTP 200 without Content-Range,
-  which breaks playback in Safari/iOS and scrubbing in Chromium. We therefore
-  load the primary stream from jsDelivr (backed by this repo's main branch with
-  proper HTTP 206 byte-range responses) and keep the local path as a fallback
-  for local previews and new clips before merge.
+  Use guided for the narrated extension tutorials. Each locale has two
+  edits with identical timing and one WebVTT track. Other demos loop silently.
 */}
 
 export const FeatureVideo = ({ name, title, portrait = false, guided = false }) => {
-  const cdnSrc = `https://cdn.jsdelivr.net/gh/kaleidoswap/docs@main/mintlify-docs/assets/videos/${name}.mp4`;
-  const localSrc = `/assets/videos/${name}.mp4`;
+  const player = useRef(null);
+  const [layout, setLayout] = useState(null);
+
+  useEffect(() => {
+    if (!guided) return;
+    const screen = window.matchMedia("(max-width: 700px)");
+    const select = () => {
+      const current = player.current;
+      setLayout({
+        mobile: screen.matches,
+        switching: Boolean(current),
+        time: current ? current.currentTime : 0,
+        playing: current && !current.paused && !current.ended,
+        muted: current ? current.muted : false,
+        volume: current ? current.volume : 1,
+        speed: current ? current.playbackRate : 1,
+        captions: current && current.textTracks[0] && current.textTracks[0].mode === "showing",
+      });
+    };
+    select();
+    screen.addEventListener("change", select);
+    return () => screen.removeEventListener("change", select);
+  }, [guided, name]);
+
+  const restore = (event) => {
+    const video = event.currentTarget;
+    video.volume = layout.volume;
+    video.playbackRate = layout.speed;
+    if (layout.captions && video.textTracks[0]) video.textTracks[0].mode = "showing";
+    if (layout.time) video.currentTime = Math.min(layout.time, video.duration);
+    if (layout.playing) video.play().catch(() => {});
+  };
+
+  if (guided && !layout) return null;
+  const mobile = guided && layout.mobile;
+  const file = guided ? name + (mobile ? "-mobile" : "-desktop") : name;
+  const cn = name.endsWith("-cn");
+  const path = "/assets/videos/" + file;
 
   return (
     <video
-      key={name}
+      key={file}
+      ref={player}
       autoPlay={!guided}
-      muted
+      muted={!guided || layout.muted}
       loop={!guided}
       controls
       controlsList="nodownload"
       playsInline
-      preload={guided ? "none" : "auto"}
-      poster={`/assets/videos/${name}.jpg`}
+      preload={guided && !layout.time && !layout.playing ? "none" : "auto"}
+      onLoadedMetadata={guided && layout.switching ? restore : undefined}
+      poster={path + ".jpg"}
       title={title}
       aria-label={title}
       style={{
         width: "100%",
-        aspectRatio: guided ? "20 / 43" : undefined,
+        aspectRatio: guided ? (mobile ? "9 / 16" : "16 / 9") : undefined,
         scrollMarginTop: guided ? "9rem" : undefined,
         maxWidth: guided
-          ? "clamp(240px, calc((100svh - 190px) * 20 / 43), 320px)"
+          ? (mobile ? "clamp(260px, calc((100svh - 160px) * 9 / 16), 420px)" : "100%")
           : portrait ? "320px" : "100%",
         height: "auto",
         display: "block",
@@ -44,8 +72,17 @@ export const FeatureVideo = ({ name, title, portrait = false, guided = false }) 
         border: "1px solid rgba(127, 127, 127, 0.25)",
       }}
     >
-      <source src={cdnSrc} type="video/mp4" />
-      <source src={localSrc} type="video/mp4" />
+      <source src={"https://cdn.jsdelivr.net/gh/kaleidoswap/docs@main/mintlify-docs" + path + ".mp4"} type="video/mp4" />
+      {guided && <source src={"https://raw.githubusercontent.com/kaleidoswap/docs/main/mintlify-docs" + path + ".mp4"} type="video/mp4" />}
+      <source src={path + ".mp4"} type="video/mp4" />
+      {guided && (
+        <track
+          kind="captions"
+          src={"/assets/videos/" + name + ".vtt"}
+          srcLang={cn ? "zh-Hans" : "en"}
+          label={cn ? "简体中文" : "English"}
+        />
+      )}
     </video>
   );
 };

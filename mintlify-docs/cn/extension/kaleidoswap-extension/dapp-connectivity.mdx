@@ -3,6 +3,7 @@ title: DApp 连接
 description: "用 WebLN、WebBTC、RGB 和 Nostr（NIP-07）提供方及 Nostr Wallet Connect 把 KaleidoSwap 扩展连接到受信任的 DApp：授权流程、权限与方法一览。"
 ---
 
+import { FeatureVideo } from "/snippets/feature-video.mdx";
 import Install from "/snippets/extension-install-cn.mdx";
 
 ## 概览
@@ -368,15 +369,19 @@ nostr+walletconnect://<wallet-pubkey>?relay=<wss-relay-url>&secret=<client-secre
 
 ## 权限提示与已连接应用
 
-当已连接的站点发起敏感请求时，KaleidoSwap 扩展会要求用户批准或拒绝该操作。连接提示会列出站点请求的能力（创建发票、发送闪电支付、签名消息、签名 PSBT、发送比特币、发行 RGB 资产、Nostr），站点只获得用户保留开启的那些能力；不带能力列表的批准不授予任何能力。每个提示都会注明发起请求的站点。
+核对域名，打开「自定义权限」(Customize permissions)，关闭网站不需要的权限，再选择「连接」(Connect)。如需断开连接，请在「设置 → 已连接的应用」(Settings → Connected Apps) 中展开该网站，选择「撤销 → 继续」(Revoke → Continue)。
+
+<Accordion title="演示 · 限制权限并断开网站连接（36 秒）" icon="circle-play">
+  <FeatureVideo name="connected-apps-guide-cn" title="限制权限并断开网站连接" portrait guided />
+</Accordion>
+
+请核对每次请求中显示的网站名称。网站可请求创建发票、付款、签署消息或交易、发行 RGB 资产或使用 Nostr。
 
 - **更多请求需要批准：** LNURL-auth、LNURL-withdraw 和 LNURL-channel 与其他请求一样经过站点权限和解锁检查，读取节点信息或地址也需要批准。站点不能切换钱包当前使用的账户。
 - **站点支付会先校验：** 闪电发票在预留任何支出额度之前会被完整解析（校验和、网络、到期时间）并验证，若发票所属网络与付款钱包不同则拒绝。只有在确定支付没有发出时，额度才会退还。
 - **Arkade：** 站点不能从 Arkade 账户发起闪电支付（WebLN、LNURL、WebBTC），因为 Arkade 通过 Intents 交换支付闪电，而站点确认无法显示求解方费用和延迟的支付证明。请改用钱包的发送界面。
 - **提示更可靠：** 钱包在后台重启时审批窗口仍然有效；未回答就关闭的窗口会以 `POPUP_CLOSED` 报告，而不是拒绝；钱包锁定时可以在提示中用通行密钥（passkey）解锁。
 - **其他钱包照常工作：** 注入的提供方是只读但可重新定义的，因此扩展不会替换其他钱包的 `window.webln`、`webbtc`、`bitcoin`、`rgb` 或 `nostr`。
-
-<img src="/assets/images/extension/31-dapp-approval-prompt.png" alt="连接授权提示，显示发起请求的站点来源、它申请的访问权限，以及 Nostr 的「每次都询问」（默认）和「仅登录」选项，还有拒绝和允许按钮" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
 
 **设置 > 已连接应用**（Settings > Connected Apps）列出连接到钱包的每个站点和应用（包括 NIP-46（bunker）客户端），并显示各自被授予的能力。你可以随时撤销单项能力，或彻底断开某个站点。
 

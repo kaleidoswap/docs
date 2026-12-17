@@ -74,7 +74,9 @@ The KaleidoSwap Extension automatically detects the payment type based on what y
 | **Spark address** | Spark transfer | Spark address string |
 | **Arkade route** | Arkade transfer or offboard route | Arkade-compatible destination |
 
-<FeatureVideo name="address-auto-routing" title="Pasting any destination: the wallet picks the network" portrait />
+<Accordion title="Watch · Check a payment route (20s)" icon="circle-play">
+  <FeatureVideo name="payment-routing-guide" title="Check a payment route" portrait guided />
+</Accordion>
 
 ### Send Flow
 
@@ -102,11 +104,13 @@ The KaleidoSwap Extension automatically detects the payment type based on what y
 Paying Lightning from Arkade uses an Arkade Intents swap: a solver pays the Lightning side and takes your Arkade coins in exchange, so no Lightning channel is needed. It pays BOLT11 invoices and Lightning addresses; for a Lightning address the wallet fetches the invoice once the amount is set. The wallet asks every solver on the network for a quote and uses the cheapest. The review shows the solver and its fee before you confirm.
 </Note>
 
-<FeatureVideo name="arkade-to-lightning" title="Paying a Lightning invoice from Arkade through a solver" portrait />
+<Accordion title="Watch · Review the Arkade solver fee (23s)" icon="circle-play">
+  <FeatureVideo name="arkade-lightning-guide" title="Review the Arkade solver fee" portrait guided />
+</Accordion>
 
-<img src="/assets/images/extension/37-send-arkade-lightning-review.png" alt="One-card send review for a Lightning invoice paid from Arkade through an Arkade Intents swap: amount received, destination, Lightning from Arkade, the solver fee and the total deducted" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
-
-<FeatureVideo name="send-to-lightning-address" title="Paying a Lightning address" portrait />
+<Accordion title="Watch · Pay a Lightning address from Spark (23s)" icon="circle-play">
+  <FeatureVideo name="lightning-send-guide" title="Pay a Lightning address from Spark" portrait guided />
+</Accordion>
 
 ### Amounts in Fiat
 
@@ -120,7 +124,9 @@ Clicking a `bitcoin:`, `lightning:` or `lnurl:` link on a web page opens the wal
 
 Generate invoices and addresses to receive supported assets across Spark, Arkade, Liquid, Bitcoin L1, Lightning, and RGB, depending on the selected asset and connected account.
 
-<FeatureVideo name="deposit-options" title="Receive options across Bitcoin layers" portrait />
+<Accordion title="Watch · Receive BTC on Spark via Lightning (22s)" icon="circle-play">
+  <FeatureVideo name="spark-receive-guide" title="Receive BTC on Spark via Lightning" portrait guided />
+</Accordion>
 
 ### Receive Flow
 
@@ -130,7 +136,7 @@ Generate invoices and addresses to receive supported assets across Spark, Arkade
   </Step>
 
   <Step title="Pick a Route">
-    Choose **By method** (how the sender pays: Bitcoin address, Lightning invoice, Spark transfer, Arkade transfer, Boarding, Liquid address) or **By account** (where the funds land). Each row shows the expected speed and fee.
+    Check the method and receiving account. Select **Change** to choose **By method** (how the sender pays) or **By account** (where the funds arrive).
   </Step>
 
   <Step title="Set an Amount (Optional)">
@@ -152,11 +158,11 @@ Generate invoices and addresses to receive supported assets across Spark, Arkade
 
 ### RGB Invoices
 
-The RGB form can lock the invoice to one asset or accept **Any RGB asset**, including assets the wallet doesn't hold yet. The amount is optional. Under **Advanced** you set the expiry and the receive mode: **Blinded** (with privacy; uses one of your spare UTXOs) or **Witness** (the sender adds BTC to fund the output). While the invoice is on screen, an incoming payment is detected automatically.
+Choose an RGB asset or **Any RGB asset**. Use **Fixed amount** to specify how much to receive. **Blinded** uses a free UTXO for privacy. With **Witness**, the sender funds the output. Check the expiry under **Advanced**, then select **Generate invoice** and share it with the sender.
 
-<img src="/assets/images/extension/36-receive-rgb-invoice.png" alt="RGB invoice receive form with Any RGB asset selected, an optional amount, and Advanced options open showing expiry and the Blinded or Witness receive mode" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
-
-<FeatureVideo name="receive-usdt-rgb" title="Receiving USDT on RGB" portrait />
+<Accordion title="Watch · Request a fixed amount of USDT on RGB (25s)" icon="circle-play">
+  <FeatureVideo name="rgb-receive-guide" title="Request a fixed amount of USDT on RGB" portrait guided />
+</Accordion>
 
 For transfers between Spark and external chains, see [Bridge](/extension/kaleidoswap-extension/bridge).
 
@@ -245,6 +251,10 @@ The recovery phrase restores your keys. **Recovering RGB assets also requires a 
 - **Cloud**. Automatic cloud backup is on by default for new wallets. Check the network and last backup. If the status shows **Pending changes**, choose **Run now** and wait for **Up to date**.
 - **File**. Select **Export backup file**, set a file password and keep it separate from the encrypted file. Export a fresh copy after changes if you rely on file backups.
 - **Restore**. Check the network and backup version before replacing local data. [See the recovery steps](/extension/kaleidoswap-extension/troubleshooting) if assets are missing.
+
+<Accordion title="Watch · Check a backup before restoring RGB data (38s)" icon="circle-play">
+  <FeatureVideo name="rgb-backup-guide" title="Check a backup before restoring RGB data" portrait guided />
+</Accordion>
 
 <img src="/assets/images/extension/38-settings-rgb.png" alt="RGB settings showing the network, last backup, cloud and file actions" style={{ maxWidth: "320px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
 

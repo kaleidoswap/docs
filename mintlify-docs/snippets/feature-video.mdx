@@ -1,43 +1,42 @@
 {/*
-  A short, silent, looping clip of a flow in the app. The clips live in
-  /assets/videos/<name>.mp4 with a poster frame at /assets/videos/<name>.jpg;
-  they are recorded from the shipped app with kaleido-demo-studio.
+  Guided extension demos have localized instructions and sample wallet data.
+  Start them on demand. Existing desktop clips keep their looping playback.
 
     import { FeatureVideo } from "/snippets/feature-video.mdx";
 
-    <FeatureVideo name="desktop-dca" title="Creating a DCA order" />
-
-  `portrait` sizes the browser-extension clips (a 320px-wide popup).
+    <FeatureVideo name="spark-swap-guide" title="Review a Flashnet swap" portrait guided />
 
   Mintlify serves local /assets/videos/*.mp4 as HTTP 200 without Content-Range,
   which breaks playback in Safari/iOS and scrubbing in Chromium. We therefore
   load the primary stream from jsDelivr (backed by this repo's main branch with
   proper HTTP 206 byte-range responses) and keep the local path as a fallback
-  for offline `mint dev` previews and unpushed clips. Once `web/` loops are
-  uploaded to R2 (`pnpm upload --all --only web` in kaleido-demo-studio),
-  `cdnSrc` can be pointed at `https://videos.kaleidoswap.com/${name}/web/${name}.mp4`.
+  for local previews and new clips before merge.
 */}
 
-export const FeatureVideo = ({ name, title, portrait = false }) => {
+export const FeatureVideo = ({ name, title, portrait = false, guided = false }) => {
   const cdnSrc = `https://cdn.jsdelivr.net/gh/kaleidoswap/docs@main/mintlify-docs/assets/videos/${name}.mp4`;
   const localSrc = `/assets/videos/${name}.mp4`;
 
   return (
     <video
       key={name}
-      autoPlay
+      autoPlay={!guided}
       muted
-      loop
+      loop={!guided}
       controls
       controlsList="nodownload"
       playsInline
-      preload="auto"
+      preload={guided ? "none" : "auto"}
       poster={`/assets/videos/${name}.jpg`}
       title={title}
       aria-label={title}
       style={{
         width: "100%",
-        maxWidth: portrait ? "320px" : "100%",
+        aspectRatio: guided ? "20 / 43" : undefined,
+        scrollMarginTop: guided ? "9rem" : undefined,
+        maxWidth: guided
+          ? "clamp(240px, calc((100svh - 190px) * 20 / 43), 320px)"
+          : portrait ? "320px" : "100%",
         height: "auto",
         display: "block",
         margin: "1.5rem auto",

@@ -7,6 +7,8 @@ on:
       - "mintlify-docs/**/whats-kaleidoswap/quickstart.mdx"
       - "mintlify-docs/assets/images/extension/**"
       - "mintlify-docs/snippets/extension-*"
+      - "mintlify-docs/snippets/feature-video.mdx"
+      - "mintlify-docs/assets/videos/*-guide*"
       - "mintlify-docs/snippets/versions.mdx"
       - "mintlify-docs/docs.json"
       - "scripts/check-extension-docs.py"

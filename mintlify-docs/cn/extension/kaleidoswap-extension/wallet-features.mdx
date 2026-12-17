@@ -74,7 +74,9 @@ KaleidoSwap 扩展会根据你在目标字段中粘贴或输入的内容，自�
 | **Spark 地址** | Spark 转移 | Spark 地址字符串 |
 | **Arkade 路由** | Arkade 转移或离场路由 | 兼容 Arkade 的目标 |
 
-<FeatureVideo name="address-auto-routing" title="粘贴任意地址，钱包自动选择网络" portrait />
+<Accordion title="演示 · 核对支付路径（20 秒）" icon="circle-play">
+  <FeatureVideo name="payment-routing-guide-cn" title="核对支付路径" portrait guided />
+</Accordion>
 
 ### 发送流程
 
@@ -102,11 +104,13 @@ KaleidoSwap 扩展会根据你在目标字段中粘贴或输入的内容，自�
 从 Arkade 支付闪电会使用 Arkade Intents 交换：求解方（solver）支付闪电部分并换取你的 Arkade 币，因此不需要闪电通道。它支持 BOLT11 发票和 Lightning Address；对于 Lightning Address，钱包会在金额确定后获取发票。钱包会向网络上的所有求解方询价并采用最便宜的报价。确认前，核对页面会显示求解方及其费用。
 </Note>
 
-<FeatureVideo name="arkade-to-lightning" title="通过求解方从 Arkade 支付闪电发票" portrait />
+<Accordion title="演示 · 核对 Arkade 求解器手续费（23 秒）" icon="circle-play">
+  <FeatureVideo name="arkade-lightning-guide-cn" title="核对 Arkade 求解器手续费" portrait guided />
+</Accordion>
 
-<img src="/assets/images/extension/37-send-arkade-lightning-review.png" alt="通过 Arkade Intents 交换从 Arkade 支付闪电发票的单卡片发送核对页面：收款金额、目标、来自 Arkade 的闪电、求解方费用和扣除总额" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
-
-<FeatureVideo name="send-to-lightning-address" title="向闪电地址付款" portrait />
+<Accordion title="演示 · 从 Spark 向闪电地址付款（23 秒）" icon="circle-play">
+  <FeatureVideo name="lightning-send-guide-cn" title="从 Spark 向闪电地址付款" portrait guided />
+</Accordion>
 
 ### 以法币输入金额
 
@@ -120,7 +124,9 @@ KaleidoSwap 扩展会根据你在目标字段中粘贴或输入的内容，自�
 
 根据所选资产和已连接的账户，生成发票和地址以接收 Spark、Arkade、Liquid、Bitcoin L1、Lightning 和 RGB 上支持的资产。
 
-<FeatureVideo name="deposit-options" title="跨比特币各层的收款选项" portrait />
+<Accordion title="演示 · 通过闪电网络在 Spark 上接收 BTC（22 秒）" icon="circle-play">
+  <FeatureVideo name="spark-receive-guide-cn" title="通过闪电网络在 Spark 上接收 BTC" portrait guided />
+</Accordion>
 
 ### 接收流程
 
@@ -130,7 +136,7 @@ KaleidoSwap 扩展会根据你在目标字段中粘贴或输入的内容，自�
   </Step>
 
   <Step title="选择路由">
-    选择**按方式**（By method，即付款方如何支付：比特币地址、闪电发票、Spark 转账、Arkade 转账、Boarding、Liquid 地址）或**按账户**（By account，即资金到达的位置）。每一行都会显示预计速度和费用。
+    核对收款方式和收款账户。选择「更改」(Change)，可按付款方式（By method）或到账账户（By account）选择路径。
   </Step>
 
   <Step title="设置金额（可选）">
@@ -152,11 +158,11 @@ KaleidoSwap 扩展会根据你在目标字段中粘贴或输入的内容，自�
 
 ### RGB 发票
 
-RGB 表单可以把发票限定为某一种资产，也可以接受**任意 RGB 资产**（Any RGB asset），包括钱包尚未持有的资产。金额为可选项。在**高级**（Advanced）中可以设置有效期和接收模式：**盲化**（Blinded，具备隐私性，会使用你的一个空闲 UTXO）或**见证**（Witness，由付款方追加 BTC 为输出提供资金）。发票显示在屏幕上时，会自动检测到入账支付。
+选择一种 RGB 资产或「任意 RGB 资产」(Any RGB asset)。要指定金额，请选「固定金额」(Fixed amount)。「盲化」(Blinded) 使用空闲的 UTXO 保护隐私。「见证」(Witness) 由发送方提供输出所需的 BTC。在「高级」(Advanced) 中核对有效期，选择「生成发票」(Generate invoice) 后分享给付款人。
 
-<img src="/assets/images/extension/36-receive-rgb-invoice.png" alt="RGB 发票接收表单，已选择任意 RGB 资产，金额可选，并展开高级选项显示有效期以及盲化或见证接收模式" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
-
-<FeatureVideo name="receive-usdt-rgb" title="在 RGB 上接收 USDT" portrait />
+<Accordion title="演示 · 在 RGB 上请求固定金额的 USDT（25 秒）" icon="circle-play">
+  <FeatureVideo name="rgb-receive-guide-cn" title="在 RGB 上请求固定金额的 USDT" portrait guided />
+</Accordion>
 
 在 Spark 与外部链之间转账，请参阅[跨链桥](/cn/extension/kaleidoswap-extension/bridge)。
 
@@ -245,6 +251,10 @@ Arkade 币（VTXO）会过期，必须在过期前续期。**设置 > 账户 > A
 - **云端**。新钱包默认开启自动云备份。核对网络和最近一次备份。若显示「有待备份的更改」(Pending changes)，点击「立即运行」(Run now)，等待状态变为「已是最新」(Up to date)。
 - **文件**。选择「导出备份文件」(Export backup file)，设置文件密码，并与加密文件分开保管。若依赖文件备份，数据有变动后请重新导出。
 - **恢复**。替换本机数据之前请核对网络和备份版本。若资产缺失，请参阅[恢复步骤](/cn/extension/kaleidoswap-extension/troubleshooting)。
+
+<Accordion title="演示 · 恢复 RGB 数据前核对备份（38 秒）" icon="circle-play">
+  <FeatureVideo name="rgb-backup-guide-cn" title="恢复 RGB 数据前核对备份" portrait guided />
+</Accordion>
 
 <img src="/assets/images/extension/38-settings-rgb.png" alt="RGB 设置显示网络、最近备份及云端和文件操作" style={{ maxWidth: "320px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
 

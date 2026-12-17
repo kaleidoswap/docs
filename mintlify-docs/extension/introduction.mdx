@@ -13,6 +13,8 @@ KaleidoSwap is a self-custodial Bitcoin wallet for Chromium browsers. Create a w
 
 <Install />
 
+The short demos in these guides use example accounts and simulated payments. Play them at your own pace.
+
 If you used the unpacked beta, [move your wallet and RGB backup](/extension/kaleidoswap-extension/installation) before removing it.
 
 ## What It Covers
@@ -24,16 +26,16 @@ If you used the unpacked beta, [move your wallet and RGB backup](/extension/kale
 | Exchange assets or move funds between Spark and external chains | [Swaps](/extension/kaleidoswap-extension/swaps) · [Bridge](/extension/kaleidoswap-extension/bridge) |
 | Connect apps using WebLN, WebBTC, WebRGB, Nostr or NWC | [DApp Connectivity](/extension/kaleidoswap-extension/dapp-connectivity) |
 
-<FeatureVideo name="address-auto-routing" title="How the wallet chooses a payment route" portrait />
-
 ## Accounts
 
 Bitcoin and RGB on-chain are active during setup. Spark is selected by default for new wallets. You can also enable Arkade and Liquid. In **Settings → Accounts**, connect an external Lightning node or configure a test network. An RGB Lightning Node replaces the on-device RGB account while connected.
+
+<Accordion title="Watch · Compare Spark, Arkade, RGB and Liquid (24s)" icon="circle-play">
+  <FeatureVideo name="accounts-guide" title="Compare Spark, Arkade, RGB and Liquid" portrait guided />
+</Accordion>
 
 ## Security Model
 
 - A passkey wallet uses the original passkey to recreate your wallet keys. A password wallet stores the recovery phrase encrypted locally and can add a passkey for unlocking.
 - Save your recovery phrase offline. **RGB assets require a separate backup.** Keep separate backups of imported Nostr keys and external nodes.
 - Review each site’s capabilities under **Settings → Connected Apps**. **Wallet used by sites** selects the account shared by sites and NWC.
-
-<FeatureVideo name="usdt-on-rgb-swap" title="Test network demo of an RGB Lightning swap" portrait />

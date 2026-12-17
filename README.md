@@ -54,6 +54,8 @@ SDK and API versions quoted in the docs are defined once in `mintlify-docs/snipp
 
 Run `python3 scripts/check-extension-docs.py` to check both guides, the Store links and the referenced files. Add `--store` to compare the live Chrome Web Store listing with `extensionVersion` in `mintlify-docs/snippets/versions.mdx`. Pull requests run the offline check. The daily and manual runs also check the public listing.
 
+Extension tutorials use `<FeatureVideo name="spark-swap-guide" title="Review a Flashnet swap" portrait guided />`. The Chinese page uses the corresponding `-guide-cn` name. Each video needs an MP4 and a matching JPG poster in `mintlify-docs/assets/videos/`. The player starts on request. Record the extension with test accounts and simulated services. Check units from input through confirmation, cover payment codes and addresses, and keep recovery words off screen.
+
 Before advancing `extensionVersion`, review installation and beta migration, passkey recovery, RGB backups, network defaults, swap limits and WebRGB methods. Check screenshots against the release using test data and update both languages together.
 
 ## Contributing

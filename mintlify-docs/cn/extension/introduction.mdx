@@ -13,6 +13,8 @@ KaleidoSwap 是适用于 Chromium 浏览器的自主保管比特币钱包。使�
 
 <Install />
 
+这些短视频使用示例账户和模拟支付。点击播放即可观看。
+
 如果你安装了解压版测试包，请先[迁移钱包及 RGB 备份](/cn/extension/kaleidoswap-extension/installation)，再移除旧版。
 
 ## 使用指南
@@ -24,16 +26,16 @@ KaleidoSwap 是适用于 Chromium 浏览器的自主保管比特币钱包。使�
 | 交换资产或在 Spark 与外部链之间转移资金 | [交换](/cn/extension/kaleidoswap-extension/swaps) · [跨链桥](/cn/extension/kaleidoswap-extension/bridge) |
 | 使用 WebLN、WebBTC、WebRGB、Nostr 或 NWC 连接应用 | [DApp 连接](/cn/extension/kaleidoswap-extension/dapp-connectivity) |
 
-<FeatureVideo name="address-auto-routing" title="钱包如何选择支付路径" portrait />
-
 ## 账户
 
 初始设置时，链上比特币与 RGB 始终启用。新钱包默认勾选 Spark，也可开启 Arkade 和 Liquid。在「设置 → 账户」(Settings → Accounts) 中可连接外部闪电节点或配置测试网络。连接 RGB Lightning Node 后，节点会替代本机 RGB 账户。
+
+<Accordion title="演示 · 了解 Spark、Arkade、RGB 和 Liquid 的区别（24 秒）" icon="circle-play">
+  <FeatureVideo name="accounts-guide-cn" title="了解 Spark、Arkade、RGB 和 Liquid 的区别" portrait guided />
+</Accordion>
 
 ## 安全模型
 
 - 通行密钥钱包使用原通行密钥重新派生密钥。密码钱包在本地加密存储助记词，还可添加用于解锁的通行密钥。
 - 离线保存助记词。**RGB 资产需要单独备份。** 导入的 Nostr 私钥和外部节点也需另行备份。
 - 在「设置 → 已连接的应用」(Settings → Connected Apps) 中查看各网站权限。「网站使用的钱包」(Wallet used by sites) 选择网站与 NWC 共用的账户。
-
-<FeatureVideo name="usdt-on-rgb-swap" title="测试网络上的 RGB 闪电交换演示" portrait />

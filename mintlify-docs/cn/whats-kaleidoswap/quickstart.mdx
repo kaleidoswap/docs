@@ -11,8 +11,6 @@ import { FeatureVideo } from "/snippets/feature-video.mdx";
 
 <Tabs>
   <Tab title="浏览器扩展">
-    <FeatureVideo name="deposit-options" title="跨比特币分层的收款方式" portrait />
-
     <Steps>
       <Step title="安装扩展">
         <Install />
@@ -25,7 +23,7 @@ import { FeatureVideo } from "/snippets/feature-video.mdx";
       </Step>
 
       <Step title="通过 Spark 接收 BTC">
-        新钱包默认使用主网。选择「接收 → 比特币 → 按账户 → Spark」(Receive → Bitcoin → By account → Spark)，选择付款方支持的方式。分享地址或发票之前，请核对网络和最低存入金额。等待资金变为可用余额。
+        打开「接收 → 比特币」(Receive → Bitcoin)。如对方使用闪电网络，请确认显示「闪电发票」(Lightning invoice) 和「存入 Spark 账户」(Into Spark account)。点「更改」(Change) 可切换方式或账户。分享发票后等待资金可用。
       </Step>
 
       <Step title="核对交换">
@@ -33,6 +31,9 @@ import { FeatureVideo } from "/snippets/feature-video.mdx";
       </Step>
     </Steps>
 
+    <Accordion title="演示 · 通过闪电网络在 Spark 上接收 BTC（22 秒）" icon="circle-play">
+      <FeatureVideo name="spark-receive-guide-cn" title="通过闪电网络在 Spark 上接收 BTC" portrait guided />
+    </Accordion>
   </Tab>
 
   <Tab title="桌面应用">

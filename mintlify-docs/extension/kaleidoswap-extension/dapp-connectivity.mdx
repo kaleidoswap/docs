@@ -3,6 +3,7 @@ title: DApp Connectivity
 description: "Connect the KaleidoSwap Extension to trusted DApps with the WebLN, WebBTC, RGB, and Nostr (NIP-07) providers, plus Nostr Wallet Connect, covering approval flow, permissions, and methods"
 ---
 
+import { FeatureVideo } from "/snippets/feature-video.mdx";
 import Install from "/snippets/extension-install.mdx";
 
 ## Overview
@@ -369,15 +370,19 @@ Each paired client gets its own spending budget, visible and revocable under **S
 
 ## Permission Prompts and Connected Apps
 
-When a connected site makes a sensitive request, the KaleidoSwap Extension asks the user to approve or deny the action. The connect prompt lists the capabilities the site asks for (create invoices, send Lightning payments, sign messages, sign PSBTs, send Bitcoin, issue RGB assets, Nostr), and the site gets exactly the ones the user leaves on; an approval without a capability list grants nothing. Every prompt names the site that asks.
+Check the domain, open **Customize permissions** and turn off anything the site does not need before selecting **Connect**. To disconnect it later, open **Settings → Connected Apps**, expand the site and select **Revoke → Continue**.
+
+<Accordion title="Watch · Limit permissions and disconnect a site (36s)" icon="circle-play">
+  <FeatureVideo name="connected-apps-guide" title="Limit permissions and disconnect a site" portrait guided />
+</Accordion>
+
+Check the site name on each prompt. A site can ask to create invoices, make payments, sign messages or transactions, issue RGB assets or use Nostr.
 
 - **More requests need approval:** LNURL-auth, LNURL-withdraw and LNURL-channel go through the site's permissions and the unlock gate like any other request, and reading node info or addresses needs approval. A site cannot switch the wallet's active account.
 - **Site payments are checked first:** Lightning invoices are fully decoded (checksum, network, expiry) and validated before any spending allowance is reserved, and refused when they are for another network than the paying wallet. The allowance is refunded only when the payment certainly did not go out.
 - **Arkade:** sites cannot start a Lightning payment (WebLN, LNURL, WebBTC) from an Arkade account, because Arkade pays Lightning through an Intents swap whose solver fee and delayed proof of payment a site confirmation does not show. Pay from the wallet's Send screen instead.
 - **Prompts are robust:** an approval window survives the wallet restarting in the background, a window closed without an answer is reported as `POPUP_CLOSED` rather than a refusal, and a locked wallet can be unlocked from the prompt with a passkey.
 - **Other wallets keep working:** the injected providers are read-only but configurable, so the extension never replaces another wallet's `window.webln`, `webbtc`, `bitcoin`, `rgb` or `nostr`.
-
-<img src="/assets/images/extension/31-dapp-approval-prompt.png" alt="Connection approval prompt showing the requesting site origin, the access it asks for, and the Nostr choice between Ask every time (default) and Sign-in only, with Deny and Allow actions" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
 
 **Settings > Connected Apps** lists every site and app connected to the wallet, including NIP-46 (bunker) clients, showing which capabilities each one has been granted. You can revoke individual capabilities or disconnect a site entirely at any time.
 

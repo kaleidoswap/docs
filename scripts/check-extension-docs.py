@@ -14,6 +14,10 @@ STORE = "https://chromewebstore.google.com/detail/kaleidoswap/pldmplalbmdfhjinoh
 parity = runpy.run_path(str(Path(__file__).with_name("check-cn-parity.py")))
 
 
+def guide_names(text):
+    return re.findall(r'<FeatureVideo\b[^>]*\bname="([^"]+-guide(?:-cn)?)"', text)
+
+
 def check_pages():
     config = json.loads((DOCS / "docs.json").read_text())
     languages = {item["language"]: item for item in config["navigation"]["languages"]}
@@ -23,6 +27,7 @@ def check_pages():
     if "extension/kaleidoswap-extension/installation" not in expected:
         raise ValueError("Missing extension installation guide in navigation")
 
+    guides = set()
     for locale, prefix, suffix in (("en", "", ""), ("cn", "cn/", "-cn")):
         language = languages[locale]
         if STORE not in [link["href"] for link in language["global"]["anchors"]]:
@@ -45,11 +50,24 @@ def check_pages():
             for asset in re.findall(r'(?:src=|from )"(/(?:assets|snippets)/[^"]+)"', text):
                 if not (DOCS / asset.lstrip("/")).is_file():
                     raise ValueError(f"{path}: missing {asset}")
+            videos = guide_names(text)
+            guides.update(videos)
+            for name in videos:
+                for extension in ("mp4", "jpg"):
+                    media = DOCS / "assets/videos" / f"{name}.{extension}"
+                    if not media.is_file() or media.stat().st_size == 0:
+                        raise ValueError(f"{path}: missing or empty {media.name}")
             if locale == "cn":
                 source = (DOCS / (page + ".mdx")).read_text()
+                if videos != [name + "-cn" for name in guide_names(source)]:
+                    raise ValueError(f"{path}: check localized videos against English")
                 if parity["counts"](text) != parity["counts"](source):
                     raise ValueError(f"{path}: layout differs from English")
-    print(f"Checked {len(expected)} extension pages and Quickstart in both languages.")
+    for media in (DOCS / "assets/videos").glob("*-guide*"):
+        if media.suffix in {".mp4", ".jpg"} and media.stem not in guides:
+            raise ValueError(f"Unreferenced guide asset: {media.name}")
+    print(f"Checked {len(expected)} extension pages and Quickstart in both languages, "
+          f"including {len(guides)} localized demos.")
 
 
 def check_store():

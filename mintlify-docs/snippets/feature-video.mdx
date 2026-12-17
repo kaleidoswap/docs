@@ -14,6 +14,7 @@ export const FeatureVideo = ({ name, title, portrait = false, guided = false }) 
       const current = player.current;
       setLayout({
         mobile: screen.matches,
+        switching: Boolean(current),
         time: current ? current.currentTime : 0,
         playing: current && !current.paused && !current.ended,
         muted: current ? current.muted : false,
@@ -53,7 +54,7 @@ export const FeatureVideo = ({ name, title, portrait = false, guided = false }) 
       controlsList="nodownload"
       playsInline
       preload={guided && !layout.time && !layout.playing ? "none" : "auto"}
-      onLoadedMetadata={guided ? restore : undefined}
+      onLoadedMetadata={guided && layout.switching ? restore : undefined}
       poster={path + ".jpg"}
       title={title}
       aria-label={title}

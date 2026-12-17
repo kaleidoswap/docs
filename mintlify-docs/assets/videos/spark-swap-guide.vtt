@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:00.160 --> 00:00:03.360
+On Spark, choose Bitcoin and USDB.
+
+00:00:03.680 --> 00:00:05.690
+Enter 50,000 sats.
+
+00:00:06.040 --> 00:00:07.900
+Check the rate and fee,
+
+00:00:08.020 --> 00:00:09.700
+then open Review.
+
+00:00:09.940 --> 00:00:11.860
+With a 1% slippage limit,
+
+00:00:11.860 --> 00:00:15.280
+the swap fails if you’d receive
+less than the minimum shown.
+
+00:00:15.740 --> 00:00:18.720
+Confirm once and keep the wallet open.
+
+00:00:20.880 --> 00:00:23.580
+Here’s the amount you received.

@@ -4,42 +4,36 @@ sidebarTitle: "Quickstart"
 description: "Set up KaleidoSwap and make your first non-custodial swap in minutes with the Browser Extension, Desktop App, or Swap SDK."
 ---
 
+import Install from "/snippets/extension-install.mdx";
 import { FeatureVideo } from "/snippets/feature-video.mdx";
 
 Choose your path below — the **Browser Extension** is the fastest way to start with no node setup, the **Desktop App** runs a full RGB Lightning Node, and the **Swap SDK** embeds atomic swaps into your own application.
 
 <Tabs>
   <Tab title="Browser Extension">
-    <FeatureVideo name="deposit-options" title="Receive options across Bitcoin layers" portrait />
-
     <Steps>
-      <Step title="Install the Extension">
-        Download the latest release from [GitHub Releases](https://github.com/kaleidoswap/web-extension/releases) (or build from source), then load it into Chrome, Brave, or Arc.
+      <Step title="Install the extension">
+        <Install />
 
-        Full setup and signature verification: [Installation Guide →](/extension/kaleidoswap-extension/installation)
+        Moving from an unpacked ZIP? Follow the [migration guide](/extension/kaleidoswap-extension/installation) first.
       </Step>
 
-      <Step title="Create Wallet">
-        Open the extension and choose **Create New Wallet**:
-        1. Set a secure password
-        2. **Save your 12-word recovery phrase offline**
-        3. Optionally add a passkey and Nostr identity
-
-        <Warning>
-          **Never share your recovery phrase.** Anyone with access to it can spend your funds.
-        </Warning>
+      <Step title="Create and back up your wallet">
+        Select **Create New Wallet**. Use a passkey or a recovery phrase and password. Keep Spark selected for this example. [Check your setup](/extension/kaleidoswap-extension/getting-started) and save your recovery phrase offline. Never share it. RGB data needs a separate backup.
       </Step>
 
-      <Step title="Fund Your Wallet">
-        Click **Deposit** on the dashboard and choose a route: Bitcoin on-chain, Lightning, Spark, Arkade, Liquid, or RGB. Copy the address or invoice and send funds from another wallet.
+      <Step title="Receive BTC on Spark">
+        Open **Receive → Bitcoin**. For a Lightning payment, check for **Lightning invoice** and **Into Spark account**. Use **Change** to switch methods or accounts. Share your invoice and wait for the funds to become spendable.
       </Step>
 
-      <Step title="Make Your First Swap">
-        Click **Swap** on the dashboard, choose your **From** and **To** assets, review the quote and estimated settlement time, and confirm before the quote expires.
-
-        Details: [Swaps Guide →](/extension/kaleidoswap-extension/swaps)
+      <Step title="Review a swap">
+        Open **Swap** and look for BTC to USDB on Spark. If available, enter an amount and check the rate, fees and minimum received. Confirm only if you want to trade. Follow progress in **Activity**. See [Swaps](/extension/kaleidoswap-extension/swaps) for other routes.
       </Step>
     </Steps>
+
+    <Accordion title="Watch · Receive BTC on Spark via Lightning (22s)" icon="circle-play">
+      <FeatureVideo name="spark-receive-guide" title="Receive BTC on Spark via Lightning" portrait guided />
+    </Accordion>
   </Tab>
 
   <Tab title="Desktop App">

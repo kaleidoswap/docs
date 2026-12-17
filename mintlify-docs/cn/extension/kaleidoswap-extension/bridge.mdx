@@ -3,6 +3,7 @@ title: 跨链桥
 description: 在 Spark 与外部链之间转移资金
 ---
 
+import Install from "/snippets/extension-install-cn.mdx";
 import { FeatureVideo } from "/snippets/feature-video.mdx";
 
 ## 概览
@@ -40,7 +41,7 @@ import { FeatureVideo } from "/snippets/feature-video.mdx";
   </Step>
 
   <Step title="获取报价">
-    输入金额。扩展会获取报价，显示预期输出、费用和额度限制。
+    输入金额并核对预估值。选择「获取报价」(Get Quote)，查看存入地址、手续费和到期时间。
   </Step>
 
   <Step title="发送资金">
@@ -52,7 +53,9 @@ import { FeatureVideo } from "/snippets/feature-video.mdx";
   </Step>
 </Steps>
 
-<FeatureVideo name="bridge-usdt-to-btc" title="将 EVM 链上的 USDT 桥接为 BTC" portrait />
+<Accordion title="演示 · 从 Polygon 上的 USDT 到 Spark 上的 BTC 获取报价（22 秒）" icon="circle-play">
+  <FeatureVideo name="bridge-in-guide-cn" title="从 Polygon 上的 USDT 到 Spark 上的 BTC 获取报价" portrait guided />
+</Accordion>
 
 ## 跨链转出（提取）
 
@@ -64,7 +67,7 @@ import { FeatureVideo } from "/snippets/feature-video.mdx";
   </Step>
 
   <Step title="选择路由和金额">
-    选择目标资产并输入金额。默认情况下，金额固定的是**你发送的数量**（You send），报价会显示预期输出。在符合条件的路由上，你可以切换到**你收到的数量**（You receive）模式，即固定接收方最终拿到的数量。
+    选择要在 Spark 上支付的资产，再核对目标网络和资产。输入发送金额。支持的路径也可以选择「你收到的数量」(You receive)，指定收款人应收到的金额。
   </Step>
 
   <Step title="核对并确认">
@@ -76,7 +79,9 @@ import { FeatureVideo } from "/snippets/feature-video.mdx";
   </Step>
 </Steps>
 
-<FeatureVideo name="btc-to-usdt-evm" title="将 BTC 以 USDT 形式发送到 EVM 链" portrait />
+<Accordion title="演示 · 核对转出到 Polygon 的交易（27 秒）" icon="circle-play">
+  <FeatureVideo name="bridge-out-guide-cn" title="核对转出到 Polygon 的交易" portrait guided />
+</Accordion>
 
 ## 订单跟踪与恢复
 
@@ -100,6 +105,4 @@ import { FeatureVideo } from "/snippets/feature-video.mdx";
 
 ---
 
-<Card title="申请测试版访问权限" icon="puzzle-piece" href="https://kaleidoswap.com/products/extension/beta">
-  申请加入 KaleidoSwap 扩展的封闭测试。
-</Card>
+<Install />

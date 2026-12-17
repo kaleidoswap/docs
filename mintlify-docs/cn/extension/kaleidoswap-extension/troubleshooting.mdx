@@ -1,8 +1,28 @@
 ---
 title: "KaleidoSwap 扩展故障排查"
 sidebarTitle: "故障排查"
-description: "解决 KaleidoSwap 扩展中的节点连接、支付和 DApp 提供方问题，并说明向支持团队反馈缺陷时应该附上哪些信息。"
+description: "排查更新后 RGB 资产缺失、钱包无法解锁、节点连接、交换和支付问题。了解如何在重置前确认备份，以及如何安全提交诊断信息。"
 ---
+
+import Backup from "/snippets/extension-backup-cn.mdx";
+import Install from "/snippets/extension-install-cn.mdx";
+import Support from "/snippets/extension-support-cn.mdx";
+
+## 更新后 RGB 资产缺失
+
+**请保留当前扩展，切勿重置钱包。** 如果打开后钱包为空、账户暂停，或曾出现 `Invalid backup data`，请先更新现有安装。如果你使用过 ZIP 包，请[核对安装方式](/cn/extension/kaleidoswap-extension/installation)。
+
+1. 解锁钱包，打开「设置 → 账户 → RGB」(Settings → Accounts → RGB)。对照原钱包核对网络和连接模式，再次检查余额。如果资产已重新显示，无需恢复备份。
+2. 如果仍然缺失，请保留现有备份。继续之前核对钱包、网络和备份版本。**恢复会覆盖本机 RGB 数据。备份中没有的更改将会丢失。** 如果无法确认备份是否正确，请停止操作并联系支持团队。
+3. 本机 RGB 账户请打开「备份与恢复」(Backup and recovery)。选择「从云端恢复」(Restore from cloud) 使用匹配的加密云备份，或选择「从文件恢复」(Restore from file) 并输入文件密码。恢复后检查资产列表。外部 RGB Lightning Node 需要使用节点自身的备份。
+
+## 无法解锁
+
+<Backup />
+
+请在支持通行密钥的设备上使用原通行密钥，并确认扩展 ID 相同。密码钱包添加的登录通行密钥可解锁现有安装。创建新的通行密钥会打开另一个钱包。
+
+只有确认恢复资料可用，且确实要清除本机数据时，才可重置。在锁定页面选择「忘记密码？重置钱包」(Forgot password? Reset wallet) 或「恢复选项／重置钱包」(Recovery options / reset wallet)，输入 `RESET`。按[导入已有钱包](/cn/extension/kaleidoswap-extension/getting-started)的步骤操作，恢复单独的备份并重新连接外部节点。
 
 ## 连接问题
 
@@ -16,17 +36,11 @@ description: "解决 KaleidoSwap 扩展中的节点连接、支付和 DApp 提�
     3. 使用本地节点时，确认它运行在预期端口上
     4. 使用远程节点时，检查网络／防火墙设置
     5. 使用 Biscuit／认证令牌时，确认**令牌仍然有效**
-    6. 在**设置 > RGB > RLN 节点**（Settings > RGB > RLN node）中重新连接；LND/NWC 则在**设置 > Lightning Node**（Settings > Lightning Node）中重新连接
+    6. 在**设置 > 账户 > RGB > RLN 节点**（Settings > Accounts > RGB > RLN node）中重新连接；LND/NWC 则在**设置 > 账户 > Lightning Node**（Settings > Accounts > Lightning Node）中重新连接
   </Accordion>
 
-  <Accordion title="交易场所连不上" icon="plug-circle-xmark">
-    **现象：** 交换功能不可用，或显示连接错误
-
-    **解决办法：**
-    1. 检查相关账户是否已连接
-    2. 使用 KaleidoSwap 做市方交易对时，确认 RLN 状态
-    3. 使用 Flashnet 路由时，确认 Spark 是否可用
-    4. 尝试刷新交换界面
+  <Accordion title="无法加载交换路径" icon="plug-circle-xmark">
+    检查网络与已连接账户。提供方连接失败时点击「重试」(Try again)。如果已确认交换，请先检查「交易记录」(Activity)，再发起新的交换。参阅[交换故障排查和退款](/cn/extension/kaleidoswap-extension/swaps)。
   </Accordion>
 
   <Accordion title="DApp 检测不到提供方" icon="eye-slash">
@@ -37,8 +51,7 @@ description: "解决 KaleidoSwap 扩展中的节点连接、支付和 DApp 提�
     2. 刷新网页
     3. 检查扩展是否对该站点**已启用**
     4. 确认 DApp 使用的是标准提供方——KaleidoSwap 扩展注入 `window.webln`（WebLN）、`window.webbtc`、`window.nostr`（NIP-07）、`window.bitcoin` 和 `window.rgb`
-    5. 如果安装了其他钱包，这些通用名称可能被其占用——KaleidoSwap 的提供方始终可通过 `window.kaleidoswap` 访问
-    6. 有些应用会等待就绪事件——扩展会派发 `webln:ready`、`webbtc:ready`、`nostr:ready`、`bitcoin:ready`、`rgb:ready` 和 `kaleidoswap:ready`
+    5. 如果其他钱包占用了通用名称，请让应用检查 `window.kaleidoswap` 或等待 `kaleidoswap:ready`。
   </Accordion>
 </AccordionGroup>
 
@@ -53,7 +66,7 @@ description: "解决 KaleidoSwap 扩展中的节点连接、支付和 DApp 提�
     2. 确认**目标地址**填写正确
     3. Lightning 支付需要确认到目标存在可用**路由**
     4. 检查发送账户是否**在线且已同步**
-    5. 稍等一会儿再重试
+    5. 检查「交易记录」(Activity)。确认支付失败后再重试。
   </Accordion>
 
   <Accordion title="闪电支付一直处于待处理状态" icon="hourglass-half">
@@ -90,17 +103,6 @@ description: "解决 KaleidoSwap 扩展中的节点连接、支付和 DApp 提�
     5. 手动安装的版本可以尝试**重新加载**扩展
   </Accordion>
 
-  <Accordion title="被锁在外／忘记密码" icon="lock">
-    **现象：** 无法解锁扩展
-
-    **解决办法：**
-    1. KaleidoSwap 扩展无法找回密码
-    2. 在锁定界面选择**忘记密码？重置钱包**（Forgot password? Reset wallet），并输入 `RESET` 确认。这会从当前浏览器中清除钱包。
-    3. 选择**导入已有钱包**（Import Existing Wallet）并输入助记词
-    4. 设置新密码
-    5. 恢复 RGB 状态（通过云端备份提示或备份文件），并重新连接闪电节点等可选服务
-  </Accordion>
-
   <Accordion title="余额不更新" icon="arrows-rotate">
     **现象：** 显示的余额是旧数据
 
@@ -114,28 +116,8 @@ description: "解决 KaleidoSwap 扩展中的节点连接、支付和 DApp 提�
 
 ## 获取帮助
 
-如果是疑问而不是报错，请查看[常见问题](/cn/extension/kaleidoswap-extension/faq)；上游文档与相关链接见[更多资源](/cn/extension/kaleidoswap-extension/additional-resources)。
-
-其他情况请从下面的渠道中选择一个反馈问题，并附上：
-
-1. 浏览器名称和版本
-2. KaleidoSwap 扩展版本（Settings > About）
-3. 闪电节点类型（RGB Lightning 节点、LND、NWC），如已连接
-4. 复现步骤
-5. 错误信息或截图
-6. 诊断信息：**设置 > 发送反馈**（Settings > Send Feedback）→ **在消息中附加诊断信息**（Append diagnostics to message），或**下载诊断信息**（Download diagnostics）
-
-<CardGroup cols={2}>
-  <Card title="Telegram 社群" icon="telegram" href="https://t.me/kaleidoswap">
-    向社群提问。
-  </Card>
-  <Card title="报告 Bug" icon="envelope" href="mailto:beta@kaleidoswap.com">
-    提交 Bug 报告和测试版反馈。
-  </Card>
-</CardGroup>
+<Support />
 
 ---
 
-<Card title="申请测试版访问权限" icon="puzzle-piece" href="https://kaleidoswap.com/products/extension/beta">
-  申请加入 KaleidoSwap 扩展的封闭测试。
-</Card>
+<Install />

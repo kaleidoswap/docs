@@ -338,7 +338,7 @@ The words the [Swap SDK](/sdk/introduction) and the [Maker API](/api-reference/i
 
 <AccordionGroup>
   <Accordion title="Recovery Phrase (BIP39 mnemonic)" icon="key">
-    The 12 or 24-word phrase that restores your entire wallet, also called a mnemonic or seed phrase. One recovery phrase derives every account: in the Extension it controls Spark, Arkade, Liquid, and RGB-L1 plus the default Nostr identity. Anyone who has it controls your funds, so keep it offline and never share it.
+    A 12 or 24-word phrase that restores the wallet’s derived keys. Anyone with these words controls those keys. Keep them offline and private. In the extension, [RGB data, imported Nostr keys and external nodes require separate backups](/extension/kaleidoswap-extension/wallet-features#security).
   </Accordion>
 
   <Accordion title="Public Key" icon="lock-open">
@@ -362,7 +362,7 @@ The words the [Swap SDK](/sdk/introduction) and the [Maker API](/api-reference/i
   </Accordion>
 
   <Accordion title="VSS Backup" icon="cloud-arrow-up">
-    An encrypted cloud backup of RGB state for the node-less RGB-L1 account, written automatically on every receive alongside a local file backup. On re-import, onboarding offers to restore from it — never without your explicit consent. RLN state is recovered from the node's own backup material instead.
+    An encrypted cloud backup of on-device RGB data. When enabled, the wallet updates it after activity. File backups are exported manually. Check the network and version before restoring.
   </Accordion>
 </AccordionGroup>
 

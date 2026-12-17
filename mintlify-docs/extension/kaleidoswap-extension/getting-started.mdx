@@ -1,89 +1,52 @@
 ---
 title: "KaleidoSwap Extension: Getting Started"
 sidebarTitle: "Getting Started"
-description: "Create or import a wallet in the KaleidoSwap Extension, choose your networks, and set up Spark, Arkade, and Liquid accounts in minutes"
+description: "Create or restore a wallet with a passkey or recovery phrase, choose your accounts and check the network before receiving your first payment."
 ---
 
-## Onboarding
+import { FeatureVideo } from "/snippets/feature-video.mdx";
+import Install from "/snippets/extension-install.mdx";
 
-When you first open the KaleidoSwap Extension, the onboarding flow guides you through initial setup.
+## Create a wallet
 
-<img src="/assets/images/extension/01-welcome.png" alt="KaleidoSwap Extension welcome screen" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
+<Accordion title="Watch · Create a wallet with a passkey (35s)" icon="circle-play">
+  <FeatureVideo name="passkey-setup-guide" title="Create a wallet with a passkey" portrait guided />
+</Accordion>
 
-<Steps>
-  <Step title="Welcome">
-    Choose **Create New Wallet** or **Import Existing Wallet**. When importing, pick **Mainnet** for a wallet that holds real bitcoin or **Test networks** for a test wallet (Signet, regtest and Liquid Testnet), so a test wallet does not come back on mainnet with a zero balance. New wallets start on mainnet.
-  </Step>
+Select **Create New Wallet**. Choose how you want to open the wallet.
 
-  <Step title="Create a Password">
-    Set a secure password to protect your wallet. This password is used to:
-    - Unlock the extension after it auto-locks
-    - Encrypt your stored wallet data
+- **Create with passkey** uses a compatible device or security key. Follow the prompts and note the wallet ID. A new passkey creates a different wallet. After setup, open **Settings → Security → Backup Wallet**, verify your passkey and save the 24-word phrase offline.
+- **Use a recovery phrase and password** creates a 12-word phrase. Set a password, reveal the words, write them down offline in order and confirm you saved them. You can add a passkey for unlocking. This optional login cannot restore a password wallet on a fresh installation.
 
-    Choose a strong password and remember it (this cannot be recovered).
-  </Step>
+<img src="/assets/images/extension/02-passkey.png" alt="Create with passkey or use a recovery phrase and password" style={{ maxWidth: "320px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
 
-  <Step title="Back Up the Recovery Phrase">
-    New wallets generate a 12-word recovery phrase. This BIP39 phrase controls the Spark, Arkade, Liquid, and RGB-L1 accounts, plus the default Nostr identity derived by the extension. Restoring the wallet later always starts from this phrase. To continue, tick **I have saved my recovery phrase in a secure location**.
-  </Step>
+## Import an existing wallet
 
-  <Step title="Passkey (Optional)">
-    Optionally register a passkey (WebAuthn) so you can unlock the wallet with your device's biometrics or security key instead of typing the password. You can skip this and add a passkey later from **Settings > Security**.
-  </Step>
+Choose **Import Existing Wallet**. If you are switching from a ZIP, follow the [beta migration steps](/extension/kaleidoswap-extension/installation) first.
 
-  <Step title="Nostr Identity">
-    New wallets get a Nostr identity derived from the recovery phrase (NIP-06). If you already have a Nostr identity, you can import your existing key (`nsec1…` or 64-character hex) here instead; it is stored encrypted. Skipping keeps the derived identity. This step appears for new wallets only; when importing, you can import a Nostr key later under **Settings > Nostr > Nostr Identity**.
-  </Step>
+| Option | When to use it |
+| --- | --- |
+| **Recovery phrase** | Enter your 12 or 24 words, choose **Mainnet** or **Test networks** to match your wallet, then set a password. |
+| **Existing passkey** | Use the original passkey for a wallet created with a passkey and the same extension ID. Verify the wallet ID before continuing. |
+| **Connect my phone** | Pair with the KaleidoSwap app on your phone. The wallet stays on your phone, where you approve payments. |
 
-  <Step title="RGB Setup">
-    On the **Choose your RGB wallet setup** screen, pick how RGB should run, then select **Continue**:
-    - **Use this device (Recommended)** - Self-custodial RGB assets and BTC on Bitcoin L1, running entirely on your device. No node to run.
-    - **Connect my node** - Connect your own RGB Lightning Node to add Lightning channels and maker-based RGB swaps on top of RGB. Experimental and test-network only.
+## Choose accounts
 
-    You can change this later in **Settings > RGB**. The two backings are mutually exclusive.
-  </Step>
+**Bitcoin + RGB on-chain** stays on. New wallets start on **Mainnet**, with **Spark** selected for Lightning payments. Enable **Arkade** or **Liquid** if you use them. Restoring a wallet preselects all three optional accounts. You can change them later in **Settings → Accounts**.
 
-  <Step title="Restore RGB Backup (Import Only)">
-    When importing an existing wallet with node-less RGB, the extension asks whether to restore your RGB state from a cloud (VSS) backup. Nothing is restored without your explicit consent on this step.
-  </Step>
+<img src="/assets/images/extension/04-accounts.png" alt="New wallet with Bitcoin and RGB enabled and Spark selected" style={{ maxWidth: "320px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
 
-  <Step title="Done">
-    Continue to the wallet. A one-time beta notice ("Beta — real funds at risk") asks you to confirm with **I understand**. The extension starts with Spark, Arkade, Liquid, and RGB accounts, and adds RLN features when you connect a node.
-  </Step>
-</Steps>
+Select **Continue**. On import, if a cloud backup is found, check its network and version before restoring. You can also restore a file under **Settings → Accounts → RGB → Backup and recovery**. Your phrase alone cannot recover RGB data. See [Troubleshooting](/extension/kaleidoswap-extension/troubleshooting) if assets are missing.
 
-<img src="/assets/images/extension/02-password.png" alt="KaleidoSwap Extension password step" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
+Review the terms and the network notice. **Real funds at risk** appears when an account uses mainnet. For a test wallet, verify each account’s network before using it.
 
-<Warning>
-When restoring a wallet, always use the **BIP39 recovery phrase**, not a Nostr key. An imported Nostr key only replaces the Nostr identity; it does not control funds.
-</Warning>
+## Optional connections
 
-<img src="/assets/images/extension/12-restore-backup-consent.png" alt="Cloud backup found prompt offering to restore encrypted RGB state from the VSS backup server, with a Skip for now option" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
+The wallet derives a Nostr identity automatically. To import a different identity, open **Settings → Accounts → Nostr → Nostr Identity**. Save any imported private key separately. Never enter a Nostr key as a recovery phrase.
 
-## RGB Accounts
+RGB runs locally on Bitcoin L1. Open **Settings → Accounts → RGB → Network and connection** to check the network, Bitcoin indexer and RGB proxy. The default mainnet indexer can fall back to mempool.space if unavailable.
 
-### Node-less RGB (RGB-L1)
-
-The default RGB backing runs RGB on Bitcoin L1 entirely inside the extension (WebAssembly), no node required. It connects to mainnet by default through an Esplora indexer (a default is provided; you can supply your own in **Settings > RGB > Node-less** (Indexer URL)), auto-creates blinded receive invoices, manages UTXOs for you, and backs up RGB state to encrypted cloud (VSS) and local file backups.
-
-### RGB Lightning Node
-
-RLN is optional and experimental. Connect it if you want RGB Lightning channels, RGB invoices over Lightning, or maker-based RGB swaps.
-
-<img src="/assets/images/extension/04-rln-optional.png" alt="RGB setup screen headed Choose your RGB wallet setup, with Use this device (Recommended) and Connect my node options and a Continue button" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
-
-The extension can reach your RLN over two transports:
-
-- **Direct** - Enter the **Node URL** (the node endpoint, such as `http://localhost:3001`) and an optional **Biscuit / JWT token** when your node requires one.
-- **Wallet Connect** - Paste a `nostr+walletconnect://` connection string (for example, from the KaleidoSwap Desktop App). Your node stays remote and only signed requests travel over the relay.
-
-The **Maker URL** for RGB swaps is required for Direct and optional for Wallet Connect.
-
-<img src="/assets/images/extension/05-rln-connect.png" alt="KaleidoSwap Extension RLN connection form" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
-
-<Note>
-RGB Lightning is shown as an experimental test-network feature in onboarding. You can skip it and connect later from **Settings > RGB**. Connecting an RLN node replaces the node-less RGB-L1 backing.
-</Note>
+For experimental RGB Lightning on test networks, select **RLN node** there. This replaces the node-less connection. Choose **Direct** for a node URL, authentication if required and a maker URL, or **Wallet Connect** for a Nostr Wallet Connect connection string. Keep the node’s own backup.
 
 ## Dashboard Overview
 
@@ -91,18 +54,9 @@ After setup, the dashboard shows account status and assets across the connected 
 
 <img src="/assets/images/extension/08-dashboard.png" alt="KaleidoSwap dashboard with colour-coded network status chips, the BTC balance card with Receive, Swap, and Send, and Your Assets with the filter toggle" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
 
-### Account Status
+### Account status and assets
 
-The dashboard header shows colour-coded network status chips for your Spark, Arkade, Liquid, and RGB accounts; tapping a chip opens that account's settings. If a connected account stops responding (for example, a balance call keeps timing out), its chip turns amber with a **Not responding** state and the dashboard shows a dismissible banner with a **Retry** action.
-
-### Asset Filters
-
-The filters are collapsed behind a toggle next to **Your Assets**. Open it to focus on:
-
-- **Network**: All, On-chain, Lightning, Spark, Arkade, Liquid
-- **Asset**: All, BTC, RGB, Spark, Arkade, Liquid (L-BTC and issued assets such as USDt)
-
-Assets with the same ticker across backings are merged into one dashboard row. To hide individual assets, use **Manage asset list**.
+Check the active accounts and their networks under **Settings → Accounts**. Open an asset to see its balances by network. The wallet groups known assets such as USDT on RGB and Liquid. A matching ticker alone does not establish an asset’s identity.
 
 ### Actions
 
@@ -112,33 +66,12 @@ Assets with the same ticker across backings are merged into one dashboard row. T
 | **Swap** | Open the in-extension swap interface (also in the bottom navigation) |
 | **Send** | Paste any destination; the wallet detects its type and suggests a compatible account |
 
-## Lock and Unlock
+## Lock and unlock
 
-### Auto-Lock
+Use **Settings → Lock Wallet** to lock immediately. **Settings → Security → Auto-Lock Timer** controls the inactivity timeout, which defaults to 10 minutes.
 
-The KaleidoSwap Extension automatically locks after a period of inactivity. When locked, the extension requires your password (or passkey, if registered) before it decrypts the mnemonic in memory again.
-
-<img src="/assets/images/extension/13-lock-screen.png" alt="Welcome Back lock screen with Unlock with Passkey as the primary action and an Unlock with password fallback" style={{ maxWidth: "360px", width: "100%", height: "auto", display: "block", margin: "1.5rem auto" }} />
-
-### Unlocking
-
-When the extension is locked, you'll see the **Welcome Back** screen shown above.
-
-- **With passkey** - if you registered one, tap **Unlock with Passkey** and confirm with your device's biometrics or security key
-- **With password** - enter your password and select **Unlock**
-
-If you forget your password, KaleidoSwap cannot recover it - see [Troubleshooting](/extension/kaleidoswap-extension/troubleshooting) for recovery steps.
-
-### Manual Lock
-
-Use **Settings > Lock Wallet** to lock immediately.
-
-### Changing Lock Timeout
-
-Go to **Settings > Security** to adjust the auto-lock timeout (from 1 minute to 1 hour, or never). The Bitcoin unit display is an inline picker on the main Settings page.
+A passkey wallet requires the original passkey to unlock. A password wallet can unlock with its password or a registered login passkey. If you cannot unlock, [check your recovery options](/extension/kaleidoswap-extension/troubleshooting) before resetting.
 
 ---
 
-<Card title="Download the Extension" icon="download" href="https://github.com/kaleidoswap/web-extension/releases">
-  Get the latest open-source release on GitHub.
-</Card>
+<Install />

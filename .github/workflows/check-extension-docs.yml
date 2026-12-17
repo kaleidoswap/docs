@@ -1,0 +1,33 @@
+name: Check extension guides
+
+on:
+  pull_request:
+    paths:
+      - "mintlify-docs/**/extension/**"
+      - "mintlify-docs/**/whats-kaleidoswap/quickstart.mdx"
+      - "mintlify-docs/assets/images/extension/**"
+      - "mintlify-docs/snippets/extension-*"
+      - "mintlify-docs/snippets/feature-video.mdx"
+      - "mintlify-docs/assets/videos/*-guide*"
+      - "mintlify-docs/snippets/versions.mdx"
+      - "mintlify-docs/docs.json"
+      - "scripts/check-extension-docs.py"
+      - "scripts/check-cn-parity.py"
+      - ".github/workflows/check-extension-docs.yml"
+  schedule:
+    - cron: "19 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extension-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check both guides and the install links
+        run: python3 scripts/check-extension-docs.py
+      - name: Check the published Chrome Web Store release
+        if: github.event_name != 'pull_request'
+        run: python3 scripts/check-extension-docs.py --store

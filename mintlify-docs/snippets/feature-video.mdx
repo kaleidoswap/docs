@@ -42,11 +42,13 @@ export const FeatureVideo = ({ name, title, portrait = false, guided = false }) 
   const file = guided ? name + (mobile ? "-mobile" : "-desktop") : name;
   const cn = name.endsWith("-cn");
   const path = "/assets/videos/" + file;
+  const raw = "https://raw.githubusercontent.com/kaleidoswap/docs/main/mintlify-docs";
 
   return (
     <video
       key={file}
       ref={player}
+      crossOrigin={guided ? "anonymous" : undefined}
       autoPlay={!guided}
       muted={!guided || layout.muted}
       loop={!guided}
@@ -73,12 +75,12 @@ export const FeatureVideo = ({ name, title, portrait = false, guided = false }) 
       }}
     >
       <source src={"https://cdn.jsdelivr.net/gh/kaleidoswap/docs@main/mintlify-docs" + path + ".mp4"} type="video/mp4" />
-      {guided && <source src={"https://raw.githubusercontent.com/kaleidoswap/docs/main/mintlify-docs" + path + ".mp4"} type="video/mp4" />}
+      {guided && <source src={raw + path + ".mp4"} type="video/mp4" />}
       <source src={path + ".mp4"} type="video/mp4" />
       {guided && (
         <track
           kind="captions"
-          src={"/assets/videos/" + name + ".vtt"}
+          src={raw + "/assets/videos/" + name + ".vtt"}
           srcLang={cn ? "zh-Hans" : "en"}
           label={cn ? "简体中文" : "English"}
         />

@@ -34,7 +34,7 @@ const refund = await script.constructRefund({
   swapAuth: saved.response.swapAuth,     // required for a cooperative refund
   makerBaseUrl: saved.makerUrl,
   network: "signet",
-  bitcoinEsploraUrl: "https://esplora.signet.kaleidoswap.com",
+  bitcoinEsploraUrl: "https://esplora.mutinynet.kaleidoswap.com",
   feeSatPerVb: 2,
 });
 ```
@@ -57,7 +57,7 @@ network = sdk.Network.SIGNET
 lbtc = sdk.lbtc_chain_from_network(network)
 chain_client = sdk.ChainClient(sdk.ClientConfig(
     network=network,
-    bitcoin=sdk.ClientConnection.ESPLORA(sdk.EsploraBuilder(url="https://esplora.signet.kaleidoswap.com")),
+    bitcoin=sdk.ClientConnection.ESPLORA(sdk.EsploraBuilder(url="https://esplora.mutinynet.kaleidoswap.com")),
     liquid=sdk.ClientConnection.ESPLORA(sdk.EsploraBuilder(url="https://blockstream.info/liquidtestnet/api")),
 ))
 

@@ -19,8 +19,12 @@ Branch on `error`, a stable code. `details` is human-readable and only present o
     The pair's terms changed since you read the card. Fetch `GET /v2/swap/{type}/pairs` again, show the new terms, and create with the new `hash`.
   </Accordion>
 
-  <Accordion title="400 attribution_conflict">
-    The request carried both `X-Kaleido-Org-Key` and an `Authorization` API key. Send one.
+  <Accordion title="400 partner_key_conflict">
+    `Authorization`, `referral`, and `referralId` carried different partner keys. Send one key; the same key in several fields is fine.
+  </Accordion>
+
+  <Accordion title="400 extra_fees_unsupported">
+    The create asked for its own fee in `extraFees`. Your fee is the markup set on your partner key, so leave `extraFees` out.
   </Accordion>
 
   <Accordion title="400 missing_sighash">

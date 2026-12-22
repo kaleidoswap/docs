@@ -507,6 +507,28 @@
                   "$ref": "#/components/schemas/QuoteResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Kaleido-Attribution": {
+                "description": "`api_key` when the partner key was used, `none` otherwise.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "api_key",
+                    "none"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Two different partner keys in one request (`partner_key_conflict`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           },
           "422": {
@@ -539,7 +561,16 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {},
+          {
+            "PartnerAuth": []
+          },
+          {
+            "PartnerReferral": []
+          }
+        ]
       }
     },
     "/v2/swap/atomic/pairs": {
@@ -601,6 +632,28 @@
                   }
                 }
               }
+            },
+            "headers": {
+              "X-Kaleido-Attribution": {
+                "description": "`api_key` when the partner key was used, `none` otherwise.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "api_key",
+                    "none"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Two different partner keys in one request (`partner_key_conflict`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
             }
           },
           "503": {
@@ -614,7 +667,16 @@
             }
           }
         },
-        "description": "Rate cards for single-transaction BTC ↔ RGB asset swaps."
+        "description": "Rate cards for single-transaction BTC ↔ RGB asset swaps.",
+        "security": [
+          {},
+          {
+            "PartnerAuth": []
+          },
+          {
+            "PartnerReferral": []
+          }
+        ]
       }
     },
     "/v2/swap/atomic/quote": {
@@ -643,10 +705,32 @@
                   "$ref": "#/components/schemas/AtomicQuoteResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Kaleido-Attribution": {
+                "description": "`api_key` when the partner key was used, `none` otherwise.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "api_key",
+                    "none"
+                  ]
+                }
+              }
             }
           },
           "400": {
             "description": "Malformed request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Malformed partner key, or this maker requires a valid one.",
             "content": {
               "application/json": {
                 "schema": {
@@ -686,7 +770,16 @@
             }
           }
         },
-        "description": "Price an atomic swap and return the rgb-lib offer your wallet accepts. Check that the offer moves the same amounts and asset as the quote before your wallet signs it."
+        "description": "Price an atomic swap and return the rgb-lib offer your wallet accepts. Check that the offer moves the same amounts and asset as the quote before your wallet signs it.",
+        "security": [
+          {},
+          {
+            "PartnerAuth": []
+          },
+          {
+            "PartnerReferral": []
+          }
+        ]
       }
     },
     "/v2/swap/atomic/{id}": {
@@ -965,10 +1058,32 @@
                   "$ref": "#/components/schemas/ChainCreateResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Kaleido-Attribution": {
+                "description": "`api_key` when the partner key was used, `none` otherwise.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "api_key",
+                    "none"
+                  ]
+                }
+              }
             }
           },
           "400": {
             "description": "Malformed input or webhook URL.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Malformed partner key, or this maker requires a valid one.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1024,7 +1139,7 @@
             "PartnerAuth": []
           },
           {
-            "OrgKey": []
+            "PartnerReferral": []
           }
         ]
       }
@@ -1466,10 +1581,32 @@
                   "$ref": "#/components/schemas/PayThroughCreateResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Kaleido-Attribution": {
+                "description": "`api_key` when the partner key was used, `none` otherwise.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "api_key",
+                    "none"
+                  ]
+                }
+              }
             }
           },
           "400": {
             "description": "Malformed destination, amounts or Idempotency-Key, a Lightning destination, or a stale pairHash.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Malformed partner key, or this maker requires a valid one.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1525,7 +1662,7 @@
             "PartnerAuth": []
           },
           {
-            "OrgKey": []
+            "PartnerReferral": []
           }
         ]
       }
@@ -1684,10 +1821,32 @@
                   "$ref": "#/components/schemas/ReverseCreateResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Kaleido-Attribution": {
+                "description": "`api_key` when the partner key was used, `none` otherwise.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "api_key",
+                    "none"
+                  ]
+                }
+              }
             }
           },
           "400": {
             "description": "Malformed input or webhook URL.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Malformed partner key, or this maker requires a valid one.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1743,7 +1902,7 @@
             "PartnerAuth": []
           },
           {
-            "OrgKey": []
+            "PartnerReferral": []
           }
         ]
       }
@@ -2232,10 +2391,32 @@
                   "$ref": "#/components/schemas/SubmarineCreateResponse"
                 }
               }
+            },
+            "headers": {
+              "X-Kaleido-Attribution": {
+                "description": "`api_key` when the partner key was used, `none` otherwise.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "api_key",
+                    "none"
+                  ]
+                }
+              }
             }
           },
           "400": {
             "description": "Malformed input or webhook URL.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Malformed partner key, or this maker requires a valid one.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2291,7 +2472,7 @@
             "PartnerAuth": []
           },
           {
-            "OrgKey": []
+            "PartnerReferral": []
           }
         ]
       }
@@ -2910,10 +3091,22 @@
                   }
                 }
               }
+            },
+            "headers": {
+              "X-Kaleido-Attribution": {
+                "description": "`api_key` when the partner key was used, `none` otherwise.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "api_key",
+                    "none"
+                  ]
+                }
+              }
             }
           },
           "400": {
-            "description": "Unknown swap type.",
+            "description": "Unknown swap type, or two different partner keys in one request (`partner_key_conflict`).",
             "content": {
               "application/json": {
                 "schema": {
@@ -2933,7 +3126,16 @@
             }
           }
         },
-        "description": "The rate cards currently published for one swap type (`submarine`, `reverse`, or `chain`), as a map of `from → to → card`. A card carries the route's limits, fees, rate, and a `hash`. Pass that `hash` as `pairHash` when you create a swap to hold the maker to the terms you displayed."
+        "description": "The rate cards currently published for one swap type (`submarine`, `reverse`, or `chain`), as a map of `from → to → card`. A card carries the route's limits, fees, rate, and a `hash`. Pass that `hash` as `pairHash` when you create a swap to hold the maker to the terms you displayed.",
+        "security": [
+          {},
+          {
+            "PartnerAuth": []
+          },
+          {
+            "PartnerReferral": []
+          }
+        ]
       }
     },
     "/v2/version": {
@@ -3575,6 +3777,22 @@
             ],
             "description": "Taker's 33-byte compressed **claim** pubkey for the Liquid side. Required for an *atomic* pair (the taker is the claim party on the\nmaker's L-USDT HTLC); ignored for the plain-send pair."
           },
+          "extraFees": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "percentage": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "format": "double"
+              }
+            },
+            "description": "Boltz `extraFees`. A `percentage` above zero is refused with `400 extra_fees_unsupported`: a partner's fee is the markup set on its key. Zero or `null` is accepted and ignored."
+          },
           "from": {
             "type": [
               "string",
@@ -3608,6 +3826,13 @@
           "preimageHash": {
             "type": "string",
             "description": "The taker's BOLT11-style payment hash — `SHA256(preimage)`,\n32 bytes hex. Goes into the BTC lockup's claim leaf; the maker\nreveals the preimage at claim time."
+          },
+          "referralId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Boltz referral field. A `kld_` partner key here attributes the swap exactly like `Authorization: Bearer`. Any other value is ignored. It is read on creates only, so send the key in a header when you read prices."
           },
           "refundPublicKey": {
             "type": "string",
@@ -3743,6 +3968,22 @@
             "type": "string",
             "description": "Where the maker delivers: a Liquid address (confidential or explicit),\na Bitcoin address, or an Arkade address. The layer is inferred from\nthe address; it must belong to the maker's network."
           },
+          "extraFees": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "percentage": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "format": "double"
+              }
+            },
+            "description": "Boltz `extraFees`. A `percentage` above zero is refused with `400 extra_fees_unsupported`: a partner's fee is the markup set on its key. Zero or `null` is accepted and ignored."
+          },
           "invoiceAmount": {
             "type": [
               "integer",
@@ -3767,6 +4008,13 @@
             "format": "int64",
             "description": "What the destination must receive, in the destination asset's smallest\nunit. The maker inverts the rate card to find the invoice amount; the\ndelivered amount is the card's own net output for that input, so it\nis at least this value.",
             "minimum": 0
+          },
+          "referralId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Boltz referral field. A `kld_` partner key here attributes the swap exactly like `Authorization: Bearer`. Any other value is ignored. It is read on creates only, so send the key in a header when you read prices."
           },
           "webhook": {
             "oneOf": [
@@ -3823,6 +4071,22 @@
             ],
             "description": "The 33-byte compressed claim public key, hex — the key that claims\nthe maker's lockup. Optional only when `beneficiary` carries it."
           },
+          "extraFees": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "percentage": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "format": "double"
+              }
+            },
+            "description": "Boltz `extraFees`. A `percentage` above zero is refused with `400 extra_fees_unsupported`: a partner's fee is the markup set on its key. Zero or `null` is accepted and ignored."
+          },
           "from": {
             "type": [
               "string",
@@ -3857,6 +4121,13 @@
             ],
             "description": "The BOLT11 payment hash — `SHA256(preimage)`, 32 bytes hex. The hold\ninvoice is locked to this hash; whoever holds the preimage reveals it\non-chain when claiming the maker's lockup. Optional only when `beneficiary` carries it instead."
           },
+          "referralId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Boltz referral field. A `kld_` partner key here attributes the swap exactly like `Authorization: Bearer`. Any other value is ignored. It is read on creates only, so send the key in a header when you read prices."
+          },
           "to": {
             "type": [
               "string",
@@ -3890,6 +4161,22 @@
               "null"
             ],
             "description": "A `kaleidoswap:` beneficiary handoff carrying the invoice to pay, in\nplace of `invoice`. This is how a payer funds a swap that pays **someone else**: the\nrecipient's wallet emits one string and the payer's passes it\nthrough, rather than the payer knowing to pull an invoice out of it. The maker checks the request's network and expiry, and the swap is\natomic exactly as it always was — the lockup commits to the\nrecipient's payment hash, so the maker can only claim it by paying\nthem."
+          },
+          "extraFees": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "percentage": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "format": "double"
+              }
+            },
+            "description": "Boltz `extraFees`. A `percentage` above zero is refused with `400 extra_fees_unsupported`: a partner's fee is the markup set on its key. Zero or `null` is accepted and ignored."
           },
           "from": {
             "type": [
@@ -3950,6 +4237,13 @@
               "null"
             ],
             "description": "The taker's BOLT11 payment hash — `SHA256(preimage)`, 32 bytes hex. Optional: derived from `invoice` when absent (Boltz behaviour)."
+          },
+          "referralId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Boltz referral field. A `kld_` partner key here attributes the swap exactly like `Authorization: Bearer`. Any other value is ignored. It is read on creates only, so send the key in a header when you read prices."
           },
           "refundPublicKey": {
             "type": "string",
@@ -4388,7 +4682,12 @@
           "percentage": {
             "type": "number",
             "format": "double",
-            "description": "Service fee as a percentage (Boltz convention: `0.5` = 50 bps)."
+            "description": "Service fee as a percentage (Boltz convention: `0.5` = 50 bps), including the partner markup when the request carried a partner key with one."
+          },
+          "partnerPercentage": {
+            "type": "number",
+            "format": "double",
+            "description": "The partner markup's part of `percentage`. Omitted when zero."
           }
         }
       },
@@ -4515,6 +4814,12 @@
             "type": "integer",
             "format": "int64",
             "minimum": 0
+          },
+          "partner": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "The partner's markup, as on the quote's `fees.partner`. Omitted when zero."
           }
         }
       },
@@ -4594,14 +4899,20 @@
           "swap": {
             "type": "integer",
             "format": "int64",
-            "description": "Maker swap fee.",
+            "description": "Maker swap fee: the route's public service fee, with or without a partner key.",
             "minimum": 0
           },
           "total": {
             "type": "integer",
             "format": "int64",
-            "description": "`protocol + network + swap`.",
+            "description": "`protocol + network + swap + partner`.",
             "minimum": 0
+          },
+          "partner": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "The partner's markup, set on the partner key the request carried and paid to that partner. Omitted when zero."
           }
         }
       },
@@ -5195,7 +5506,7 @@
               "string",
               "null"
             ],
-            "description": "Boltz compatibility field. The maker currently has no referral\nattribution and returns JSON `null`."
+            "description": "Boltz compatibility field, always `null`. A partner key sent as the request's `referralId` attributes the swap, but is never echoed."
           },
           "rgb": {
             "oneOf": [
@@ -5601,19 +5912,19 @@
         "type": "http",
         "scheme": "bearer",
         "bearerFormat": "kld_test_… / kld_live_…",
-        "description": "Secret organization API key from the partner panel, for servers. Sent on swap creation as `Authorization: Bearer <key>` to attribute the swap to your organization. Optional; an invalid key is rejected. Never use it in client-side code."
-      },
-      "OrgKey": {
-        "type": "apiKey",
-        "in": "header",
-        "name": "X-Kaleido-Org-Key",
-        "description": "Public organization key (64 hex characters) for client-side attribution. A label, not a credential. Sent on swap creation only. Never combine with `PartnerAuth`."
+        "description": "Partner key from the partner panel, sent as `Authorization: Bearer <key>` on price reads and swap creation. It attributes the swap to your organization and applies your markup. It is a public identifier, safe in client code. Optional: with an unknown, revoked, or wrong-environment key the swap is created unattributed, and `X-Kaleido-Attribution` answers `none`. A maker can require a valid key to create swaps, and then answers `401`."
       },
       "SwapAuth": {
         "type": "apiKey",
         "in": "header",
         "name": "X-Swap-Auth",
         "description": "Per-swap credential returned as `swapAuth` when the swap is created. Required on the routes that decide a live swap's outcome (re-quotes, cooperative refunds), so knowing the swap ID is not enough."
+      },
+      "PartnerReferral": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "referral",
+        "description": "The same partner key in the Boltz `referral` header, for clients built for the Boltz API. Only a value starting with `kld_` is read as a key. Two different keys in one request are refused with `400 partner_key_conflict`."
       }
     }
   }

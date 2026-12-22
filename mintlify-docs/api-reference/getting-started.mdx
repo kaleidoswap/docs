@@ -16,15 +16,14 @@ curl https://maker.signet.kaleidoswap.com/v2/swap/reverse/pairs
 
 ## Authentication
 
-Most routes need no authentication. Three credentials exist, each for one purpose:
+Most routes need no authentication. Two credentials exist, each for one purpose:
 
 | Credential | Header | Sent on | What it does |
 |---|---|---|---|
-| Organization key | `X-Kaleido-Org-Key: <64 hex>` | Swap creation | Attributes the swap to your organization. A public label, safe in client code |
-| Organization API key | `Authorization: Bearer kld_test_…` | Swap creation | Attributes the swap, and gives your organization its own rate limits and partner-only access. **Servers only** |
+| Partner key | `Authorization: Bearer kld_test_…` | Price reads and swap creation | Attributes the swap to your organization and applies your markup. A public identifier, safe in client code |
 | Swap credential | `X-Swap-Auth: <swapAuth>` | Re-quote acceptance, rate decisions, cooperative refunds | Proves you are the party who created this swap |
 
-Send an organization key or an API key, never both: the maker rejects the request with `400 attribution_conflict`. Without either, swaps are created unattributed.
+Without a partner key, swaps are created unattributed. The `X-Kaleido-Attribution` response header says whether your key was used: `api_key` or `none`. Clients built for the Boltz API can send the same key in the `referral` header or, on creates, in `referralId`. See [Attribute swaps to your organization](/sdk/partner-attribution).
 
 Every swap creation returns a `swapAuth`, **issued once**. Store it with the swap. It authorizes the routes that decide a live swap's outcome, so knowing the swap ID is not enough. If it is lost, recover it with a signed proof of key ownership: `POST /v2/swap/{id}/auth/challenge`, then `POST /v2/swap/{id}/auth/recover`.
 

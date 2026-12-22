@@ -13,7 +13,7 @@ Submarine, reverse, and chain swaps follow the Boltz `/v2` protocol. Both legs o
     `GET /v2/swap/{type}/pairs` returns `from → to → card`. Check the amount against the card's `limits` and keep its `hash`.
   </Step>
   <Step title="Create">
-    `POST /v2/swap/{submarine,reverse,chain}` with your public key(s) and `pairHash`. Send your organization key or API key here if you have one. Store the full response, including `swapAuth`.
+    `POST /v2/swap/{submarine,reverse,chain}` with your public key(s) and `pairHash`. Send your partner key here if you have one, and also when you read the pair card, so that `pairHash` matches. Store the full response, including `swapAuth`.
   </Step>
   <Step title="Verify before funding">
     Rebuild the swap tree from your own key, the maker's `refundPublicKey` or `claimPublicKey`, the preimage hash, and `timeoutBlockHeight`. Derive the Taproot address and compare it with the response. For reverse swaps, decode the invoice and check that its payment hash is your preimage hash. **Do not fund a swap that fails any check.**

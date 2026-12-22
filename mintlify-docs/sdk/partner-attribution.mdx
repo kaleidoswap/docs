@@ -95,3 +95,27 @@ A key the maker does not recognise (unknown, revoked, or for the other environme
 - The maker URL must be `https` unless it is a loopback address, and may not carry userinfo.
 - Redirects are declined, in the browser as on a server.
 - A value that cannot be a key is rejected locally.
+
+## Send the key without the SDK
+
+A client that calls the API directly sends `Authorization: Bearer kld_…` when it reads the pair cards and when it creates a swap. A client built for the Boltz API can use the referral fields it already has instead:
+
+| Field | Where it is read |
+|---|---|
+| `Authorization: Bearer kld_…` header | Pair cards and creates |
+| `referral: kld_…` header | Pair cards and creates |
+| `"referralId": "kld_…"` in the body | Creates only |
+
+- `referralId` does not reach the pair cards. Read them with one of the headers, so the amounts and the `pairHash` include your partner fee.
+- Only a value that starts with `kld_` is read as a partner key. Any other referral value is ignored.
+- The same key in more than one field counts once. Two different keys are refused with `400 partner_key_conflict`.
+- A create that asks for its own fee with `extraFees` is refused with `400 extra_fees_unsupported`.
+
+To check a key without creating a swap, read a pair card and look at the attribution header:
+
+```bash
+curl -s -o /dev/null -D - \
+  'https://maker.signet.kaleidoswap.com/v2/swap/reverse' \
+  -H 'Authorization: Bearer kld_test_…' \
+  | grep -i x-kaleido-attribution
+```

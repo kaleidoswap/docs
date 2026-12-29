@@ -83,7 +83,7 @@ The browser package cannot run on a device because Hermes has no WebAssembly. `k
   ```
 
 - With Expo, use `expo prebuild` and a development build.
-- The Arkade venue is a separate entry, `kaleidoswap-react-native/arkade`. It re-exports the venue from the deprecated `@kaleidorg/swap-sdk` package, so install `@kaleidorg/swap-sdk`, `@arkade-os/sdk`, and `@arkade-os/swap` alongside, in the versions its peer dependencies name. Metro must resolve package `exports` (the default from React Native 0.79).
+- The Arkade venue is a separate entry, `kaleidoswap-react-native/arkade`. It re-exports the venue from the `kaleidoswap` package, so install `kaleidoswap`, `@arkade-os/sdk`, and `@arkade-os/swap` alongside, in the versions its peer dependencies name. Metro must resolve package `exports` (the default from React Native 0.79).
 
 Phones sleep and swaps have deadlines. Read [Common mistakes](/sdk/common-mistakes#trusting-a-socket-on-mobile) before you ship.
 

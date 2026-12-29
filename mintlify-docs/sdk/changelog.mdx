@@ -6,6 +6,47 @@ description: "Swap SDK release history with new features and breaking changes fo
 
 All four packages (Rust, Python, TypeScript, React Native) share one version number. Each entry lists breaking changes first. The full history, including fixes, is in the repository's [CHANGELOG.md](https://github.com/kaleidoswap/swap-sdk/blob/trunk/CHANGELOG.md).
 
+## 0.20.0 (2026-12-29)
+
+### Breaking changes
+
+- **`pairHash` needs a card the same client has read.** Before you create a swap with a `pairHash` (`pair_hash`), read the submarine, reverse, or chain pairs with that client instance. The create calls no longer fetch the card, and return an error when the client has not read it. If one server process quotes and another creates, read the pairs again before the create call. Creating without a `pairHash` is unchanged.
+- **TypeScript: `finalizeClaim` on a prepared Liquid claim returns a promise.** Add `await`. In Rust, `finalize_claim` is `async`. In Python and React Native the call stays synchronous and now blocks on a network read.
+- **Maker URLs must use HTTPS**, except on a loopback host. Constructors return an error for an invalid URL.
+- **Custom stores implement `create(record)`**, which stores a record only when its id is absent. See [The swap store](/sdk/keys-and-recovery#the-swap-store).
+- **Recovery proofs use a new format** bound to the maker's API URL. `recoverSwapAuth` and restore need a maker that accepts it.
+- **Esplora URLs that redirect are refused.** Use the final address.
+- **`SwapRestoreType` gains `"unknown"`**, so a swap type this version does not know no longer fails the whole restore.
+- **Rust:** `PreparedLiquidSpend::new` builds refunds only; prepare a claim with `SwapScript::prepare_liquid_claim`. `SwapFlows::sign_claim` takes a `ClaimAttempt`, and `SwapFlows` requires `lockup_outputs`.
+
+### Added
+
+- `validateSubmarineRefundTimeout` / `validate_submarine_refund_timeout`: check the refund timeout before you fund a submarine lockup with the low-level API. `KaleidoSwap` already runs it.
+- Submarine pair cards carry `hopPartnerPercentage` when the maker publishes a separate partner rate for a swap that pays another swap's invoice.
+
+### Changed
+
+- `KaleidoSwap` decides that a submarine swap is settled or refunded from the chain, not from the maker's status alone, and refunds an unspent lockup after its timeout even when the maker does not answer.
+- `KaleidoSwap` raises the fee of an unconfirmed Bitcoin claim when fees rise, and signs a claim or refund again when the mempool dropped it.
+- Maker requests time out after 60 seconds unless you set a deadline.
+- The React Native `./arkade` entry re-exports `kaleidoswap/arkade`. Install `kaleidoswap` instead of the deprecated `@kaleidorg/swap-sdk`.
+
+## 0.19.0 (2026-12-18)
+
+### Added
+
+- **L-USDT claims without L-BTC.** Set `claimFeeOutput` on a reverse or chain create, and the maker's L-USDT lockup can also carry the L-BTC that pays the claim fee. When the response has `claimFeeOutput`, claim with `constructLiquidFeeOutputClaim`.
+- **Chain swaps between L-BTC and L-USDT**, both ways.
+- **Receive an exact amount.** `onchainAmount` on a reverse create fixes what you receive instead of what you pay. It requires a `pairHash`.
+- `postQuote` / `post_quote`: price a swap with either side fixed.
+- **TypeScript: swaps in one call.** `kaleido.swap({ from, to, fromAmount, destination })` quotes and starts. `Swap` gains `deposit`, `status`, `updates()`, and `completed()`.
+
+### Changed
+
+- The default Bitcoin Esplora for `signet` is `https://esplora.mutinynet.kaleidoswap.com`.
+- `kaleidoswap/arkade` needs `@arkade-os/sdk` below 0.5.22 and `@arkade-os/swap` below 0.1.24.
+- In Python, `CreateReverseRequest.invoice_amount` is optional: set it or `onchain_amount`.
+
 ## 0.18.0 (2026-12-02)
 
 ### Breaking changes

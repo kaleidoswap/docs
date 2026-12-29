@@ -79,7 +79,7 @@ A chain swap uses two keys: a refund key for your lockup and a claim key for the
     // Your Liquid wallet funds the fee with L-BTC, blinds, and signs its own input.
     const funded = await myLiquidWallet.fundAndSign(prepared.template());
 
-    const claim = prepared.finalizeClaim(funded, claimKey.secretKey, preimage.preimage);
+    const claim = await prepared.finalizeClaim(funded, claimKey.secretKey, preimage.preimage);
     // Save claim.hex() first, then:
     await claim.broadcast(network, undefined, liquidEsploraUrl);
     ```

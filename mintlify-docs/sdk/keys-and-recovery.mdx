@@ -52,6 +52,7 @@ The [`KaleidoSwap` API](/sdk/kaleidoswap) derives keys through a **signer** and 
 | Method | Contract |
 |---|---|
 | `get(id)`, `list()` | Return records exactly as they were stored |
+| `create(record)` | Stores the record only when its id is absent, atomically, and returns whether it did |
 | `put(record)` | Does not resolve until the record is durably stored |
 | `nextIndex()` | Persists the advanced counter before it resolves, is atomic across callers, and never goes backwards |
 

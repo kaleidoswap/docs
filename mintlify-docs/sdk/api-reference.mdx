@@ -35,7 +35,7 @@ Quote, start, and resume swaps, with claims and refunds done by the SDK. [The Ka
 |---|---|---|
 | `FileStore(dir)` (Node only) | `FileStore(dir)` | One JSON file per swap |
 | `MemoryStore()` | `MemoryStore()` | Nothing persisted: tests only |
-| `SwapStore` | `SwapStore` | The interface for a store of your own: `get`, `put`, `list`, `nextIndex` |
+| `SwapStore` | `SwapStore` | The interface for a store of your own: `get`, `create`, `put`, `list`, `nextIndex` |
 | `mnemonicSigner(mnemonic, network, passphrase?)` | `MnemonicSigner(mnemonic, passphrase, network)` | Signer for a swap mnemonic |
 | `SwapSigner` | `SwapSigner` | The interface for a signer of your own: `publicKey`, `derivePreimage`, `signSchnorr`, `musigNonce`, `musigPartialSign` (snake_case in Python). It is never asked for a secret key |
 | `isQuote(answer)` | `answer.quote` / `answer.refusal` | Tell a quote from a refusal |

@@ -51,10 +51,6 @@ Branch on `error`, a stable code. `details` is human-readable and only present o
     The maker has stopped taking new swaps. Swaps already in flight still settle. `GET /v2/info` shows the halt and its reason.
   </Accordion>
 
-  <Accordion title="503 pay_through_disabled">
-    This maker has not enabled pay-through.
-  </Accordion>
-
   <Accordion title="503 on other routes">
     A dependency the route needs is unavailable, such as the node or a chain backend. Retry with backoff.
   </Accordion>

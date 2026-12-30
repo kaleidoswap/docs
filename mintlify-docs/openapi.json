@@ -3,7 +3,7 @@
   "info": {
     "title": "KaleidoSwap Maker API",
     "version": "v2",
-    "description": "Public HTTP API of the KaleidoSwap maker. Wire-compatible with the Boltz `/v2` protocol for submarine, reverse, and chain swaps, with KaleidoSwap additions (RGB, atomic swaps, pay-through, LSPS1, swap credentials). Integrate through the Swap SDK where possible: it verifies every swap the maker proposes.",
+    "description": "Public HTTP API of the KaleidoSwap maker. Wire-compatible with the Boltz `/v2` protocol for submarine, reverse, and chain swaps, with KaleidoSwap additions (RGB, atomic swaps, LSPS1, swap credentials). Integrate through the Swap SDK where possible: it verifies every swap the maker proposes.",
     "contact": {
       "name": "KaleidoSwap",
       "url": "https://kaleidoswap.com"
@@ -47,10 +47,6 @@
     {
       "name": "Atomic RGB swaps",
       "description": "BTC ↔ RGB asset swaps in a single transaction."
-    },
-    {
-      "name": "Pay-through",
-      "description": "Lightning payment → on-chain payout to any address."
     },
     {
       "name": "Lightning channels (LSPS1)",
@@ -1540,133 +1536,6 @@
         "description": "Both lockup transactions of a chain swap: yours and the maker's."
       }
     },
-    "/v2/swap/pay": {
-      "post": {
-        "tags": [
-          "Pay-through"
-        ],
-        "summary": "Create a pay-through order",
-        "description": "Pay an address on another layer from Lightning. The maker returns a hold invoice; once it is paid, the maker sends the payout to `destination` and then settles the hold. Track it with `GET /v2/swap/{id}`. **The payout leg is controlled by the maker, not locked.** Send an `Idempotency-Key` to make retries safe; check `/v2/version` for `pay_through_idempotency_v1` first. Returns `503 pay_through_disabled` when the maker has not enabled it.",
-        "operationId": "create_pay_through",
-        "parameters": [
-          {
-            "name": "Idempotency-Key",
-            "in": "header",
-            "description": "Optional secret, caller-generated key (random UUIDv4 or 32-byte hexadecimal value). Reuse the same key and request to recover the original creation response.",
-            "required": false,
-            "schema": {
-              "type": [
-                "string",
-                "null"
-              ]
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreatePayThroughRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "201": {
-            "description": "Swap created; hold invoice minted.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PayThroughCreateResponse"
-                }
-              }
-            },
-            "headers": {
-              "X-Kaleido-Attribution": {
-                "description": "`api_key` when the partner key was used, `none` otherwise.",
-                "schema": {
-                  "type": "string",
-                  "enum": [
-                    "api_key",
-                    "none"
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Malformed destination, amounts or Idempotency-Key, a Lightning destination, or a stale pairHash.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Malformed partner key, or this maker requires a valid one.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Idempotency input/attribution mismatch, original creation in flight/uncertain, or original invoice no longer payable.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "No route to that layer, quote/inventory failure, or amount outside the card's limits.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Over the caller-rate or rolling notional budget; carries Retry-After.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Pay-through disabled, signing key / database / node / chain provider unavailable, or no usable BTC fee rate for a Bitcoin L1 payout.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {},
-          {
-            "PartnerAuth": []
-          },
-          {
-            "PartnerReferral": []
-          }
-        ]
-      }
-    },
     "/v2/swap/restore": {
       "post": {
         "tags": [
@@ -2324,17 +2193,6 @@
                         "type": "string",
                         "description": "Customer-funding status, independent from the swap lifecycle."
                       },
-                      "payout": {
-                        "oneOf": [
-                          {
-                            "$ref": "#/components/schemas/PayoutStatus",
-                            "description": "Present on pay-through swaps only."
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
                       "status": {
                         "type": "string"
                       },
@@ -2436,7 +2294,7 @@
             }
           },
           "422": {
-            "description": "Quoting/inventory/derivation failure, an invoice the maker cannot pay under its payout CLTV cap (`invoice_cltv_too_large`), or an invoice of this maker that cannot be paid in-process (`internal_hop_unsupported`, `internal_hop_refused`).",
+            "description": "Quoting/inventory/derivation failure, an invoice the maker cannot pay under its payout CLTV cap (`invoice_cltv_too_large`), or an invoice of this maker that cannot be paid in-process (`internal_hop_unsupported`).",
             "content": {
               "application/json": {
                 "schema": {
@@ -3157,7 +3015,7 @@
             }
           }
         },
-        "description": "The maker's version, build commit, and `capabilities`. Clients read `capabilities` to detect optional features, for example `pay_through_idempotency_v1`."
+        "description": "The maker's version, build commit, and `capabilities`. Clients read `capabilities` to detect optional features."
       }
     },
     "/v2/ws": {
@@ -3950,85 +3808,6 @@
           }
         }
       },
-      "CreatePayThroughRequest": {
-        "type": "object",
-        "description": "Body of `POST /v2/swap/pay`.",
-        "required": [
-          "destination"
-        ],
-        "properties": {
-          "asset": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Destination asset, when the layer carries more than one (Liquid:\n`L-BTC` or `L-USDT`). Optional: with several routes to the layer the\nmaker delivers the one that does **not** convert the payer's bitcoin,\nso naming an asset is how a payer asks for a conversion rather than\nsomething they have to know to say."
-          },
-          "destination": {
-            "type": "string",
-            "description": "Where the maker delivers: a Liquid address (confidential or explicit),\na Bitcoin address, or an Arkade address. The layer is inferred from\nthe address; it must belong to the maker's network."
-          },
-          "extraFees": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "properties": {
-              "percentage": {
-                "type": [
-                  "number",
-                  "null"
-                ],
-                "format": "double"
-              }
-            },
-            "description": "Boltz `extraFees`. A `percentage` above zero is refused with `400 extra_fees_unsupported`: a partner's fee is the markup set on its key. Zero or `null` is accepted and ignored."
-          },
-          "invoiceAmount": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "format": "int64",
-            "description": "Sats the payer sends over Lightning (the hold invoice's amount). Exactly one of `invoiceAmount` / `payoutAmount` is required.",
-            "minimum": 0
-          },
-          "pairHash": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Optional `pairHash` rate-lock against the reverse rate card the payer\nquoted from; a mismatch is `400 pair_hash_mismatch`."
-          },
-          "payoutAmount": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "format": "int64",
-            "description": "What the destination must receive, in the destination asset's smallest\nunit. The maker inverts the rate card to find the invoice amount; the\ndelivered amount is the card's own net output for that input, so it\nis at least this value.",
-            "minimum": 0
-          },
-          "referralId": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Boltz referral field. A `kld_` partner key here attributes the swap exactly like `Authorization: Bearer`. Any other value is ignored. It is read on creates only, so send the key in a header when you read prices."
-          },
-          "webhook": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/WebhookConfig",
-                "description": "Optional HTTPS callback for status changes (Boltz `webhook` shape)."
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        }
-      },
       "CreateReverseRequest": {
         "type": "object",
         "description": "Body of `POST /v2/swap/reverse` — Boltz-shaped, camelCase.",
@@ -4717,140 +4496,6 @@
             "format": "int64",
             "description": "Smallest swap amount accepted, in the input asset's smallest unit\n(an RGB asset's contract units).",
             "minimum": 0
-          }
-        }
-      },
-      "PayThroughCreateResponse": {
-        "type": "object",
-        "description": "`POST /v2/swap/pay` response — a pay-through swap.",
-        "required": [
-          "id",
-          "swapAuth",
-          "invoice",
-          "paymentHash",
-          "destination",
-          "destinationLayer",
-          "payoutAsset",
-          "pairId",
-          "invoiceAmount",
-          "payoutAmount",
-          "fees",
-          "expiresAt"
-        ],
-        "properties": {
-          "destination": {
-            "type": "string",
-            "description": "The destination, as accepted."
-          },
-          "destinationLayer": {
-            "type": "string",
-            "description": "Destination layer: `BTC_L1`, `BTC_LIQUID`, `LIQUID_LIQUID` or\n`BTC_ARKADE`."
-          },
-          "expiresAt": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Unix timestamp after which the unpaid hold invoice expires."
-          },
-          "fees": {
-            "$ref": "#/components/schemas/PayThroughFees"
-          },
-          "id": {
-            "type": "string"
-          },
-          "invoice": {
-            "type": "string",
-            "description": "BOLT11 hold invoice the payer pays."
-          },
-          "invoiceAmount": {
-            "type": "integer",
-            "format": "int64",
-            "description": "Sats the payer sends on Lightning.",
-            "minimum": 0
-          },
-          "pairId": {
-            "type": "string",
-            "description": "The reverse pair the swap was priced on."
-          },
-          "paymentHash": {
-            "type": "string",
-            "description": "The hold invoice's payment hash (hex). Maker-generated: the maker\nsettles the hold with the matching preimage after the payout is out."
-          },
-          "payoutAmount": {
-            "type": "integer",
-            "format": "int64",
-            "description": "What the destination receives, in its asset's smallest unit.",
-            "minimum": 0
-          },
-          "payoutAsset": {
-            "type": "string",
-            "description": "Destination asset ticker (`BTC`, `L-BTC`, `L-USDT`)."
-          },
-          "swapAuth": {
-            "type": "string",
-            "description": "Per-swap taker credential, 32 bytes hex — see\n`swapAuth`."
-          }
-        }
-      },
-      "PayThroughFees": {
-        "type": "object",
-        "description": "The fee snapshot a pay-through was priced at, in the destination asset's\nsmallest unit.",
-        "required": [
-          "protocol",
-          "network",
-          "swap"
-        ],
-        "properties": {
-          "network": {
-            "type": "integer",
-            "format": "int64",
-            "minimum": 0
-          },
-          "protocol": {
-            "type": "integer",
-            "format": "int64",
-            "minimum": 0
-          },
-          "swap": {
-            "type": "integer",
-            "format": "int64",
-            "minimum": 0
-          },
-          "partner": {
-            "type": "integer",
-            "format": "int64",
-            "minimum": 0,
-            "description": "The partner's markup, as on the quote's `fees.partner`. Omitted when zero."
-          }
-        }
-      },
-      "PayoutStatus": {
-        "type": "object",
-        "description": "The maker's leg of a pay-through swap, on `GET /v2/swap/{id}`.",
-        "required": [
-          "mode",
-          "destination"
-        ],
-        "properties": {
-          "destination": {
-            "type": "string"
-          },
-          "layer": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Destination layer, as in `destinationLayer`."
-          },
-          "mode": {
-            "type": "string",
-            "description": "Always `direct` today."
-          },
-          "reference": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Destination-layer txid of the payout once broadcast, in display order."
           }
         }
       },
@@ -5723,17 +5368,6 @@
           "paymentStatus": {
             "type": "string",
             "description": "Customer-funding status, independent from the swap lifecycle."
-          },
-          "payout": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/PayoutStatus",
-                "description": "Present on pay-through swaps only."
-              },
-              {
-                "type": "null"
-              }
-            ]
           },
           "status": {
             "type": "string"

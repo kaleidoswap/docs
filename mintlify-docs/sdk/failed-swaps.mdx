@@ -16,7 +16,7 @@ What your app does depends on the route and on whether you use the [`KaleidoSwap
 | On-chain → Lightning (submarine), funded | You take your lockup back. The phase goes `refundable`, `refunding`, `refunded` | Nothing with `KaleidoSwap`. With the engine, [build the refund](/sdk/claims-and-refunds) |
 | On-chain → Lightning (submarine), never funded | Nothing is locked. The phase is `failed` | Start a new swap |
 | Chain → chain | You take your lockup back | Engine only: [build the refund](/sdk/chain-swaps) |
-| L-USDT, USDT-RGB, Arkade, pay-through | Refunds follow each guide | Engine only. See [other routes](#other-routes) |
+| L-USDT, USDT-RGB, Arkade | Refunds follow each guide | Engine only. See [other routes](#other-routes) |
 
 A reverse swap never becomes `refundable`: there is no lockup of yours to recover, whatever status the maker reports.
 
@@ -108,6 +108,5 @@ If you lost the store, restore the swap from your mnemonic and refund through th
 | L-USDT submarine | A caller-funded PSET, because the Liquid fee is paid in L-BTC. See [Pay Lightning from on-chain](/sdk/submarine-swaps#paying-from-other-assets) |
 | USDT-RGB | See [Swap BTC and USDT on RGB](/sdk/rgb-swaps) |
 | Arkade | Through the Arkade venue. See [Lightning to and from Arkade](/sdk/arkade) |
-| Pay-through | The hold is released if the maker never pays out. See [Pay an address from Lightning](/sdk/pay-through) |
 
 The engine's `canRefund` and `refundSubmarineSwap` decide whether a refund is possible now, and build it. See [Claims and refunds](/sdk/claims-and-refunds#stateless-reconciliation-helpers-typescript).

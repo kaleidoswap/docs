@@ -64,7 +64,6 @@ The same key goes elsewhere as an option:
 | Where | Option |
 |---|---|
 | [The `KaleidoSwap` API](/sdk/kaleidoswap) | `apiKey` (`api_key` in Python, React Native, and Rust) |
-| [`PayThroughClient`](/sdk/pay-through) | `apiKey` |
 | `kaleidoswapHttpTransport` for the [Arkade venue](/sdk/arkade) | `{ apiKey }` as its second argument |
 
 ## The partner fee
@@ -75,7 +74,6 @@ The client sends the key on every request to the maker, the pair cards included,
 |---|---|
 | Pair cards | `fees.partnerPercentage` (`partner_percentage` in Python and Rust), your part of `percentage`; absent without a key |
 | `KaleidoSwap` quotes | `fees.partner`, next to `fees.maker` and `fees.miner`; `fromAmount − toAmount = maker + partner + miner` |
-| Pay-through creates | `fees.partner`, next to `fees.swap`; `0` without a partner fee |
 
 ## What the maker answered
 
@@ -83,11 +81,10 @@ A key the maker does not recognise (unknown, revoked, or for the other environme
 
 | Client | Where |
 |---|---|
-| TypeScript `SwapClient`, `KaleidoSwap`, `PayThroughClient` | `lastAttribution` |
+| TypeScript `SwapClient`, `KaleidoSwap` | `lastAttribution` |
 | Python, React Native, and Rust clients and `KaleidoSwap` | `last_attribution()` |
-| A pay-through create | `attribution` on the result |
 
-`"api_key"` means the maker priced or stored the request for your organization. The last-attribution getters describe the latest response the client saw, shared by concurrent calls; for one pay-through create, read `attribution` on its result. In a browser on another origin, the maker's edge must expose the header for it to be readable.
+`"api_key"` means the maker priced or stored the request for your organization. The last-attribution getters describe the latest response the client saw, shared by concurrent calls. In a browser on another origin, the maker's edge must expose the header for it to be readable.
 
 ## How the key travels
 

@@ -1,12 +1,12 @@
 ---
 title: "Maker API"
 sidebarTitle: "Overview"
-description: "The KaleidoSwap maker's public HTTP API: Boltz-compatible submarine, reverse, and chain swaps, plus RGB, atomic swaps, pay-through, and Lightning channel orders"
+description: "The KaleidoSwap maker's public HTTP API: Boltz-compatible submarine, reverse, and chain swaps, plus RGB, atomic swaps, and Lightning channel orders"
 ---
 
-The KaleidoSwap maker is the counterparty for every swap. Its public API is **wire-compatible with the Boltz `/v2` protocol** for submarine, reverse, and chain swaps, and adds routes for RGB assets, single-transaction atomic swaps, pay-through, swap credentials, and Lightning channel orders.
+The KaleidoSwap maker is the counterparty for every swap. Its public API is **wire-compatible with the Boltz `/v2` protocol** for submarine, reverse, and chain swaps, and adds routes for RGB assets, single-transaction atomic swaps, swap credentials, and Lightning channel orders.
 
-![KaleidoSwap Maker /v2 API route overview: Submarine, Reverse, Chain, and Atomic RGB / Pay-Through / LSPS1 across Bitcoin, Lightning, Liquid, RGB, and Arkade](/assets/images/overview/maker-api-routes.webp)
+![KaleidoSwap Maker /v2 API route overview: Submarine, Reverse, Chain, and Atomic RGB / LSPS1 across Bitcoin, Lightning, Liquid, RGB, and Arkade](/assets/images/overview/maker-api-routes.webp)
 
 <Warning>
 **Use the [Swap SDK](/sdk/introduction) instead of calling this API directly.** Every swap the maker creates must be checked against your own keys before you fund it, and every claim and refund is a transaction you build and sign. The SDK does both. Call the API directly only if you are building your own client, and read [Swap flow](/api-reference/swap-protocol) first.
@@ -33,7 +33,6 @@ All routes live under `/v2`, for example `GET https://maker.signet.kaleidoswap.c
 | [Swap status](/api-reference/swap-status/get-swap-status) | Status over HTTP and a WebSocket stream |
 | [Recovery](/api-reference/recovery/restore-swaps) | Restore swaps from an xpub, recover swap credentials |
 | [Atomic RGB swaps](/api-reference/atomic-rgb-swaps/get-an-atomic-quote) | BTC ↔ RGB asset swaps in one transaction |
-| [Pay-through](/api-reference/pay-through/create-a-pay-through-order) | A Lightning payment turned into an on-chain payout to any address |
 | [Lightning channels (LSPS1)](/api-reference/lightning-channels-lsps1/get-channel-options) | Buy an inbound channel from the maker |
 | [Chain data](/api-reference/chain-data/get-fee-estimates) | The maker's view of chain tips and fees |
 

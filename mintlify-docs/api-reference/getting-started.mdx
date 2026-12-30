@@ -1,7 +1,7 @@
 ---
 title: "API Conventions"
 sidebarTitle: "Conventions"
-description: "How to call the KaleidoSwap maker API: base URL, authentication with partner keys and per-swap credentials, amount units, error format, rate limits, and idempotency"
+description: "How to call the KaleidoSwap maker API: base URL, authentication with partner keys and per-swap credentials, amount units, error format, and rate limits"
 ---
 
 ## Requests
@@ -48,7 +48,7 @@ Errors use the Boltz envelope:
 | `400` | Malformed request, or a rule violated (`pair_hash_mismatch`, `missing_sighash`, …) |
 | `401` | Missing or wrong credential (`invalid_swap_auth`) |
 | `404` | Unknown swap, order, or invoice |
-| `409` | Conflict: a duplicate swap for the same preimage hash, an idempotency mismatch, or a stale re-quote |
+| `409` | Conflict: a duplicate swap for the same preimage hash, or a stale re-quote |
 | `422` | The request is valid but the swap's state does not allow it |
 | `429` | Rate limited. Retry after the `Retry-After` header |
 | `503` | A dependency is unavailable, or trading is halted (`trading_halted`) |
@@ -56,10 +56,6 @@ Errors use the Boltz envelope:
 ## Rate limits
 
 Quote and swap-creation routes are rate limited per caller, and swap creation also has a rolling notional budget. A `429` carries `Retry-After`. Organizations using an API key get their own budget.
-
-## Idempotency
-
-`POST /v2/swap/pay` accepts an `Idempotency-Key` header (a random UUIDv4). Retrying with the same key and request returns the original response. Check that `GET /v2/version` lists `pay_through_idempotency_v1` before relying on it.
 
 ## Trading halts
 

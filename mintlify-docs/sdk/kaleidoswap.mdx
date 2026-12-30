@@ -21,7 +21,7 @@ The only step that stays yours is the payment: paying the invoice or funding the
 | `lightning:BTC` | `bitcoin:BTC` or `liquid:BTC` | `{ pay: sats }` or `{ receive: sats }` |
 | `bitcoin:BTC` or `liquid:BTC` | `lightning:BTC` | `{ invoice: bolt11 }`, the invoice the maker pays |
 
-Chain swaps, L-USDT, USDT-RGB, Arkade, and pay-through are not served by this API yet. A quote for one of them comes back as a `pair_unavailable` refusal. Use the [swap engine](#the-swap-engine) and the guide for that route.
+Chain swaps, L-USDT, USDT-RGB, and Arkade are not served by this API yet. A quote for one of them comes back as a `pair_unavailable` refusal. Use the [swap engine](#the-swap-engine) and the guide for that route.
 
 ## Set up
 
@@ -222,6 +222,5 @@ Failures are a `SwapError` with a `code`. Narrow it with `isSwapError` (`sdk.Err
 | Chain to chain, such as BTC → L-USDT | [Move funds between chains](/sdk/chain-swaps) |
 | L-USDT and USDT-RGB against Lightning | [Pay Lightning from on-chain](/sdk/submarine-swaps#paying-from-other-assets), [Receive on-chain from Lightning](/sdk/reverse-swaps#receiving-other-assets), [Swap BTC and USDT on RGB](/sdk/rgb-swaps) |
 | Arkade | [Lightning to and from Arkade](/sdk/arkade) |
-| Pay-through | [Pay an address from Lightning](/sdk/pay-through) |
 
 Do not drive the same swap from both. A swap started with `KaleidoSwap` is claimed and refunded by `KaleidoSwap`.

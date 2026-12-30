@@ -1,7 +1,7 @@
 ---
 title: "Swap SDK Client Reference"
 sidebarTitle: "Client Reference"
-description: "Reference for the Swap SDK surface in TypeScript and Python: KaleidoSwap, SwapClient, SwapScript, SwapMasterKey, SwapWsApi, AtomicSwaps, IntentsCorridor, PayThroughClient, and helpers"
+description: "Reference for the Swap SDK surface in TypeScript and Python: KaleidoSwap, SwapClient, SwapScript, SwapMasterKey, SwapWsApi, AtomicSwaps, IntentsCorridor, and helpers"
 ---
 
 Names are shown as TypeScript / Python. Rust uses the Python spelling on `BoltzApiClientV2` and `SwapScript`. React Native exposes the same surface as Python with camelCase names, generated from the same bindings. The published TypeScript declarations (`dist/index.d.ts`) document every type in full.
@@ -148,7 +148,6 @@ The swap script rebuilt on your side, and the claim and refund builder.
 | `AtomicSwaps`, `ATOMIC_BTC_TO_USDT_RGB`, `ATOMIC_USDT_RGB_TO_BTC` | [Swap BTC and USDT on RGB](/sdk/rgb-swaps#atomic-swaps-on-l1) |
 | `IntentsCorridor`, `isRfqQuote`, `newRfqId` | [Lightning ↔ Arkade](/sdk/arkade) |
 | `canClaim`, `canRefund`, `claimReverseSwap`, `claimChainSwap`, `refundSubmarineSwap`, `refundChainSwap` | [Claims and refunds](/sdk/claims-and-refunds#stateless-reconciliation-helpers-typescript) |
-| `PayThroughClient` (`/pay-through`) | [Pay an address from Lightning](/sdk/pay-through) |
 | `esploraFeeEstimates`, `selectEsploraFeeRate`, `esploraTipHeight` (`/chain-data`) | [Claims and refunds](/sdk/claims-and-refunds#fees) |
 | `ArkadeIntentsVenue`, `kaleidoswapHttpTransport` (`/arkade`) | [Lightning ↔ Arkade](/sdk/arkade) |
 | `BtcLikeTransaction.fromHex(hex, chain)` | [Claims and refunds](/sdk/claims-and-refunds#persist-first-then-broadcast) |

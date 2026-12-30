@@ -143,7 +143,7 @@ Recommended for every 0.14.0 user of the `KaleidoSwap` API.
 
 ### Breaking changes
 
-- **TypeScript: `PayThroughClient` requires `lightningNetwork`** and refuses an invoice for another network. See [Pay an address from Lightning](/sdk/pay-through).
+- **TypeScript: `PayThroughClient` requires `lightningNetwork`** and refuses an invoice for another network.
 - **Rust: `RfqQuote::verify_receive_invoice`** takes the Lightning network the client pays on.
 - **Create calls that pass a `pairHash` are checked against that pair card.** The reverse payout, the chain swap's computed leg, and the submarine `expectedAmount` must stay within what the card's rate and fees imply. A card the maker has since replaced is refused: read the card again and retry.
 

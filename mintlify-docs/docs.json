@@ -177,7 +177,6 @@
                   "sdk/chain-swaps",
                   "sdk/rgb-swaps",
                   "sdk/arkade",
-                  "sdk/pay-through",
                   "sdk/partner-attribution"
                 ]
               },
@@ -402,14 +401,6 @@
                   "GET /v2/swap/atomic/{id}",
                   "POST /v2/swap/atomic/{id}/complete",
                   "POST /v2/swap/atomic/{id}/request"
-                ]
-              },
-              {
-                "group": "Pay-through",
-                "icon": "paper-plane",
-                "openapi": "openapi.json",
-                "pages": [
-                  "POST /v2/swap/pay"
                 ]
               },
               {
@@ -878,6 +869,10 @@
     }
   },
   "redirects": [
+    {
+      "source": "/sdk/pay-through",
+      "destination": "/sdk/swap-types"
+    },
     {
       "source": "/sdk/error-handling",
       "destination": "/sdk/troubleshooting"

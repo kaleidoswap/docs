@@ -347,15 +347,15 @@ MAKER_API_HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>
     </div>
     <div class="route-card">
       <div class="route-top">
-        <div class="node-title">Atomic RGB, Pay-Through &amp; LSPS1</div>
+        <div class="node-title">Atomic RGB &amp; LSPS1</div>
         <div class="route-icons">
           <div class="icon-box sm"><img src="{U['rgb']}" alt="RGB"/></div>
           <div class="icon-box sm full-bleed"><img src="{U['arkade']}" alt="Arkade"/></div>
           <div class="icon-box sm"><img src="{U['ln']}" alt="LN"/></div>
         </div>
       </div>
-      <div class="node-sub">Single-tx RGB swaps, LN-to-address pay-through, Arkade Intents, and LSPS1 channels.</div>
-      <div class="ep">POST /v2/swap/atomic/* · /v2/swap/pay · /v2/lsps1/*</div>
+      <div class="node-sub">Single-tx RGB swaps, Arkade Intents, and LSPS1 channels.</div>
+      <div class="ep">POST /v2/swap/atomic/* · /v2/lsps1/*</div>
     </div>
   </div>
 </div></body></html>"""

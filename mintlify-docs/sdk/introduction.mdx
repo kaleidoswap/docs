@@ -29,7 +29,6 @@ The Swap SDK lets your wallet or app swap between Bitcoin, Lightning, Liquid, RG
 | Move funds from one chain to another | BTC → L-USDT | **Available** | [Move funds between chains](/sdk/chain-swaps) |
 | Swap bitcoin and USDT on RGB | USDT-RGB on chain ↔ BTC on Lightning, or BTC ↔ USDT-RGB both on chain | Against Lightning: **available**. Both on chain (atomic): regtest only | [Swap BTC and USDT on RGB](/sdk/rgb-swaps) |
 | Pay and receive Lightning from an Arkade wallet | Arkade ↔ Lightning | **Available** | [Lightning to and from Arkade](/sdk/arkade) |
-| Let a Lightning payer fund an on-chain payout | Lightning → any address | When the maker enables it | [Pay an address from Lightning](/sdk/pay-through) |
 
 Mainnet is not available yet: asking the SDK for it returns an error, never another provider. The maker's catalogue (`submarinePairs()`, `reversePairs()`, `chainPairs()`, the corridor card) is the source of truth, so read it at runtime. See [Networks](/sdk/networks).
 

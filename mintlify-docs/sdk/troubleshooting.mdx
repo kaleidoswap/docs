@@ -72,15 +72,11 @@ The `KaleidoSwap` API reports its own failures as a `SwapError`, narrowed with `
   </Accordion>
 
   <Accordion title="quote() returns a refusal with pair_unavailable">
-    Either the maker does not offer the route right now, or the `KaleidoSwap` API does not serve it yet: chain swaps, L-USDT, USDT-RGB, Arkade, and pay-through go through the swap engine. The refusal's `message` says which. See [The KaleidoSwap API](/sdk/kaleidoswap#the-swap-engine).
+    Either the maker does not offer the route right now, or the `KaleidoSwap` API does not serve it yet: chain swaps, L-USDT, USDT-RGB, and Arkade go through the swap engine. The refusal's `message` says which. See [The KaleidoSwap API](/sdk/kaleidoswap#the-swap-engine).
   </Accordion>
 
   <Accordion title="An L-USDT create is refused before any request is sent">
     On testnet and regtest, pass the L-USDT asset id you trust as `lusdtAssetId` (`lusdt_asset_id` in Python). See [Move funds between chains](/sdk/chain-swaps).
-  </Accordion>
-
-  <Accordion title="PayThroughClient throws on construction">
-    `lightningNetwork` is required: `"bitcoin"`, `"testnet"`, `"signet"`, or `"regtest"`.
   </Accordion>
 
   <Accordion title="Chain swap: 'needs claimPublicKey and refundPublicKey'">
